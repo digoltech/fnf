@@ -1,0 +1,1 @@
+Run `python scripts/check-plan.py` from the project root to verify each of the four role totals across all 69 planned tasks. Task IDs in the CSV are identifiers, so import that column as text when opening it in a spreadsheet.

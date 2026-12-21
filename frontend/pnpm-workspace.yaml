@@ -1,0 +1,7 @@
+allowBuilds:
+  sharp: true
+  esbuild: true
+  unrs-resolver: false
+  '@scarf/scarf': false
+  msw: false
+  protobufjs: false

@@ -1,0 +1,271 @@
+import hashlib
+import secrets
+import time
+from datetime import datetime, timedelta, timezone
+from typing import Annotated
+from uuid import uuid4
+
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from pwdlib import PasswordHash
+from pydantic import Field, SecretStr
+from redis import Redis
+from sqlalchemy import delete, insert, select, text, update
+from sqlalchemy.exc import IntegrityError
+
+from app.ai.drafts import draft, sample
+from app.config import settings
+from app.db import engine, flows, runs, sessions, users, versions
+from app.engine.run import execute
+from app.engine.schema import Graph, Model, Value
+
+app = FastAPI(title="fnF developer API", version="0.1.0")
+hasher = PasswordHash.recommended()
+
+
+class Login(Model):
+    username: str = Field(pattern=r"^[a-zA-Z0-9_-]{3,40}$")
+    password: SecretStr = Field(min_length=10, max_length=128)
+
+
+class Edit(Model):
+    graph: Graph
+    revision: int = Field(ge=1)
+
+
+class Prompt(Model):
+    prompt: str = Field(min_length=1, max_length=1500)
+
+
+@app.middleware("http")
+async def require_header(request: Request, call_next):
+    if request.method not in {"GET", "HEAD", "OPTIONS"} and request.headers.get("x-fnf") != "1":
+        return JSONResponse({"detail": "Supply X-FnF: 1"}, 403)
+    result = await call_next(request)
+    result.headers["Cache-Control"] = "no-store"
+    return result
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid(request: Request, exc: RequestValidationError):
+    err = exc.errors()[0]
+    return JSONResponse({"detail": str(err["loc"][-1]) + ": " + err["msg"]}, 422)
+
+
+def digest(raw: str):
+    return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def current(request: Request):
+    token = digest(request.cookies.get("fnf", ""))
+    with engine.connect() as db:
+        row = (
+            db.execute(
+                select(users.c.id, users.c.username)
+                .join(sessions)
+                .where(sessions.c.digest == token, sessions.c.expires > int(time.time()))
+            )
+            .mappings()
+            .first()
+        )
+    if not row:
+        raise HTTPException(401, "Sign in to continue")
+    return dict(row)
+
+
+User = Annotated[dict, Depends(current)]
+
+
+@app.get("/health")
+def health():
+    with engine.connect() as db:
+        db.execute(text("SELECT 1"))
+    if settings.redis_url:
+        Redis.from_url(settings.redis_url, socket_connect_timeout=2).ping()
+    return {"ok": True, "runtime": settings.runtime}
+
+
+@app.post("/auth/{action}")
+def login(action: str, body: Login, response: Response):
+    username = body.username.lower()
+    password = body.password.get_secret_value()
+    with engine.begin() as db:
+        if action == "register":
+            uid = str(uuid4())
+            try:
+                db.execute(
+                    insert(users).values(id=uid, username=username, password=hasher.hash(password))
+                )
+            except IntegrityError:
+                raise HTTPException(409, "Username already in use")
+        elif action == "login":
+            r = db.execute(select(users).where(users.c.username == username)).mappings().first()
+            if not r or not hasher.verify(password, r["password"]):
+                raise HTTPException(401, "Incorrect username or password")
+            uid = r["id"]
+        else:
+            raise HTTPException(404)
+        raw = secrets.token_urlsafe(32)
+        db.execute(
+            insert(sessions).values(digest=digest(raw), owner=uid, expires=int(time.time()) + 43200)
+        )
+    response.set_cookie(
+        "fnf", raw, httponly=True, secure=settings.secure_cookie, samesite="lax", max_age=43200
+    )
+    return {"username": username}
+
+
+@app.post("/logout")
+def logout(request: Request, response: Response):
+    with engine.begin() as db:
+        db.execute(
+            delete(sessions).where(sessions.c.digest == digest(request.cookies.get("fnf", "")))
+        )
+    response.delete_cookie("fnf")
+    return {"ok": True}
+
+
+@app.get("/me")
+def profile(user: User):
+    return {
+        **user,
+        "ai": "provider" if settings.ai_model else "offline",
+        "runtime": settings.runtime,
+    }
+
+
+@app.get("/sample")
+def example() -> Graph:
+    return sample()
+
+
+@app.post("/draft")
+async def propose(body: Prompt, user: User) -> Graph:
+    try:
+        return await draft(body.prompt)
+    except Exception:
+        raise HTTPException(
+            502, "Provider unavailable or returned an invalid graph. Review model settings."
+        )
+
+
+@app.get("/flows")
+def library(user: User):
+    with engine.connect() as db:
+        return [
+            dict(r) for r in db.execute(select(flows).where(flows.c.owner == user["id"])).mappings()
+        ]
+
+
+@app.post("/flows")
+def create(graph: Graph, user: User):
+    item = dict(id=str(uuid4()), owner=user["id"], graph=graph.model_dump(), revision=1)
+    with engine.begin() as db:
+        db.execute(insert(flows).values(**item))
+    return item
+
+
+@app.put("/flows/{flow_id}")
+def edit(flow_id: str, body: Edit, user: User):
+    with engine.begin() as db:
+        item = (
+            db.execute(
+                update(flows)
+                .where(
+                    flows.c.id == flow_id,
+                    flows.c.owner == user["id"],
+                    flows.c.revision == body.revision,
+                )
+                .values(graph=body.graph.model_dump(), revision=body.revision + 1)
+                .returning(flows)
+            )
+            .mappings()
+            .first()
+        )
+        if not item:
+            raise HTTPException(409, "Draft changed or missing. Reload from the library.")
+    return dict(item)
+
+
+@app.post("/flows/{flow_id}/publish")
+def publish(flow_id: str, revision: int, user: User):
+    with engine.begin() as db:
+        item = (
+            db.execute(
+                select(flows)
+                .where(
+                    flows.c.id == flow_id, flows.c.owner == user["id"], flows.c.revision == revision
+                )
+                .with_for_update()
+            )
+            .mappings()
+            .first()
+        )
+        if not item:
+            raise HTTPException(409, "Save the current draft before publishing.")
+        vid = db.scalar(
+            select(versions.c.id).where(versions.c.flow == flow_id, versions.c.revision == revision)
+        )
+        if not vid:
+            vid = str(uuid4())
+            db.execute(
+                insert(versions).values(
+                    id=vid, flow=flow_id, revision=revision, graph=item["graph"], owner=user["id"]
+                )
+            )
+    return {"version": vid, "revision": revision}
+
+
+@app.post("/versions/{version_id}/run")
+async def run(version_id: str, inputs: dict[str, Value], user: User):
+    with engine.connect() as db:
+        graph = db.scalar(
+            select(versions.c.graph).where(
+                versions.c.id == version_id, versions.c.owner == user["id"]
+            )
+        )
+    if not graph:
+        raise HTTPException(404, "Unknown publication")
+    key = str(uuid4())
+    if settings.runtime == "temporal":
+        from temporalio.client import Client
+
+        from app.orchestration import QUEUE, RunGraph
+
+        try:
+            client = await Client.connect(settings.temporal_address)
+            result = await client.execute_workflow(
+                RunGraph.run,
+                {"graph": graph, "inputs": inputs},
+                id=key,
+                task_queue=QUEUE,
+                execution_timeout=timedelta(seconds=25),
+            )
+        except Exception:
+            raise HTTPException(503, "Check Temporal and the fnF worker.")
+    else:
+        result = execute(Graph.model_validate(graph), inputs)
+    item = dict(
+        id=key,
+        version=version_id,
+        owner=user["id"],
+        created=datetime.now(timezone.utc).isoformat(),
+        result=result,
+    )
+    with engine.begin() as db:
+        db.execute(insert(runs).values(**item))
+    return item
+
+
+@app.get("/runs")
+def history(user: User):
+    with engine.connect() as db:
+        rows = db.execute(
+            select(runs, versions.c.revision, versions.c.flow)
+            .join(versions)
+            .where(runs.c.owner == user["id"])
+            .order_by(runs.c.created.desc())
+            .limit(25)
+        ).mappings()
+        return [dict(r) for r in rows]
