@@ -1,0 +1,1195 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="00 Core execution model" id="erd0">
+    <mxGraphModel pageWidth="2802" pageHeight="755" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Core execution model   /   Key relationships" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="users" value="users&#10;&#10;PK  id   " vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="76" y="271" width="190" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="memberships" value="memberships&#10;&#10;PK/FK  workspace_id   &#10;PK  id   &#10;FK  user_id   " vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="257" y="244" width="190" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="workspaces" value="workspaces&#10;&#10;PK  id   " vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="381" width="190" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="projects" value="projects&#10;&#10;PK/FK  workspace_id   &#10;PK  id   &#10;FK  owner_id   " vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="510" y="301" width="190" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="workflows" value="workflows&#10;&#10;PK/FK  workspace_id   &#10;PK  id   &#10;FK  project_id   " vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="762" y="301" width="190" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="workflow_versions" value="workflow_versions&#10;&#10;PK/FK  workspace_id   &#10;PK  id   &#10;FK  workflow_id   " vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1014" y="357" width="210" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="deployments" value="deployments&#10;&#10;PK/FK  workspace_id   &#10;PK  id   &#10;FK  workflow_id   &#10;FK  version_id   " vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1293" y="230" width="190" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="triggers" value="triggers&#10;&#10;PK/FK  workspace_id   &#10;PK  id   &#10;FK  deployment_id   " vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1545" y="248" width="192" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="inbound_events" value="inbound_events&#10;&#10;PK/FK  workspace_id   &#10;PK  id   &#10;FK  trigger_id   " vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1806" y="251" width="190" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="runs" value="runs&#10;&#10;PK/FK  workspace_id   &#10;PK  id   &#10;FK  version_id   &#10;FK  event_id?   " vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="2059" y="301" width="190" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="run_steps" value="run_steps&#10;&#10;PK/FK  workspace_id   &#10;PK  id   &#10;FK  run_id   " vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="2311" y="75" width="190" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="step_attempts" value="step_attempts&#10;&#10;PK/FK  workspace_id   &#10;PK  id   &#10;FK  step_id   " vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="2563" y="75" width="190" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="run_events" value="run_events&#10;&#10;PK/FK  workspace_id   &#10;PK  id   &#10;FK  run_id   " vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="2311" y="235" width="190" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="usage_ledger" value="usage_ledger&#10;&#10;PK/FK  workspace_id   &#10;PK  id   &#10;FK  run_id?   " vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="2311" y="395" width="190" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="outbox" value="outbox&#10;&#10;PK/FK  workspace_id   &#10;PK  id   &#10;FK  run_id   " vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="2311" y="556" width="190" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="workspaces" target="memberships" edge="1" parent="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="users" target="memberships" edge="1" parent="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="workspaces" target="projects" edge="1" parent="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="memberships" target="projects" edge="1" parent="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" source="projects" target="workflows" edge="1" parent="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel5" source="workflows" target="workflow_versions" edge="1" parent="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel6" source="workflows" target="deployments" edge="1" parent="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel7" source="workflow_versions" target="deployments" edge="1" parent="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel8" source="deployments" target="triggers" edge="1" parent="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel9" source="triggers" target="inbound_events" edge="1" parent="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel10" source="workflow_versions" target="runs" edge="1" parent="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel11" source="inbound_events" target="runs" edge="1" parent="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERzeroToOne;endArrow=ERzeroToOne;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel12" source="runs" target="run_steps" edge="1" parent="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel13" source="run_steps" target="step_attempts" edge="1" parent="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel14" source="runs" target="run_events" edge="1" parent="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel15" source="runs" target="usage_ledger" edge="1" parent="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERzeroToOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel16" source="runs" target="outbox" edge="1" parent="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="01 Identity &amp; sessions" id="erd1">
+    <mxGraphModel pageWidth="1493" pageHeight="747" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Identity &amp; sessions   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="users" value="users&#10;&#10;PK  id  uuid&#10;   username  text&#10;   email?  text&#10;   password_hash?  text&#10;   state  text&#10;   verified_at?  timestamptz&#10;   disabled_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="597" y="74" width="267" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="sessions" value="sessions&#10;&#10;PK  id  uuid&#10;FK  user_id  uuid&#10;   token_digest  text&#10;   expires_at  timestamptz&#10;   revoked_at?  timestamptz&#10;   last_seen_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="424" width="246" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="identities" value="identities&#10;&#10;PK  id  uuid&#10;FK  user_id  uuid&#10;   issuer  text&#10;   subject  text&#10;   provider  text&#10;   last_login_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="324" y="424" width="248" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="auth_challenges" value="auth_challenges&#10;&#10;PK  id  uuid&#10;FK  user_id  uuid&#10;   purpose  text&#10;   token_digest  text&#10;   expires_at  timestamptz&#10;   consumed_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="604" y="424" width="252" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="auth_factors" value="auth_factors&#10;&#10;PK  id  uuid&#10;FK  user_id  uuid&#10;   kind  text&#10;   secret_ref  text&#10;   display_name  text&#10;   confirmed_at?  timestamptz&#10;   revoked_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="890" y="410" width="251" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="devices" value="devices&#10;&#10;PK  id  uuid&#10;FK  user_id  uuid&#10;   platform  text&#10;   installation_key  text&#10;   push_token_ref?  text&#10;   last_seen_at?  timestamptz&#10;   revoked_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1173" y="410" width="265" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="users" target="sessions" edge="1" parent="1" value="user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="users" target="identities" edge="1" parent="1" value="user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="users" target="auth_challenges" edge="1" parent="1" value="user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="users" target="auth_factors" edge="1" parent="1" value="user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" source="users" target="devices" edge="1" parent="1" value="user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="02 Organizations &amp; access" id="erd2">
+    <mxGraphModel pageWidth="1329" pageHeight="1039" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Organizations &amp; access   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="organizations" value="organizations&#10;&#10;PK  id  uuid&#10;   name  text&#10;   slug  text&#10;FK  owner_id  → users&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="44" y="349" width="225" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="workspaces" value="workspaces&#10;&#10;PK  id  uuid&#10;FK  organization_id  uuid&#10;   name  text&#10;   slug  text&#10;   timezone  text&#10;   state  text&#10;   retention_days  integer&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="338" y="322" width="260" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="memberships" value="memberships&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  user_id  → users&#10;   state  text&#10;   joined_at?  timestamptz&#10;   removed_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="666" y="336" width="270" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="roles" value="roles&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;   name  text&#10;   permissions  jsonb&#10;   system_role  boolean&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="666" y="91" width="270" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="member_roles" value="member_roles&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  member_id  uuid&#10;FK  role_id  uuid&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1004" y="99" width="270" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="invitations" value="invitations&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;   email  text&#10;FK  role_id  uuid&#10;FK  invited_by  uuid&#10;   token_digest  text&#10;   expires_at  timestamptz&#10;   accepted_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1004" y="315" width="270" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="sso_configs" value="sso_configs&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;   provider  text&#10;   issuer  text&#10;   client_ref  text&#10;   domain  text&#10;   enabled  boolean&#10;   mapping  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="666" y="674" width="270" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="organizations" target="workspaces" edge="1" parent="1" value="organization_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="workspaces" target="memberships" edge="1" parent="1" value="workspace_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="workspaces" target="roles" edge="1" parent="1" value="workspace_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="workspaces" target="member_roles" edge="1" parent="1" value="workspace_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" source="memberships" target="member_roles" edge="1" parent="1" value="member_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel5" source="roles" target="member_roles" edge="1" parent="1" value="role_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel6" source="workspaces" target="invitations" edge="1" parent="1" value="workspace_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel7" source="roles" target="invitations" edge="1" parent="1" value="role_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel8" source="memberships" target="invitations" edge="1" parent="1" value="invited_by" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel9" source="workspaces" target="sso_configs" edge="1" parent="1" value="workspace_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="03 Projects &amp; governance" id="erd3">
+    <mxGraphModel pageWidth="1192" pageHeight="1110" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Projects &amp; governance   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="departments" value="departments&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;   name  text&#10;FK  manager_id?  → memberships&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="216" y="144" width="293" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="department_members" value="department_members&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  department_id  uuid&#10;FK  member_id  → memberships&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="493" width="300" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="projects" value="projects&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;   name  text&#10;FK  owner_id  → memberships&#10;FK  department_id?  uuid&#10;   archived_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="378" y="465" width="308" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="project_members" value="project_members&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  uuid&#10;FK  member_id  → memberships&#10;FK  role_id  → roles&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="228" y="801" width="293" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="environments" value="environments&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;   name  text&#10;   kind  text&#10;   protected  boolean&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="541" y="130" width="270" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="api_keys" value="api_keys&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  member_id  → memberships&#10;   name  text&#10;   key_prefix  text&#10;   key_digest  text&#10;   scopes  jsonb&#10;   expires_at?  timestamptz&#10;   revoked_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="843" y="75" width="293" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="policies" value="policies&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id?  uuid&#10;   name  text&#10;   kind  text&#10;   rules  jsonb&#10;   enabled  boolean&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="553" y="773" width="270" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="departments" target="department_members" edge="1" parent="1" value="department_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="departments" target="projects" edge="1" parent="1" value="department_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERzeroToOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="projects" target="project_members" edge="1" parent="1" value="project_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="projects" target="policies" edge="1" parent="1" value="project_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERzeroToOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="04 Workflow authoring" id="erd4">
+    <mxGraphModel pageWidth="1364" pageHeight="1166" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Workflow authoring   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="folders" value="folders&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;FK  parent_id?  uuid&#10;   name  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="535" y="74" width="270" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="workflows" value="workflows&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;FK  folder_id?  uuid&#10;   name  text&#10;FK  owner_id  → memberships&#10;FK  backup_id?  → memberships&#10;   draft_graph  jsonb&#10;   revision  integer&#10;   updated_at  timestamptz&#10;   archived_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="523" y="355" width="293" height="378" as="geometry" />
+        </mxCell>
+        <mxCell id="workflow_versions" value="workflow_versions&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  workflow_id  uuid&#10;   revision  integer&#10;   schema_version  integer&#10;   graph  jsonb&#10;   checksum  text&#10;FK  published_by  → memberships&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="346" y="801" width="312" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="tags" value="tags&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;   name  text&#10;   color  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="451" width="270" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="workflow_tags" value="workflow_tags&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  workflow_id  uuid&#10;FK  tag_id  uuid&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="856" width="270" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="favorites" value="favorites&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  workflow_id  uuid&#10;FK  member_id  → memberships&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="691" y="856" width="293" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="workflow_comments" value="workflow_comments&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  workflow_id  uuid&#10;FK  member_id  → memberships&#10;   node_key?  text&#10;   body  text&#10;   resolved_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1016" y="815" width="293" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="folders" target="folders" edge="1" parent="1" value="parent_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERzeroToOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="folders" target="workflows" edge="1" parent="1" value="folder_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERzeroToOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="workflows" target="workflow_versions" edge="1" parent="1" value="workflow_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="workflows" target="workflow_tags" edge="1" parent="1" value="workflow_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" source="tags" target="workflow_tags" edge="1" parent="1" value="tag_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel5" source="workflows" target="favorites" edge="1" parent="1" value="workflow_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel6" source="workflows" target="workflow_comments" edge="1" parent="1" value="workflow_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="05 Reviews &amp; deployment" id="erd5">
+    <mxGraphModel pageWidth="1520" pageHeight="803" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Reviews &amp; deployment   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews" value="reviews&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  version_id  → workflow_versions&#10;FK  reviewer_id  → memberships&#10;   decision  text&#10;   comment?  text&#10;   decided_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="74" width="328" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="deployments" value="deployments&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  workflow_id  → workflows&#10;FK  version_id  → workflow_versions&#10;FK  environment_id  → environments&#10;   enabled  boolean&#10;   updated_at  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="405" y="74" width="343" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="promotions" value="promotions&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  deployment_id  uuid&#10;FK  version_id  → workflow_versions&#10;FK  requested_by  → memberships&#10;FK  reviewed_by?  → memberships&#10;   state  text&#10;   git_ref?  text&#10;   applied_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="408" y="410" width="337" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="version_dependencies" value="version_dependencies&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  version_id  → workflow_versions&#10;FK  child_version_id  → workflow_versions&#10;   node_key  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="779" y="102" width="346" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="variables" value="variables&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  environment_id  → environments&#10;   name  text&#10;   value  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1157" y="102" width="308" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="deployments" target="promotions" edge="1" parent="1" value="deployment_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="06 Connector registry &amp; SDK" id="erd6">
+    <mxGraphModel pageWidth="1590" pageHeight="874" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Connector registry &amp; SDK   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="connectors" value="connectors&#10;&#10;PK  id  uuid&#10;   slug  text&#10;   name  text&#10;   vendor  text&#10;   category  text&#10;   docs_url?  text&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="102" y="429" width="225" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="connector_versions" value="connector_versions&#10;&#10;PK  id  uuid&#10;FK  connector_id  uuid&#10;   version  text&#10;   manifest  jsonb&#10;   package_ref  text&#10;   checksum  text&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="467" y="429" width="241" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="node_types" value="node_types&#10;&#10;PK  id  uuid&#10;FK  connector_version_id  uuid&#10;   operation  text&#10;   kind  text&#10;   input_schema  jsonb&#10;   output_schema  jsonb&#10;   config_schema  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="815" y="293" width="300" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="connector_installs" value="connector_installs&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  connector_version_id  uuid&#10;FK  installed_by  → memberships&#10;   enabled  boolean&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="791" y="592" width="347" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="node_bindings" value="node_bindings&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  version_id  → workflow_versions&#10;   node_key  text&#10;FK  node_type_id  uuid&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1207" y="321" width="328" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="connector_drafts" value="connector_drafts&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;   name  text&#10;   source_kind  text&#10;   specification  jsonb&#10;   generated_manifest  jsonb&#10;   state  text&#10;FK  owner_id  → memberships&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="75" width="340" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="connector_tests" value="connector_tests&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  draft_id  uuid&#10;   sample_input  jsonb&#10;   expected  jsonb&#10;   actual?  jsonb&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="453" y="102" width="270" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="connectors" target="connector_versions" edge="1" parent="1" value="connector_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="connector_versions" target="node_types" edge="1" parent="1" value="connector_version_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="connector_versions" target="connector_installs" edge="1" parent="1" value="connector_version_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="node_types" target="node_bindings" edge="1" parent="1" value="node_type_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" source="connector_drafts" target="connector_tests" edge="1" parent="1" value="draft_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="07 Connections &amp; secrets" id="erd7">
+    <mxGraphModel pageWidth="1672" pageHeight="858" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Connections &amp; secrets   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="connections" value="connections&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;FK  connector_id  → connectors&#10;   name  text&#10;   auth_type  text&#10;FK  owner_id  → memberships&#10;   state  text&#10;   scopes  jsonb&#10;   expires_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="684" y="75" width="293" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="credential_versions" value="credential_versions&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  connection_id  uuid&#10;   version  integer&#10;   vault_ref  text&#10;   key_ref  text&#10;   state  text&#10;   rotated_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="493" width="271" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="connection_grants" value="connection_grants&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  connection_id  uuid&#10;FK  member_id?  → memberships&#10;FK  role_id?  → roles&#10;   permission  text&#10;   expires_at?  timestamptz&#10;   revoked_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="348" y="493" width="295" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="connection_bindings" value="connection_bindings&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  binding_id  → node_bindings&#10;FK  environment_id  → environments&#10;FK  connection_id  uuid&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="675" y="535" width="312" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="connection_checks" value="connection_checks&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  connection_id  uuid&#10;   status  text&#10;   latency_ms?  integer&#10;   error_code?  text&#10;   checked_at  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1019" y="507" width="271" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="oauth_requests" value="oauth_requests&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  connection_id  uuid&#10;FK  member_id  → memberships&#10;   state_digest  text&#10;   verifier_ref  text&#10;   expires_at  timestamptz&#10;   used_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1322" y="493" width="295" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="connections" target="credential_versions" edge="1" parent="1" value="connection_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="connections" target="connection_grants" edge="1" parent="1" value="connection_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="connections" target="connection_bindings" edge="1" parent="1" value="connection_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="connections" target="connection_checks" edge="1" parent="1" value="connection_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" source="connections" target="oauth_requests" edge="1" parent="1" value="connection_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="08 Triggers, schedules &amp; forms" id="erd8">
+    <mxGraphModel pageWidth="1677" pageHeight="1083" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Triggers, schedules &amp; forms   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="triggers" value="triggers&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  deployment_id  → deployments&#10;   node_key  text&#10;   kind  text&#10;   config  jsonb&#10;   enabled  boolean&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="728" y="75" width="297" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="webhooks" value="webhooks&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  trigger_id  uuid&#10;   route_key  text&#10;   method  text&#10;   auth_ref?  text&#10;   response_mode  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="424" width="286" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="schedules" value="schedules&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  trigger_id  uuid&#10;   cron  text&#10;   timezone  text&#10;   overlap_policy  text&#10;   temporal_schedule_key  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="362" y="424" width="341" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="provider_subscriptions" value="provider_subscriptions&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  trigger_id  uuid&#10;FK  connection_id  → connections&#10;   remote_key?  text&#10;   cursor_value?  text&#10;   renewal_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="736" y="424" width="281" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="forms" value="forms&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  trigger_id  uuid&#10;   name  text&#10;   fields  jsonb&#10;   access_mode  text&#10;   slug  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1050" y="424" width="270" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="inbound_events" value="inbound_events&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  trigger_id  uuid&#10;   source  text&#10;   event_key  text&#10;   payload?  jsonb&#10;   received_at  timestamptz&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1352" y="410" width="270" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="form_submissions" value="form_submissions&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  form_id  uuid&#10;FK  event_id  uuid&#10;   answers  jsonb&#10;   submitted_at  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1200" y="773" width="270" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="triggers" target="webhooks" edge="1" parent="1" value="trigger_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToOne;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="triggers" target="schedules" edge="1" parent="1" value="trigger_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToOne;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="triggers" target="provider_subscriptions" edge="1" parent="1" value="trigger_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToOne;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="triggers" target="forms" edge="1" parent="1" value="trigger_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" source="triggers" target="inbound_events" edge="1" parent="1" value="trigger_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel5" source="forms" target="form_submissions" edge="1" parent="1" value="form_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel6" source="inbound_events" target="form_submissions" edge="1" parent="1" value="event_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToOne;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="09 Runtime &amp; dispatch" id="erd9">
+    <mxGraphModel pageWidth="1647" pageHeight="1024" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Runtime &amp; dispatch   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="runs" value="runs&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  version_id  → workflow_versions&#10;FK  environment_id  → environments&#10;FK  event_id?  → inbound_events&#10;FK  parent_run_id?  uuid&#10;FK  started_by?  → memberships&#10;   mode  text&#10;   state  text&#10;   input_data  jsonb&#10;   result?  jsonb&#10;   started_at?  timestamptz&#10;   finished_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="644" y="75" width="343" height="433" as="geometry" />
+        </mxCell>
+        <mxCell id="outbox" value="outbox&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  run_id  uuid&#10;   topic  text&#10;   dedupe_key  text&#10;   payload  jsonb&#10;   state  text&#10;   available_at  timestamptz&#10;   lease_until?  timestamptz&#10;   attempts  integer&#10;   delivered_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="576" width="270" height="378" as="geometry" />
+        </mxCell>
+        <mxCell id="temporal_runs" value="temporal_runs&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  run_id  uuid&#10;   workflow_key  text&#10;   temporal_run_key  text&#10;   state  text&#10;   started_at  timestamptz&#10;   closed_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="347" y="618" width="300" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="run_events" value="run_events&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  run_id  uuid&#10;   seq  bigint&#10;   kind  text&#10;   payload  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="680" y="645" width="270" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="run_controls" value="run_controls&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  run_id  uuid&#10;FK  actor_id  → memberships&#10;   action  text&#10;   reason?  text&#10;   requested_at  timestamptz&#10;   applied_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="982" y="618" width="293" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="waits" value="waits&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  run_id  uuid&#10;   node_key  text&#10;   iteration  integer&#10;   kind  text&#10;   correlation_key  text&#10;   wake_at?  timestamptz&#10;   state  text&#10;   resumed_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1308" y="590" width="283" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="runs" target="runs" edge="1" parent="1" value="parent_run_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERzeroToOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="runs" target="outbox" edge="1" parent="1" value="run_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="runs" target="temporal_runs" edge="1" parent="1" value="run_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="runs" target="run_events" edge="1" parent="1" value="run_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" source="runs" target="run_controls" edge="1" parent="1" value="run_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel5" source="runs" target="waits" edge="1" parent="1" value="run_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="10 Steps, retries &amp; incidents" id="erd10">
+    <mxGraphModel pageWidth="1308" pageHeight="1277" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Steps, retries &amp; incidents   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="run_steps" value="run_steps&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  run_id  → runs&#10;   node_key  text&#10;   iteration  integer&#10;   operation_key  text&#10;   state  text&#10;   started_at?  timestamptz&#10;   finished_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="522" y="75" width="274" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="step_attempts" value="step_attempts&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  step_id  uuid&#10;   attempt  integer&#10;   state  text&#10;   input_data?  jsonb&#10;   output_data?  jsonb&#10;   error_code?  text&#10;   started_at  timestamptz&#10;   ended_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="56" y="465" width="270" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="external_effects" value="external_effects&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  step_id  uuid&#10;FK  connection_id?  → connections&#10;   action_key  text&#10;   remote_id?  text&#10;   state  text&#10;   reconciled_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="359" y="493" width="289" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="checkpoints" value="checkpoints&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  run_id  → runs&#10;FK  step_id  uuid&#10;   snapshot  jsonb&#10;   expires_at  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="680" y="521" width="270" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="incidents" value="incidents&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  run_id  → runs&#10;FK  attempt_id?  uuid&#10;FK  owner_id?  → memberships&#10;   severity  text&#10;   summary  text&#10;   state  text&#10;   resolved_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="44" y="884" width="293" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="quarantined_items" value="quarantined_items&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  step_id  uuid&#10;   item_key  text&#10;   payload  jsonb&#10;   reason  text&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="982" y="507" width="270" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="run_steps" target="step_attempts" edge="1" parent="1" value="step_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="run_steps" target="external_effects" edge="1" parent="1" value="step_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="run_steps" target="checkpoints" edge="1" parent="1" value="step_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="step_attempts" target="incidents" edge="1" parent="1" value="attempt_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERzeroToOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" source="run_steps" target="quarantined_items" edge="1" parent="1" value="step_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="11 Files &amp; project data" id="erd11">
+    <mxGraphModel pageWidth="1320" pageHeight="886" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Files &amp; project data   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="files" value="files&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;   object_key  text&#10;   mime_type  text&#10;   bytes  bigint&#10;   checksum  text&#10;FK  uploaded_by?  → memberships&#10;   expires_at?  timestamptz&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="205" y="75" width="295" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="step_files" value="step_files&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  attempt_id  → step_attempts&#10;FK  file_id  uuid&#10;   direction  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="548" width="297" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="data_tables" value="data_tables&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;   name  text&#10;   revision  integer&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="690" y="144" width="270" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="data_columns" value="data_columns&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  table_id  uuid&#10;   name  text&#10;   data_type  text&#10;   position  integer&#10;   required  boolean&#10;   config  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="690" y="507" width="270" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="data_rows" value="data_rows&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  table_id  uuid&#10;   external_key?  text&#10;   values_json  jsonb&#10;   revision  integer&#10;   updated_at  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="992" y="521" width="273" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="imports" value="imports&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  table_id  uuid&#10;FK  file_id  uuid&#10;FK  run_id?  → runs&#10;   mapping  jsonb&#10;   state  text&#10;   accepted_count  bigint&#10;   rejected_count  bigint&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="373" y="493" width="284" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="files" target="step_files" edge="1" parent="1" value="file_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="data_tables" target="data_columns" edge="1" parent="1" value="table_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="data_tables" target="data_rows" edge="1" parent="1" value="table_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="data_tables" target="imports" edge="1" parent="1" value="table_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" source="files" target="imports" edge="1" parent="1" value="file_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="12 Human tasks &amp; approvals" id="erd12">
+    <mxGraphModel pageWidth="1378" pageHeight="1277" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Human tasks &amp; approvals   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="tasks" value="tasks&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  run_id?  → runs&#10;FK  step_id?  → run_steps&#10;   title  text&#10;FK  assignee_id?  → memberships&#10;FK  department_id?  → departments&#10;   priority  text&#10;   state  text&#10;   due_at?  timestamptz&#10;   closed_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="530" y="75" width="308" height="378" as="geometry" />
+        </mxCell>
+        <mxCell id="approval_requests" value="approval_requests&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  task_id  uuid&#10;   stage  integer&#10;   payload  jsonb&#10;   payload_digest  text&#10;   rule  jsonb&#10;   state  text&#10;   expires_at?  timestamptz&#10;   resolved_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="50" y="521" width="281" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="approval_votes" value="approval_votes&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  request_id  uuid&#10;FK  reviewer_id  → memberships&#10;   decision  text&#10;   comment?  text&#10;   decided_at  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="44" y="939" width="293" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="task_notes" value="task_notes&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  task_id  uuid&#10;FK  author_id  → memberships&#10;   body  text&#10;FK  attachment_id?  → files&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="365" y="576" width="306" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="task_assignments" value="task_assignments&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  task_id  uuid&#10;FK  assigned_by  → memberships&#10;FK  assignee_id  → memberships&#10;   reason?  text&#10;   expires_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="704" y="562" width="293" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="notifications" value="notifications&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  member_id  → memberships&#10;FK  task_id?  uuid&#10;   channel  text&#10;   subject  text&#10;   payload  jsonb&#10;   state  text&#10;   sent_at?  timestamptz&#10;   read_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1029" y="521" width="293" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="tasks" target="approval_requests" edge="1" parent="1" value="task_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="approval_requests" target="approval_votes" edge="1" parent="1" value="request_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="tasks" target="task_notes" edge="1" parent="1" value="task_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="tasks" target="task_assignments" edge="1" parent="1" value="task_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" source="tasks" target="notifications" edge="1" parent="1" value="task_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERzeroToOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="13 AI gateway &amp; generation" id="erd13">
+    <mxGraphModel pageWidth="1501" pageHeight="1066" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="AI gateway &amp; generation   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_models" value="ai_models&#10;&#10;PK  id  uuid&#10;   provider  text&#10;   model_key  text&#10;   capabilities  jsonb&#10;   input_per_million  numeric(24,8)&#10;   output_per_million  numeric(24,8)&#10;   currency  char(3)&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="252" width="292" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="model_routes" value="model_routes&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;FK  model_id  uuid&#10;FK  connection_id?  → connections&#10;   priority  integer&#10;   policy  jsonb&#10;   enabled  boolean&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="406" y="74" width="289" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="prompts" value="prompts&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;   name  text&#10;   revision  integer&#10;   body  text&#10;   output_schema?  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="405" y="729" width="290" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="model_calls" value="model_calls&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  route_id  uuid&#10;FK  run_id?  → runs&#10;FK  attempt_id?  → step_attempts&#10;FK  prompt_id?  uuid&#10;   purpose  text&#10;   input_tokens  bigint&#10;   output_tokens  bigint&#10;   cost  numeric(24,8)&#10;   currency  char(3)&#10;   latency_ms?  integer&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="765" y="326" width="302" height="433" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_drafts" value="ai_drafts&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  member_id  → memberships&#10;FK  workflow_id?  → workflows&#10;FK  call_id?  uuid&#10;FK  source_file_id?  → files&#10;   prompt_text  text&#10;   proposed_graph  jsonb&#10;   validation  jsonb&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1135" y="368" width="311" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="model_benchmarks" value="model_benchmarks&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  model_id  uuid&#10;   test_name  text&#10;   score  numeric(24,8)&#10;   latency_ms  integer&#10;   estimated_cost  numeric(24,8)&#10;   results  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="405" y="401" width="292" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="ai_models" target="model_routes" edge="1" parent="1" value="model_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="model_routes" target="model_calls" edge="1" parent="1" value="route_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="prompts" target="model_calls" edge="1" parent="1" value="prompt_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERzeroToOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="model_calls" target="ai_drafts" edge="1" parent="1" value="call_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERzeroToOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" source="ai_models" target="model_benchmarks" edge="1" parent="1" value="model_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="14 Agents, tools &amp; chat" id="erd14">
+    <mxGraphModel pageWidth="1620" pageHeight="1065" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Agents, tools &amp; chat   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="agents" value="agents&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;   name  text&#10;FK  owner_id  → memberships&#10;   role_description  text&#10;   instructions  text&#10;FK  route_id  → model_routes&#10;   state  text&#10;   settings  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="221" width="311" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="agent_tools" value="agent_tools&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  agent_id  uuid&#10;   name  text&#10;   kind  text&#10;FK  version_id?  → workflow_versions&#10;FK  connection_id?  → connections&#10;   input_schema  jsonb&#10;   approval_required  boolean&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="809" y="75" width="360" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="agent_links" value="agent_links&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  supervisor_id  uuid&#10;FK  child_id  uuid&#10;   policy  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="447" y="290" width="270" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="conversations" value="conversations&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  agent_id  uuid&#10;FK  member_id?  → memberships&#10;   channel  text&#10;   external_thread?  text&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="424" y="534" width="316" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="messages" value="messages&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  conversation_id  uuid&#10;   seq  bigint&#10;   role  text&#10;   body  text&#10;FK  call_id?  → model_calls&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="841" y="429" width="296" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="tool_calls" value="tool_calls&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  tool_id  uuid&#10;FK  message_id  uuid&#10;FK  run_id?  → runs&#10;FK  approval_id?  → approval_requests&#10;   arguments  jsonb&#10;   result?  jsonb&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1237" y="238" width="327" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="agent_memory" value="agent_memory&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  agent_id  uuid&#10;FK  conversation_id?  uuid&#10;   memory_key  text&#10;   content  text&#10;   expires_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="842" y="728" width="293" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="agents" target="agent_tools" edge="1" parent="1" value="agent_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="agents" target="agent_links" edge="1" parent="1" value="supervisor_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="agents" target="agent_links" edge="1" parent="1" value="child_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="agents" target="conversations" edge="1" parent="1" value="agent_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" source="conversations" target="messages" edge="1" parent="1" value="conversation_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel5" source="agent_tools" target="tool_calls" edge="1" parent="1" value="tool_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel6" source="messages" target="tool_calls" edge="1" parent="1" value="message_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel7" source="agents" target="agent_memory" edge="1" parent="1" value="agent_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel8" source="conversations" target="agent_memory" edge="1" parent="1" value="conversation_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERzeroToOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="15 Knowledge &amp; retrieval" id="erd15">
+    <mxGraphModel pageWidth="1450" pageHeight="872" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Knowledge &amp; retrieval   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_bases" value="knowledge_bases&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;   name  text&#10;FK  embedding_model_id  → ai_models&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="373" width="327" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_documents" value="knowledge_documents&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  base_id  uuid&#10;FK  file_id  → files&#10;   name  text&#10;   revision  integer&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="440" y="74" width="270" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="document_chunks" value="document_chunks&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  document_id  uuid&#10;   position  integer&#10;   body  text&#10;   source_page?  integer&#10;   embedding?  vector(1536)&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="778" y="74" width="270" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_grants" value="knowledge_grants&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  base_id  uuid&#10;FK  role_id  → roles&#10;   permission  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="440" y="373" width="270" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="agent_bases" value="agent_bases&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  agent_id  → agents&#10;FK  base_id  uuid&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="440" y="618" width="270" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="citations" value="citations&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  message_id  → messages&#10;FK  chunk_id  uuid&#10;   score?  numeric(24,8)&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1116" y="102" width="279" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="knowledge_bases" target="knowledge_documents" edge="1" parent="1" value="base_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="knowledge_documents" target="document_chunks" edge="1" parent="1" value="document_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="knowledge_bases" target="knowledge_grants" edge="1" parent="1" value="base_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="knowledge_bases" target="agent_bases" edge="1" parent="1" value="base_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" source="document_chunks" target="citations" edge="1" parent="1" value="chunk_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="16 Testing &amp; migration assistant" id="erd16">
+    <mxGraphModel pageWidth="1154" pageHeight="1053" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Testing &amp; migration assistant   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="test_suites" value="test_suites&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  workflow_id  → workflows&#10;   name  text&#10;FK  owner_id  → memberships&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="47" y="715" width="293" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="test_cases" value="test_cases&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  suite_id  uuid&#10;   name  text&#10;   input_data  jsonb&#10;   mock_responses  jsonb&#10;   assertions  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="411" y="688" width="292" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="test_results" value="test_results&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  case_id  uuid&#10;FK  version_id  → workflow_versions&#10;FK  run_id?  → runs&#10;   status  text&#10;   actual  jsonb&#10;   coverage  jsonb&#10;   score?  numeric(24,8)&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="771" y="660" width="328" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="workflow_imports" value="workflow_imports&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;   source_platform  text&#10;FK  file_id  → files&#10;FK  workflow_id?  → workflows&#10;   state  text&#10;   compatibility  numeric(24,8)&#10;   report  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="346" width="297" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="node_mappings" value="node_mappings&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  import_id  uuid&#10;   source_key  text&#10;   target_key?  text&#10;   method  text&#10;   state  text&#10;   notes?  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="421" y="360" width="270" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="pinned_examples" value="pinned_examples&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  workflow_id  → workflows&#10;   node_key  text&#10;   name  text&#10;   payload  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="58" y="74" width="270" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="test_suites" target="test_cases" edge="1" parent="1" value="suite_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="test_cases" target="test_results" edge="1" parent="1" value="case_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="workflow_imports" target="node_mappings" edge="1" parent="1" value="import_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="17 Subscriptions &amp; invoices" id="erd17">
+    <mxGraphModel pageWidth="1440" pageHeight="924" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Subscriptions &amp; invoices   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="plans" value="plans&#10;&#10;PK  id  uuid&#10;   code  text&#10;   revision  integer&#10;   name  text&#10;   price  numeric(24,8)&#10;   currency  char(3)&#10;   interval_unit  text&#10;   entitlements  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="61" y="374" width="249" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="subscriptions" value="subscriptions&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  plan_id  uuid&#10;   provider  text&#10;   external_key  text&#10;   status  text&#10;   period_start  timestamptz&#10;   period_end  timestamptz&#10;   cancel_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="395" y="360" width="270" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="invoices" value="invoices&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  subscription_id  uuid&#10;   invoice_no  text&#10;   issued_on  date&#10;   due_on  date&#10;   currency  char(3)&#10;   total  numeric(24,8)&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="733" y="360" width="289" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="invoice_lines" value="invoice_lines&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  invoice_id  uuid&#10;   description  text&#10;   quantity  numeric(24,8)&#10;   unit_price  numeric(24,8)&#10;   tax_amount  numeric(24,8)&#10;   line_total  numeric(24,8)&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1098" y="204" width="279" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="payments" value="payments&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  invoice_id  uuid&#10;   provider  text&#10;   transaction_key  text&#10;   amount  numeric(24,8)&#10;   currency  char(3)&#10;   state  text&#10;   paid_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1090" y="531" width="295" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="billing_events" value="billing_events&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;   provider  text&#10;   event_key  text&#10;   payload_digest  text&#10;   processed_at?  timestamptz&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="75" width="281" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="plans" target="subscriptions" edge="1" parent="1" value="plan_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="subscriptions" target="invoices" edge="1" parent="1" value="subscription_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="invoices" target="invoice_lines" edge="1" parent="1" value="invoice_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="invoices" target="payments" edge="1" parent="1" value="invoice_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="18 Metering, analytics &amp; audit" id="erd18">
+    <mxGraphModel pageWidth="2015" pageHeight="858" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Metering, analytics &amp; audit   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="usage_reservations" value="usage_reservations&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  run_id  → runs&#10;   metric  text&#10;   quantity  numeric(24,8)&#10;   state  text&#10;   expires_at  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="130" width="279" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="usage_ledger" value="usage_ledger&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  subscription_id?  → subscriptions&#10;FK  run_id?  → runs&#10;FK  call_id?  → model_calls&#10;   metric  text&#10;   quantity  numeric(24,8)&#10;   amount  numeric(24,8)&#10;   currency  char(3)&#10;   billing_key  text&#10;   occurred_at  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="356" y="74" width="306" height="378" as="geometry" />
+        </mxCell>
+        <mxCell id="budgets" value="budgets&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  department_id?  → departments&#10;FK  agent_id?  → agents&#10;   metric  text&#10;   ceiling  numeric(24,8)&#10;   period_start  timestamptz&#10;   period_end  timestamptz&#10;   policy  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="694" y="102" width="300" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="daily_metrics" value="daily_metrics&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  workflow_id  → workflows&#10;   day  date&#10;   metric  text&#10;   value  numeric(24,8)&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1027" y="144" width="279" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="dashboards" value="dashboards&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;   name  text&#10;   layout  jsonb&#10;FK  owner_id  → memberships&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1338" y="144" width="293" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="report_schedules" value="report_schedules&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  dashboard_id  uuid&#10;   cron  text&#10;   timezone  text&#10;   recipients  jsonb&#10;   format  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1350" y="521" width="270" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="audit_log" value="audit_log&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  actor_id?  → memberships&#10;   action  text&#10;   resource_kind  text&#10;   resource_key  text&#10;   request_key  text&#10;   details  jsonb&#10;   occurred_at  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1663" y="102" width="296" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="dashboards" target="report_schedules" edge="1" parent="1" value="dashboard_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="19 Templates &amp; sector bundles" id="erd19">
+    <mxGraphModel pageWidth="1147" pageHeight="698" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Templates &amp; sector bundles   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="templates" value="templates&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;   name  text&#10;   industry  text&#10;   category  text&#10;   description  text&#10;FK  owner_id  → memberships&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="44" y="333" width="293" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="template_versions" value="template_versions&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  template_id  uuid&#10;   revision  integer&#10;   graph  jsonb&#10;   setup_schema  jsonb&#10;   dependencies  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="406" y="346" width="276" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="bundles" value="bundles&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;   name  text&#10;   industry  text&#10;   setup_schema  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="406" y="74" width="276" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="bundle_items" value="bundle_items&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  bundle_id  uuid&#10;FK  template_version_id  uuid&#10;   position  integer&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="762" y="96" width="318" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="template_installs" value="template_installs&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  template_version_id  uuid&#10;FK  workflow_id  → workflows&#10;FK  installed_by  → memberships&#10;   state  text&#10;   mapping  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="750" y="346" width="341" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="templates" target="template_versions" edge="1" parent="1" value="template_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="bundles" target="bundle_items" edge="1" parent="1" value="bundle_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="template_versions" target="bundle_items" edge="1" parent="1" value="template_version_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="template_versions" target="template_installs" edge="1" parent="1" value="template_version_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="20 Omnichannel communication" id="erd20">
+    <mxGraphModel pageWidth="1488" pageHeight="1053" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Omnichannel communication   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="contacts" value="contacts&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;   external_key  text&#10;   display_name  text&#10;   attributes  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="259" width="273" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="contact_channels" value="contact_channels&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  contact_id  uuid&#10;   channel  text&#10;   address  text&#10;   verified_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="417" y="116" width="270" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="consents" value="consents&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  channel_id  uuid&#10;   purpose  text&#10;   granted  boolean&#10;   evidence  text&#10;   occurred_at  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="788" y="74" width="270" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="threads" value="threads&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  contact_id  uuid&#10;FK  connection_id  → connections&#10;FK  agent_id?  → agents&#10;FK  assignee_id?  → memberships&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="405" y="388" width="295" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="campaigns" value="campaigns&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;FK  version_id?  → workflow_versions&#10;   name  text&#10;   audience  jsonb&#10;   state  text&#10;   scheduled_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="386" y="688" width="333" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="communications" value="communications&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  thread_id  uuid&#10;FK  channel_id  uuid&#10;FK  campaign_id?  uuid&#10;   direction  text&#10;   body  text&#10;   provider_key?  text&#10;   state  text&#10;   sent_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="787" y="374" width="273" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="delivery_events" value="delivery_events&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  communication_id  uuid&#10;   provider_event  text&#10;   status  text&#10;   occurred_at  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1128" y="430" width="305" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="contacts" target="contact_channels" edge="1" parent="1" value="contact_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="contact_channels" target="consents" edge="1" parent="1" value="channel_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="contacts" target="threads" edge="1" parent="1" value="contact_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="threads" target="communications" edge="1" parent="1" value="thread_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" source="contact_channels" target="communications" edge="1" parent="1" value="channel_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel5" source="campaigns" target="communications" edge="1" parent="1" value="campaign_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERzeroToOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel6" source="communications" target="delivery_events" edge="1" parent="1" value="communication_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="21 Document automation &amp; data sync" id="erd21">
+    <mxGraphModel pageWidth="1100" pageHeight="864" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Document automation &amp; data sync   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="document_templates" value="document_templates&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;   name  text&#10;FK  file_id  → files&#10;   revision  integer&#10;   merge_schema  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="471" width="283" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="document_jobs" value="document_jobs&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  run_id  → runs&#10;FK  template_id?  uuid&#10;FK  input_file_id?  → files&#10;FK  output_file_id?  → files&#10;   operation  text&#10;   state  text&#10;   extracted?  jsonb&#10;   confidence?  numeric(24,8)&#10;FK  review_id?  → tasks&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="397" y="416" width="286" height="378" as="geometry" />
+        </mxCell>
+        <mxCell id="sync_jobs" value="sync_jobs&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;FK  source_id  → connections&#10;FK  destination_id  → connections&#10;   direction  text&#10;   mapping  jsonb&#10;   conflict_policy  text&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="75" width="284" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="sync_runs" value="sync_runs&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  job_id  uuid&#10;FK  run_id  → runs&#10;   cursor_before  jsonb&#10;   cursor_after?  jsonb&#10;   stats  jsonb&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="405" y="88" width="270" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="sync_items" value="sync_items&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  sync_run_id  uuid&#10;   source_key  text&#10;   destination_key?  text&#10;   checksum  text&#10;   state  text&#10;   error_code?  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="752" y="88" width="293" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="document_templates" target="document_jobs" edge="1" parent="1" value="template_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERzeroToOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="sync_jobs" target="sync_runs" edge="1" parent="1" value="job_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="sync_runs" target="sync_items" edge="1" parent="1" value="sync_run_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="22 Agency &amp; embedded products" id="erd22">
+    <mxGraphModel pageWidth="1377" pageHeight="830" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Agency &amp; embedded products   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="agency_clients" value="agency_clients&#10;&#10;PK  id  uuid&#10;FK  agency_org_id  → organizations&#10;FK  client_workspace_id  → workspaces&#10;   state  text&#10;   accepted_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="44" y="116" width="316" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="branding" value="branding&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;   domain  text&#10;FK  logo_file_id?  → files&#10;   theme  jsonb&#10;   email_settings  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="393" y="102" width="279" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="client_rates" value="client_rates&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;   metric  text&#10;   unit_price  numeric(24,8)&#10;   currency  char(3)&#10;   effective_from  date&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="704" y="102" width="286" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="embedded_apps" value="embedded_apps&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;   name  text&#10;   client_key  text&#10;   allowed_origins  jsonb&#10;   signing_key_ref  text&#10;   enabled  boolean&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1022" y="75" width="284" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="embedded_sessions" value="embedded_sessions&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  app_id  uuid&#10;FK  member_id  → memberships&#10;   external_subject  text&#10;   token_digest  text&#10;   scopes  jsonb&#10;   expires_at  timestamptz&#10;   revoked_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1006" y="438" width="315" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="embedded_apps" target="embedded_sessions" edge="1" parent="1" value="app_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="23 Marketplace &amp; licensing" id="erd23">
+    <mxGraphModel pageWidth="1720" pageHeight="739" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Marketplace &amp; licensing   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="sellers" value="sellers&#10;&#10;PK  id  uuid&#10;FK  organization_id  → organizations&#10;   display_name  text&#10;   payout_ref  text&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="266" width="281" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="listings" value="listings&#10;&#10;PK  id  uuid&#10;FK  seller_id  uuid&#10;   title  text&#10;   category  text&#10;   state  text&#10;   support_url?  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="401" y="102" width="238" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="listing_releases" value="listing_releases&#10;&#10;PK  id  uuid&#10;FK  listing_id  uuid&#10;   release_tag  text&#10;   package_ref  text&#10;   checksum  text&#10;   price  numeric(24,8)&#10;   currency  char(3)&#10;   review_state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="714" y="75" width="251" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="licenses" value="licenses&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  release_id  uuid&#10;   provider_key  text&#10;   state  text&#10;   expires_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1033" y="102" width="270" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="listing_reviews" value="listing_reviews&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  license_id  uuid&#10;FK  member_id  → memberships&#10;   stars  integer&#10;   body?  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="1372" y="102" width="293" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="seller_payouts" value="seller_payouts&#10;&#10;PK  id  uuid&#10;FK  seller_id  uuid&#10;   provider_key  text&#10;   gross  numeric(24,8)&#10;   commission  numeric(24,8)&#10;   net  numeric(24,8)&#10;   currency  char(3)&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="395" y="373" width="251" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="sellers" target="listings" edge="1" parent="1" value="seller_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="listings" target="listing_releases" edge="1" parent="1" value="listing_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="listing_releases" target="licenses" edge="1" parent="1" value="release_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="licenses" target="listing_reviews" edge="1" parent="1" value="license_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToOne;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" source="sellers" target="seller_payouts" edge="1" parent="1" value="seller_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="24 Desktop, browser &amp; sandbox" id="erd24">
+    <mxGraphModel pageWidth="1111" pageHeight="795" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Desktop, browser &amp; sandbox   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="runner_devices" value="runner_devices&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  member_id  → memberships&#10;FK  device_id  → devices&#10;   name  text&#10;   public_key  text&#10;   policy  jsonb&#10;   state  text&#10;   last_seen_at?  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="44" y="402" width="293" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="recipes" value="recipes&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;   kind  text&#10;   name  text&#10;   revision  integer&#10;   instructions  jsonb&#10;   permissions  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="56" y="75" width="270" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="runner_jobs" value="runner_jobs&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  recipe_id  uuid&#10;FK  attempt_id  → step_attempts&#10;FK  device_id?  uuid&#10;   state  text&#10;   expires_at  timestamptz&#10;   resource_limits  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="406" y="96" width="311" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="runner_artifacts" value="runner_artifacts&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  job_id  uuid&#10;FK  file_id  → files&#10;   kind  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="785" y="138" width="270" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="device_events" value="device_events&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  device_id  uuid&#10;   kind  text&#10;   occurred_at  timestamptz&#10;   details  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="427" y="443" width="270" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="recipes" target="runner_jobs" edge="1" parent="1" value="recipe_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="runner_devices" target="runner_jobs" edge="1" parent="1" value="device_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERzeroToOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="runner_jobs" target="runner_artifacts" edge="1" parent="1" value="job_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" source="runner_devices" target="device_events" edge="1" parent="1" value="device_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="25 Discovery &amp; process mining" id="erd25">
+    <mxGraphModel pageWidth="1098" pageHeight="767" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="Discovery &amp; process mining   /   Module ERD" vertex="1" parent="1" style="text;align=left;fontSize=19;fontStyle=1;">
+          <mxGeometry x="25" y="10" width="700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="studies" value="studies&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  project_id  → projects&#10;FK  owner_id  → memberships&#10;   purpose  text&#10;   questionnaire  jsonb&#10;   consent_ref  text&#10;   retention_until  timestamptz&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="45" y="218" width="300" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="process_cases" value="process_cases&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  study_id  uuid&#10;   case_key  text&#10;   attributes  jsonb&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="424" y="102" width="270" height="211" as="geometry" />
+        </mxCell>
+        <mxCell id="process_events" value="process_events&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  case_id  uuid&#10;   activity  text&#10;   event_key  text&#10;   occurred_at  timestamptz&#10;   duration_ms?  bigint&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="772" y="74" width="270" height="267" as="geometry" />
+        </mxCell>
+        <mxCell id="opportunities" value="opportunities&#10;&#10;PK/FK  workspace_id  uuid&#10;PK  id  uuid&#10;FK  study_id  uuid&#10;   title  text&#10;   frequency  bigint&#10;   minutes_saved  numeric(24,8)&#10;   feasibility  numeric(24,8)&#10;   evidence  jsonb&#10;FK  draft_id?  → ai_drafts&#10;   state  text&#10;   created_at  timestamptz" vertex="1" parent="1" style="rounded=0;fillColor=#F1F7FA;strokeColor=#357C79;fontSize=12;fontFamily=Courier New;align=left;spacing=6;whiteSpace=wrap;">
+          <mxGeometry x="413" y="346" width="290" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" source="studies" target="process_cases" edge="1" parent="1" value="study_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" source="process_cases" target="process_events" edge="1" parent="1" value="case_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" source="studies" target="opportunities" edge="1" parent="1" value="study_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#315A83;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=10;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
