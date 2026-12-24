@@ -20,5 +20,7 @@ def execute(graph: Graph, inputs: dict[str, Value]) -> dict:
                 output=data.copy(),
             )
         )
+        if result.failed:
+            return dict(steps=steps, output=data, status="failed", error=result.message)
         key = routes.get((key, result.port))
-    return dict(steps=steps, output=data)
+    return dict(steps=steps, output=data, status="succeeded")

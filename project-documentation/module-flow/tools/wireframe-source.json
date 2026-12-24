@@ -1,0 +1,4469 @@
+{
+  "m01-f01.png": {
+    "title": "Build and configure draft",
+    "features": [
+      1,
+      2,
+      3,
+      7,
+      8,
+      9,
+      10
+    ],
+    "resources": [
+      "workflows",
+      "node-types",
+      "node-bindings",
+      "connector-versions"
+    ],
+    "id": "M01-F01",
+    "wireframe": [
+      "Workflow tabs and node search",
+      "Trigger → Map fields → IF → Action",
+      "Inspector with connection, sample input, fields, health",
+      "Save · Validate · Test · Publish"
+    ],
+    "steps": [
+      [
+        "Workflow library",
+        "Choose New, name workflow.",
+        "Create revisioned graph in project; open empty canvas with trigger placeholder."
+      ],
+      [
+        "Canvas",
+        "Add trigger/action, accept next-step or AI suggestion, connect ports.",
+        "Instantiate pinned node type and validate port types; keep suggestions as drafts."
+      ],
+      [
+        "Inspector",
+        "Map input fields, select credentials and inspect redacted samples.",
+        "Validate schemas and grants; show unknown mappings and health at affected node."
+      ],
+      [
+        "Validation",
+        "Auto-layout, fix issues, save and validate.",
+        "Persist revision with optimistic concurrency, send saved revision to Simulation Lab."
+      ]
+    ],
+    "exception": [
+      "Invalid ports, missing credentials or stale revision.",
+      "Keep unsaved graph, show exact errors or current revision diff and revalidate after repair."
+    ],
+    "acceptance": "A two-branch graph saves after a bad port is removed, and a simulation opens against its saved revision."
+  },
+  "m01-f02.png": {
+    "title": "Organize and collaborate",
+    "features": [
+      4,
+      5,
+      6,
+      11,
+      13,
+      14,
+      16
+    ],
+    "resources": [
+      "workflows",
+      "workflow-comments",
+      "folders",
+      "versions"
+    ],
+    "id": "M01-F02",
+    "wireframe": [
+      "Open tabs, bookmarks, global search",
+      "Selected graph with collapsed block and collaborator cursors",
+      "Search results, node comments, block parameters",
+      "Open · Save block · Resolve · Compare"
+    ],
+    "steps": [
+      [
+        "Canvas workspace",
+        "Open several drafts and use search/bookmarks.",
+        "Keep per-tab viewport and active node; filter results to grants."
+      ],
+      [
+        "Canvas workspace",
+        "Collapse steps and create reusable group.",
+        "Validate boundary ports, save a versioned block with inputs and outputs."
+      ],
+      [
+        "Comments",
+        "Mention a teammate and review live edits.",
+        "Associate comments with stable nodes, revision and collaborator scope."
+      ],
+      [
+        "Blocks",
+        "Insert pinned block, resolve discussion.",
+        "Revalidate bindings and record resolution; retain prior revision."
+      ]
+    ],
+    "exception": [
+      "Concurrent edit or incompatible reusable block.",
+      "Offer revision conflict or dependency diff; manually resolve before saving."
+    ],
+    "acceptance": "Tabs retain state and collaborators cannot silently overwrite each other's edits."
+  },
+  "m01-f03.png": {
+    "title": "Business review and publish",
+    "features": [
+      12,
+      15,
+      17,
+      18
+    ],
+    "resources": [
+      "workflows",
+      "versions",
+      "reviews",
+      "deployments"
+    ],
+    "id": "M01-F03",
+    "wireframe": [
+      "Business/Developer toggle",
+      "Receive enquiry → Check eligibility → Save customer",
+      "Cost overlay, generated guide, missing accounts",
+      "Review · Edit draft · Request approval · Publish"
+    ],
+    "steps": [
+      [
+        "Business Mode",
+        "Switch labels; propose edit with voice.",
+        "Display same node IDs; convert speech into a reviewable change with ambiguity markers."
+      ],
+      [
+        "Cost overview",
+        "Inspect estimated charges and generated instructions.",
+        "Calculate pinned-graph estimate, mark missing prices, attach guide to revision."
+      ],
+      [
+        "Publish review",
+        "Run required simulations and request approval.",
+        "Bind test result and review to graph checksum, enforce project policy."
+      ],
+      [
+        "Publish review",
+        "Publish approved revision, choose environment.",
+        "Create immutable version; hand off to deployment and trigger activation."
+      ]
+    ],
+    "exception": [
+      "Graph changes after approval or test failure.",
+      "Invalidate stale review and require a fresh passing test; existing deployment stays active."
+    ],
+    "acceptance": "Both views reference the same graph checksum and changed version requires a new review."
+  },
+  "m02-f01.png": {
+    "title": "Accept and dispatch run",
+    "features": [
+      5,
+      6,
+      8,
+      10,
+      11,
+      12,
+      14
+    ],
+    "resources": [
+      "deployments",
+      "triggers",
+      "schedules",
+      "inbound-events",
+      "runs",
+      "outbox"
+    ],
+    "id": "M02-F01",
+    "wireframe": [
+      "Deployment, version, environment",
+      "Calendar/dependency settings and queue class",
+      "Quota, deadline, timezone, event key",
+      "Save · Activate · Run"
+    ],
+    "steps": [
+      [
+        "Run settings",
+        "Set priority, dependencies, business hours, holidays and deadline.",
+        "Validate time zone, cycles, policy and worker class; store config."
+      ],
+      [
+        "Trigger activation",
+        "Activate and receive an authorized event.",
+        "Deduplicate event, snapshot version, commit run plus outbox before dispatch."
+      ],
+      [
+        "Queue status",
+        "Inspect queued/dependency state.",
+        "Start one Temporal workflow by run ID; wait durably for dependencies/allowed time."
+      ],
+      [
+        "Queue status",
+        "Watch entry into running or deadline breach.",
+        "Allocate worker class, record state events, enforce deadline."
+      ]
+    ],
+    "exception": [
+      "Duplicate event, offline worker or unmet dependency.",
+      "Return existing run for duplicate; preserve queued or waiting state and show reason."
+    ],
+    "acceptance": "Duplicate delivery and dispatcher restart produce a single persisted run."
+  },
+  "m02-f02.png": {
+    "title": "Execute and recover failed steps",
+    "features": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      13
+    ],
+    "resources": [
+      "runs",
+      "run-steps",
+      "step-attempts",
+      "run-events",
+      "incidents"
+    ],
+    "id": "M02-F02",
+    "wireframe": [
+      "Step list and run ID",
+      "Completed → Active → Failed, attempt timeline",
+      "Error class, checkpoint, receipt, retry policy",
+      "Retry · Resume · Compensate · Cancel"
+    ],
+    "steps": [
+      [
+        "Timeline",
+        "Observe current step and inputs.",
+        "Resolve pinned node, evaluate mappings, dispatch activity and persist attempts/checkpoint."
+      ],
+      [
+        "Failure detail",
+        "Inspect transient, rate-limit or ambiguous provider failure.",
+        "Classify errors, apply backoff and attempt budget; record uncertain outcomes."
+      ],
+      [
+        "Recovery",
+        "Choose retry, resume or approved fallback.",
+        "Reconcile external receipt by logical key; resume compatible checkpoint with approved alternative."
+      ],
+      [
+        "Recovery",
+        "Approve compensation or stop if remediation fails.",
+        "Execute defined reversible compensation or escalate to human review; append final state."
+      ]
+    ],
+    "exception": [
+      "Worker loses response after CRM write.",
+      "Check external status before retry. Pause for operator if uncertain."
+    ],
+    "acceptance": "Worker restarts recover without a duplicate customer message or CRM row."
+  },
+  "m02-f03.png": {
+    "title": "Control spend and completion",
+    "features": [
+      9,
+      15
+    ],
+    "resources": [
+      "runs",
+      "usage-ledger",
+      "incidents",
+      "run-events"
+    ],
+    "id": "M02-F03",
+    "wireframe": [
+      "Run controls and policy",
+      "Elapsed, spend and estimated duration",
+      "Estimate basis, queue risk and unknown prices",
+      "Pause · Request approval · Cancel"
+    ],
+    "steps": [
+      [
+        "Run controls",
+        "Set run/spend cap.",
+        "Validate against workspace quota and check before chargeable actions."
+      ],
+      [
+        "Forecast",
+        "Inspect predicted completion.",
+        "Estimate from queue and duration history; disclose uncertainty."
+      ],
+      [
+        "Incident",
+        "When limit is near choose allowed pause/stop/escalate.",
+        "Signal workflow durably, preserve completed steps."
+      ],
+      [
+        "Incident",
+        "Approve continuation or close.",
+        "Recheck grants and budget, resume or terminate and record ledger."
+      ]
+    ],
+    "exception": [
+      "Actual spend exceeds estimate or missing price.",
+      "Apply configured conservative policy and stop further chargeable operations if needed."
+    ],
+    "acceptance": "Budget pause remains effective through worker restart and only authorized continuation resumes it."
+  },
+  "m03-f01.png": {
+    "title": "Describe business process and draft",
+    "features": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      13,
+      14,
+      15,
+      17
+    ],
+    "resources": [
+      "ai-requests",
+      "workflows",
+      "node-types"
+    ],
+    "id": "M03-F01",
+    "wireframe": [
+      "Conversation history and language",
+      "Goal, clarifications, graph preview",
+      "Assumptions, missing accounts, operations",
+      "Answer · Generate · Open draft"
+    ],
+    "steps": [
+      [
+        "Assistant chat",
+        "Describe a goal or upload SOP/diagram in English, Hindi or Gujarati.",
+        "Create scoped request and extract permitted input; identify ambiguous details."
+      ],
+      [
+        "Requirement review",
+        "Answer questions about trigger, exceptions, systems and owners.",
+        "Create structured requirement and unresolved dependencies."
+      ],
+      [
+        "Draft preview",
+        "Review nodes, semantic mappings and expressions.",
+        "Generate structured output constrained by approved registry; validate graph and mark uncertainties."
+      ],
+      [
+        "Draft preview",
+        "Accept selected suggestions.",
+        "Create editable draft with assumptions and test/setup tasks; route to builder."
+      ]
+    ],
+    "exception": [
+      "Invalid JSON, unsupported node, ambiguous edge or provider unavailable.",
+      "Reject invalid output; offer bounded regeneration or manual correction, preserve prior graph."
+    ],
+    "acceptance": "A multilingual prompt with an ambiguous trigger produces clarification and a schema-valid editable graph."
+  },
+  "m03-f02.png": {
+    "title": "Refine and optimize draft",
+    "features": [
+      3,
+      8,
+      9,
+      11,
+      12,
+      16
+    ],
+    "resources": [
+      "ai-requests",
+      "workflows",
+      "versions",
+      "test-cases",
+      "test-results"
+    ],
+    "id": "M03-F02",
+    "wireframe": [
+      "Selected workflow and revision history",
+      "Chat and side-by-side node diff",
+      "Cost, security notes and generated cases",
+      "Preview · Accept selection · Test"
+    ],
+    "steps": [
+      [
+        "Editor assistant",
+        "Ask for specific workflow improvement or version explanation.",
+        "Provide authorized redacted graph and registry context, pin base revision."
+      ],
+      [
+        "Proposed diff",
+        "Review docs, cost and security recommendations.",
+        "Validate patch, field mappings, permissions and generated test cases."
+      ],
+      [
+        "Diff",
+        "Accept selected edits or reject.",
+        "Apply new revision after base check, preserve previous version and decisions."
+      ],
+      [
+        "Test lab",
+        "Run generated success/failure scenarios.",
+        "Use fixtures only, compare outputs and record coverage."
+      ]
+    ],
+    "exception": [
+      "Base changed or proposal changes business outcome.",
+      "Show conflict/diff and require explicit rebase or reject untestable patch."
+    ],
+    "acceptance": "Rejection preserves graph; accepted changes have evidence against their actual revision."
+  },
+  "m03-f03.png": {
+    "title": "Diagnose and repair incident",
+    "features": [
+      4,
+      10
+    ],
+    "resources": [
+      "runs",
+      "incidents",
+      "ai-requests",
+      "workflows"
+    ],
+    "id": "M03-F03",
+    "wireframe": [
+      "Failed run with original error",
+      "Likely cause, evidence, patch preview",
+      "Trace summary, test requirements",
+      "Explain · Edit · Test · Accept"
+    ],
+    "steps": [
+      [
+        "Run incident",
+        "Request explanation.",
+        "Collect redacted error, step version and allowed config."
+      ],
+      [
+        "Assistant diagnosis",
+        "Review observed facts, hypotheses and recommended checks.",
+        "Return bounded correction or manual action; preserve original error."
+      ],
+      [
+        "Repair review",
+        "Accept into private draft and simulate.",
+        "Validate patch and compare expected outputs against fixtures."
+      ],
+      [
+        "Repair review",
+        "Submit passing repair for release and select recovery.",
+        "Use review/deploy flow and reconcile uncertain effects before retry."
+      ]
+    ],
+    "exception": [
+      "Insufficient trace or tests fail.",
+      "Retain incident and working deployment; offer manual diagnosis."
+    ],
+    "acceptance": "Mapping error receives reviewable patch whose publication requires passing validation and test."
+  },
+  "m04-f01.png": {
+    "title": "Discover and create operation",
+    "features": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      9,
+      11
+    ],
+    "resources": [
+      "connectors",
+      "node-types",
+      "connector-drafts",
+      "connector-versions"
+    ],
+    "id": "M04-F01",
+    "wireframe": [
+      "App search, OpenAPI/Postman/cURL import",
+      "Operations and request/response schema",
+      "Auth type, method, validation",
+      "Import · Generate draft · Edit · Save"
+    ],
+    "steps": [
+      [
+        "Catalog",
+        "Find app or import OpenAPI/Postman/cURL.",
+        "Search available versions; parse definitions without invoking URLs or retaining embedded secrets."
+      ],
+      [
+        "Import wizard",
+        "Select endpoints and review AI suggestions.",
+        "Normalize auth, method, parameters and response; mark unsupported constructs."
+      ],
+      [
+        "Operation editor",
+        "Edit fields and infer schema from sample, choose standard CRUD action.",
+        "Validate operation contract and mark uncertain fields or hazardous operations."
+      ],
+      [
+        "Editor",
+        "Save private draft.",
+        "Persist manifest and operation IDs; hand off to playground."
+      ]
+    ],
+    "exception": [
+      "Malformed spec or sensitive header.",
+      "Identify file/operation issue and strip secrets; keep private draft pending."
+    ],
+    "acceptance": "CRM OpenAPI becomes typed private draft without network calls during import."
+  },
+  "m04-f02.png": {
+    "title": "Test, install and bind",
+    "features": [
+      7,
+      10,
+      14
+    ],
+    "resources": [
+      "connector-versions",
+      "connector-installs",
+      "node-types",
+      "node-bindings",
+      "connections"
+    ],
+    "id": "M04-F02",
+    "wireframe": [
+      "Versions and test environment",
+      "Request, fixture, response inspector",
+      "Scopes, status, node contract",
+      "Test · Install · Add node"
+    ],
+    "steps": [
+      [
+        "Playground",
+        "Select test credential/fixture and test sample request.",
+        "Validate authorized destination and arguments; record redacted response and schema issues."
+      ],
+      [
+        "Install confirmation",
+        "Review version, permissions and test outcome.",
+        "Create scoped installation pinned to approved version."
+      ],
+      [
+        "Inspector",
+        "Add node, map arguments and bind environment credential.",
+        "Check schema and grant; store connection reference and version dependency."
+      ],
+      [
+        "Inspector",
+        "Simulate and publish if valid.",
+        "Expose mock/test result; hand off to review and deployment."
+      ]
+    ],
+    "exception": [
+      "Expired credential, response violation or missing install grant.",
+      "Keep pending and route to credential setup or revised draft."
+    ],
+    "acceptance": "Installed connector appears in catalog; missing grant blocks publication."
+  },
+  "m04-f03.png": {
+    "title": "Monitor and manage lifecycle",
+    "features": [
+      6,
+      8,
+      12,
+      13
+    ],
+    "resources": [
+      "connectors",
+      "connector-versions",
+      "connector-installs",
+      "incidents",
+      "usage-ledger"
+    ],
+    "id": "M04-F03",
+    "wireframe": [
+      "Providers, health and version filters",
+      "Errors, schema change, dependent workflows",
+      "Usage, compatible fallback, version diff",
+      "Investigate · Test update · Migrate · Disable"
+    ],
+    "steps": [
+      [
+        "Health",
+        "Inspect degraded provider or installed version.",
+        "Aggregate last success, rate limits, auth and failures with timestamps."
+      ],
+      [
+        "Version diff",
+        "Review schema change and fallback.",
+        "Compare pinned contracts, affected mappings and allowed alternatives."
+      ],
+      [
+        "Version diff",
+        "Test compatible update/fallback.",
+        "Run fixtures with environment credentials; maintain existing pin."
+      ],
+      [
+        "Usage detail",
+        "Approve migration or deactivate affected deployment.",
+        "Apply update in new draft, record incident and meter calls."
+      ]
+    ],
+    "exception": [
+      "Breaking change has no compatible migration.",
+      "Preserve old pin where available; explain blocked nodes and manual remediation."
+    ],
+    "acceptance": "Schema change identifies affected workflows and requires compatibility review before migration."
+  },
+  "m05-f01.png": {
+    "title": "Inspect and compare executions",
+    "features": [
+      1,
+      2,
+      3,
+      4,
+      10,
+      11,
+      12
+    ],
+    "resources": [
+      "runs",
+      "run-steps",
+      "step-attempts",
+      "run-events",
+      "versions"
+    ],
+    "id": "M05-F01",
+    "wireframe": [
+      "Status, workflow, date and search",
+      "Timeline and highlighted node path",
+      "Inputs/outputs, comparison and heatmap",
+      "Open · Compare · Export"
+    ],
+    "steps": [
+      [
+        "Runs list",
+        "Filter by workflow, status, time, environment or correlation ID.",
+        "Query authorized projections with pagination and retention."
+      ],
+      [
+        "Run inspector",
+        "Select run and view recorded path.",
+        "Load immutable version, attempts, timestamps and retained outputs."
+      ],
+      [
+        "Compare",
+        "Compare two runs or payloads.",
+        "Align stable nodes, calculate redacted differences, duration and unmatched nodes."
+      ],
+      [
+        "Inspector",
+        "Search logs and inspect slow step.",
+        "Show structured timings/errors and update from persisted event cursor."
+      ]
+    ],
+    "exception": [
+      "Payload expired or incompatible version.",
+      "Show retained metadata and unavailable markers; compare only matching nodes."
+    ],
+    "acceptance": "Two runs can be compared without revealing masked fields or altering history."
+  },
+  "m05-f02.png": {
+    "title": "Triage incident and propose repair",
+    "features": [
+      5,
+      6,
+      7,
+      9,
+      13,
+      14
+    ],
+    "resources": [
+      "incidents",
+      "runs",
+      "run-steps",
+      "ai-requests",
+      "workflows"
+    ],
+    "id": "M05-F02",
+    "wireframe": [
+      "Grouped incidents, affected records",
+      "Error signature, timeline, isolated items",
+      "Diagnosis evidence, repair diff, report",
+      "Assign · Diagnose · Propose · Share"
+    ],
+    "steps": [
+      [
+        "Incident groups",
+        "Group errors and inspect record.",
+        "Fingerprint connector/operation/error class and preserve underlying references."
+      ],
+      [
+        "Failed records",
+        "Isolate failing items.",
+        "Keep item identity, successful checkpoints and permitted payload view."
+      ],
+      [
+        "Repair panel",
+        "Ask AI or draft correction.",
+        "Use sanitized trace and original error; create repair draft and require simulation."
+      ],
+      [
+        "Incident report",
+        "Assign owner and generate support report.",
+        "Record severity/decision trail and authorized redacted report artifact."
+      ]
+    ],
+    "exception": [
+      "Cause unknown or report contains sensitive data.",
+      "Require investigation and mask sensitive details before sharing."
+    ],
+    "acceptance": "Incident links each grouped run and provides redacted actionable evidence."
+  },
+  "m05-f03.png": {
+    "title": "Bulk retry and recovery",
+    "features": [
+      8
+    ],
+    "resources": [
+      "runs",
+      "run-steps",
+      "step-attempts",
+      "incidents"
+    ],
+    "id": "M05-F03",
+    "wireframe": [
+      "Selected failed runs",
+      "Eligibility and reconciliation status",
+      "Retry policy, key and block reason",
+      "Review · Retry eligible · Cancel"
+    ],
+    "steps": [
+      [
+        "Retry preview",
+        "Select failed runs/records.",
+        "Check state, pinned version, grant, attempt budget and logical effect key."
+      ],
+      [
+        "Retry preview",
+        "Confirm eligible retry.",
+        "Reconcile uncertain writes and dispatch selected allowed work."
+      ],
+      [
+        "Recovery timeline",
+        "Watch attempts.",
+        "Append events; preserve completed results and original error."
+      ],
+      [
+        "Incident",
+        "Close resolved issues or escalate blocked items.",
+        "Reconcile final state, usage and unresolved records."
+      ]
+    ],
+    "exception": [
+      "One run already completed or unsafe to retry.",
+      "Exclude it with reason; process only confirmed eligible work."
+    ],
+    "acceptance": "A bulk retry adds attempts only to eligible records and preserves audit decisions."
+  },
+  "m06-f01.png": {
+    "title": "Connect account and grant use",
+    "features": [
+      8,
+      12,
+      13
+    ],
+    "resources": [
+      "connections",
+      "connection-grants",
+      "secret-versions",
+      "connection-access-requests"
+    ],
+    "id": "M06-F01",
+    "wireframe": [
+      "Provider and environment list",
+      "Auth type, scope, redirect/test status",
+      "Connection owner, grant request and dependency",
+      "Authorize · Test · Request access"
+    ],
+    "steps": [
+      [
+        "Connection list",
+        "Choose provider, environment and auth type.",
+        "Create scoped draft and provider consent state."
+      ],
+      [
+        "Authorization",
+        "Authorize OAuth or enter key in write-only field.",
+        "Exchange and vault secret server-side; report scopes without returning token."
+      ],
+      [
+        "Access request",
+        "Request use or temporary access.",
+        "Record exact scope/environment and pending approver."
+      ],
+      [
+        "Inspector",
+        "Choose approved connection and test.",
+        "Validate health and store reference rather than secret value."
+      ]
+    ],
+    "exception": [
+      "Callback fails or scope declined.",
+      "Keep draft disconnected or grant denied, link setup recovery."
+    ],
+    "acceptance": "Builder uses authorized test credential without seeing raw value."
+  },
+  "m06-f02.png": {
+    "title": "Health, renewal and rotation",
+    "features": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "resources": [
+      "connections",
+      "secret-versions",
+      "connection-grants",
+      "connection-checks",
+      "node-bindings"
+    ],
+    "id": "M06-F02",
+    "wireframe": [
+      "Expiring, healthy and revoked filters",
+      "Last test, expiry, dependencies and active version",
+      "Rotation impact and temporary grants",
+      "Reauthorize · Rotate · Revoke"
+    ],
+    "steps": [
+      [
+        "Health",
+        "Inspect failing or expiring credentials.",
+        "Display provider status and scheduled refresh/warning."
+      ],
+      [
+        "Dependencies",
+        "Inspect workflows and temporary grants.",
+        "List authorized graph/deployment bindings and impact."
+      ],
+      [
+        "Rotation",
+        "Authorize and test replacement token.",
+        "Create vault version, verify scope and atomically switch valid active reference."
+      ],
+      [
+        "Rotation",
+        "Retire old version or expired grant.",
+        "Revoke provider access where supported and recheck execution grants; audit."
+      ]
+    ],
+    "exception": [
+      "Replacement test fails or run has uncertain provider state.",
+      "Keep valid old version or pause affected actions; require explicit renewal."
+    ],
+    "acceptance": "Rotation changes future lookup while preserving references, and failed replacement never becomes active."
+  },
+  "m06-f03.png": {
+    "title": "Govern sensitive data and access",
+    "features": [
+      7,
+      9,
+      10,
+      11
+    ],
+    "resources": [
+      "connection-grants",
+      "connection-access-requests",
+      "policies",
+      "audit-log"
+    ],
+    "id": "M06-F03",
+    "wireframe": [
+      "Requests, security policies",
+      "Scope, reason, expiry and detection test",
+      "Redacted access history",
+      "Approve · Restrict · Deny · Revoke"
+    ],
+    "steps": [
+      [
+        "Access review",
+        "Review requested activity and scope.",
+        "Check authority and approval constraints; display dependent workflow."
+      ],
+      [
+        "Security policy",
+        "Set masks and sensitive-field rules.",
+        "Validate safe test data; enforce data filtering before persistence and display."
+      ],
+      [
+        "Access review",
+        "Approve/deny and set expiry.",
+        "Create bounded grant from decision and enforce at API and worker."
+      ],
+      [
+        "Audit",
+        "Inspect renewals, use and changes.",
+        "Show immutable actor/time/resource/outcome evidence, redacted."
+      ]
+    ],
+    "exception": [
+      "Secret pasted into graph or sensitive log.",
+      "Block/warn per policy and point to vault; redact and record security event."
+    ],
+    "acceptance": "Revoking grant prevents subsequently dispatched actions and leaves audit trail."
+  },
+  "m07-f01.png": {
+    "title": "Discover and evaluate recipe",
+    "features": [
+      1,
+      4,
+      5,
+      6,
+      10,
+      11
+    ],
+    "resources": [
+      "templates",
+      "template-versions",
+      "template-installs"
+    ],
+    "id": "M07-F01",
+    "wireframe": [
+      "Industry categories and search",
+      "Preview, included workflow and live demo",
+      "Required connections, cost and statistics",
+      "Preview · Demo · Install"
+    ],
+    "steps": [
+      [
+        "Catalog",
+        "Browse industry and select template.",
+        "List authorized versions and tested requirements."
+      ],
+      [
+        "Detail",
+        "Inspect workflow and cost estimate.",
+        "Compare target registry/provider availability and pricing assumptions."
+      ],
+      [
+        "Demo",
+        "Run synthetic sample and inspect stats.",
+        "Execute isolated fixtures, show expected outputs and evidence."
+      ],
+      [
+        "Detail",
+        "Select install and check duplicates.",
+        "Compare installed version/fingerprint, offer reuse/new copy."
+      ]
+    ],
+    "exception": [
+      "Incompatible version or missing estimate.",
+      "Show blockers and unsupported dependencies before setup."
+    ],
+    "acceptance": "Customer sees required apps and known/unknown cost before install."
+  },
+  "m07-f02.png": {
+    "title": "Install and customize",
+    "features": [
+      2,
+      3,
+      8
+    ],
+    "resources": [
+      "templates",
+      "template-versions",
+      "bundles",
+      "bundle-items",
+      "template-installs",
+      "workflows"
+    ],
+    "id": "M07-F02",
+    "wireframe": [
+      "Project → Accounts → Configuration → Test",
+      "Included resources and setup questions",
+      "Missing bindings, AI diff and progress",
+      "Customize · Install draft · Open"
+    ],
+    "steps": [
+      [
+        "Setup wizard",
+        "Select project and bundle components.",
+        "Prepare new IDs and dependency/install plan."
+      ],
+      [
+        "Customization",
+        "Describe desired changes and preview AI patch.",
+        "Generate scoped proposal and validate graph."
+      ],
+      [
+        "Setup",
+        "Connect authorized accounts and fill fields.",
+        "Remap references, validate environment/grants; instantiate sanitized drafts."
+      ],
+      [
+        "Install review",
+        "Review and run fixtures.",
+        "Commit idempotent installation, link individual resources and test/publish."
+      ]
+    ],
+    "exception": [
+      "Required account or bundle item fails setup.",
+      "Show per-item blockers and retry missing parts without duplication."
+    ],
+    "acceptance": "Bundle creates new scoped resources and inactive deployments pending tests."
+  },
+  "m07-f03.png": {
+    "title": "Create and version private template",
+    "features": [
+      7,
+      9
+    ],
+    "resources": [
+      "templates",
+      "template-versions",
+      "template-installs",
+      "versions"
+    ],
+    "id": "M07-F03",
+    "wireframe": [
+      "Private library and installed versions",
+      "Source workflow, manifest, change notes",
+      "Sanitization, dependencies and tests",
+      "Create · Publish version · Review update"
+    ],
+    "steps": [
+      [
+        "Library",
+        "Save tested workflow as private template.",
+        "Sanitize snapshot and remove source credentials/private data."
+      ],
+      [
+        "Author review",
+        "Add sample I/O, requirements and notes.",
+        "Validate dependencies and fixtures; create immutable template version."
+      ],
+      [
+        "Update diff",
+        "Inspect new release against installed customization.",
+        "Mark breaking changes/conflicts and show optional upgrade."
+      ],
+      [
+        "Update review",
+        "Apply selected updates into draft and retest.",
+        "Remap references; preserve current deployed version."
+      ]
+    ],
+    "exception": [
+      "Customized node conflicts with update.",
+      "Keep prior version; ask manual decision and require tests."
+    ],
+    "acceptance": "Upgrade cannot silently overwrite existing published workflow."
+  },
+  "m08-f01.png": {
+    "title": "Set up departments and ownership",
+    "features": [
+      1,
+      2,
+      4,
+      7,
+      8
+    ],
+    "resources": [
+      "organizations",
+      "workspaces",
+      "memberships",
+      "departments",
+      "projects",
+      "roles",
+      "policies"
+    ],
+    "id": "M08-F01",
+    "wireframe": [
+      "Workspace switcher, members",
+      "Departments, projects, primary/backup owners",
+      "Role scopes, approval policy, spend caps",
+      "Invite · Assign · Set policy"
+    ],
+    "steps": [
+      [
+        "Settings",
+        "Create/select workspace, invite teammates.",
+        "Verify organization authority; create expiring invitations and scoped membership."
+      ],
+      [
+        "Departments",
+        "Assign members, budget and project boundaries.",
+        "Validate role and department policy with explicit grants."
+      ],
+      [
+        "Ownership",
+        "Set primary/backup and approval hierarchy.",
+        "Check active owners and reviewer authority; record policy."
+      ],
+      [
+        "Budget",
+        "Review limits and client isolation.",
+        "Apply limits for new actions; enforce workspace-scoped resource access."
+      ]
+    ],
+    "exception": [
+      "Invalid invitation or transfer leaves no owner.",
+      "Keep pending invitation or reject transfer until replacement nominated."
+    ],
+    "acceptance": "Two client workspaces have isolated project and connection grants."
+  },
+  "m08-f02.png": {
+    "title": "Collaborate and maintain work",
+    "features": [
+      3,
+      5,
+      6,
+      12
+    ],
+    "resources": [
+      "workflow-comments",
+      "workflows",
+      "approval-tasks",
+      "audit-log"
+    ],
+    "id": "M08-F02",
+    "wireframe": [
+      "Members and project workflows",
+      "Collaborators, discussions and tasks",
+      "Owner, due date and activity",
+      "Discuss · Assign · Resolve"
+    ],
+    "steps": [
+      [
+        "Team workspace",
+        "Open project and inspect collaborators.",
+        "Show authorized members, presence and task activity."
+      ],
+      [
+        "Discussion",
+        "Create node discussion and maintenance task.",
+        "Store linked discussion, task and eligible assignee."
+      ],
+      [
+        "Maintenance",
+        "Reassign or complete task.",
+        "Record status, decision history and notify assignee."
+      ],
+      [
+        "Activity",
+        "Filter team/department report.",
+        "Aggregate scoped audit activity and export permitted rows."
+      ]
+    ],
+    "exception": [
+      "Assigned member loses access.",
+      "Revoke immediate access and surface task for reassignment."
+    ],
+    "acceptance": "Role changes block future work while comments and task history remain."
+  },
+  "m08-f03.png": {
+    "title": "Clone, access review and offboard",
+    "features": [
+      9,
+      10,
+      11
+    ],
+    "resources": [
+      "workspaces",
+      "memberships",
+      "roles",
+      "project-members",
+      "connection-grants",
+      "audit-log"
+    ],
+    "id": "M08-F03",
+    "wireframe": [
+      "Workspace clone and member selection",
+      "Copy plan, access diff, ownership checklist",
+      "Dependencies and review findings",
+      "Clone sanitized · Transfer · Revoke"
+    ],
+    "steps": [
+      [
+        "Clone wizard",
+        "Select allowed configuration/templates to clone.",
+        "Generate new scoped IDs, exclude live secrets, sessions and deployments."
+      ],
+      [
+        "Access review",
+        "Review inherited roles, direct grants and dormant users.",
+        "Calculate effective permission and ownership evidence."
+      ],
+      [
+        "Offboarding",
+        "Transfer responsibility, revoke member/grants/sessions as required.",
+        "Apply ownership and revocation changes with audit decision."
+      ],
+      [
+        "Access review",
+        "Verify clone or access results.",
+        "Check tenant isolation and show incomplete setup."
+      ]
+    ],
+    "exception": [
+      "No valid replacement owner or target scope missing.",
+      "Block affected change, retain previous ownership, resolve and retry."
+    ],
+    "acceptance": "Offboarded user cannot access former workspace and every active flow has an owner."
+  },
+  "m09-f01.png": {
+    "title": "Measure usage, savings and outcomes",
+    "features": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      9,
+      13
+    ],
+    "resources": [
+      "usage-ledger",
+      "usage-aggregates",
+      "metric-definitions",
+      "metric-values",
+      "runs"
+    ],
+    "id": "M09-F01",
+    "wireframe": [
+      "Date, project, department filters",
+      "Runs, success, cost, hours saved, revenue and ROI",
+      "Metric formula, source quality, assumptions",
+      "Compare · Edit assumptions · Export"
+    ],
+    "steps": [
+      [
+        "Overview",
+        "Select range and department.",
+        "Aggregate authorized logical runs, attempts, tokens, cost and unknown pricing."
+      ],
+      [
+        "Metric detail",
+        "Drill into cost or performance and business outcome.",
+        "Link to source records and definition; show attribution basis."
+      ],
+      [
+        "ROI calculator",
+        "Enter measured manual duration, frequency, coverage and cost.",
+        "Compute savings and net ROI, disclose formula and exclusions."
+      ],
+      [
+        "Overview",
+        "Compare periods or departments and save view.",
+        "Persist scoped filters and label non-comparable data."
+      ]
+    ],
+    "exception": [
+      "Late events or missing baseline/price.",
+      "Explain incomplete or estimated metric and reconcile without duplicates."
+    ],
+    "acceptance": "Manager traces hours saved and cost totals to inputs and usage ledger."
+  },
+  "m09-f02.png": {
+    "title": "Identify bottlenecks and forecast",
+    "features": [
+      6,
+      7,
+      8
+    ],
+    "resources": [
+      "runs",
+      "run-steps",
+      "usage-ledger",
+      "usage-aggregates",
+      "incidents"
+    ],
+    "id": "M09-F02",
+    "wireframe": [
+      "Workflow and node ranking",
+      "P95 step/queue time, failure trend, forecast",
+      "Confidence, threshold and risk",
+      "Inspect · Set alert · Review"
+    ],
+    "steps": [
+      [
+        "Performance",
+        "Rank workflows by failure or delay.",
+        "Aggregate run/step distributions by version and period."
+      ],
+      [
+        "Forecast",
+        "Choose time range and inspect usage projection.",
+        "Estimate from observed history, label confidence and sparse data."
+      ],
+      [
+        "Alerts",
+        "Set threshold and authorized recipient.",
+        "Validate policy and persist alert configuration."
+      ],
+      [
+        "Performance",
+        "Open linked slow run or optimization suggestion.",
+        "Record alert and route to operator or AI without changing live workflow."
+      ]
+    ],
+    "exception": [
+      "Insufficient history or threshold due to incomplete evidence.",
+      "Mark unavailable or uncertain forecast and offer manual review."
+    ],
+    "acceptance": "Operator can trace alert to metric and affected node history."
+  },
+  "m09-f03.png": {
+    "title": "Build dashboards and reports",
+    "features": [
+      10,
+      11,
+      12
+    ],
+    "resources": [
+      "metric-definitions",
+      "metric-values",
+      "usage-aggregates",
+      "audit-log"
+    ],
+    "id": "M09-F03",
+    "wireframe": [
+      "Dashboard list, widget choices",
+      "Chart/table editor and analytics chat",
+      "Metric, data filters, recipient and recurrence",
+      "Save · Preview PDF · Schedule"
+    ],
+    "steps": [
+      [
+        "Dashboard builder",
+        "Add widgets and filters.",
+        "Validate allowed dimensions, store scoped config."
+      ],
+      [
+        "Ask analytics",
+        "Ask about performance and inspect evidence.",
+        "Generate bounded query to permitted metrics, show computation/source."
+      ],
+      [
+        "Report schedule",
+        "Preview PDF, select recipient and local time.",
+        "Render scoped snapshot and validate delivery permission/timezone."
+      ],
+      [
+        "Report schedule",
+        "Activate recurrence and inspect delivery.",
+        "Generate at scheduled occurrence and recheck authorization before delivery, log outcome."
+      ]
+    ],
+    "exception": [
+      "Recipient revoked or no data available.",
+      "Skip revoked recipient and render explicit no-data state."
+    ],
+    "acceptance": "Scheduled report uses saved filter and stops delivery after revoked access."
+  },
+  "m10-f01.png": {
+    "title": "Configure agent and approved capabilities",
+    "features": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      9,
+      10,
+      12,
+      13,
+      14
+    ],
+    "resources": [
+      "agents",
+      "agent-versions",
+      "agent-tools",
+      "agent-teams",
+      "knowledge-collections",
+      "model-configs"
+    ],
+    "id": "M10-F01",
+    "wireframe": [
+      "Agents, roles, tools, memory tabs",
+      "Instructions, personality, allowed tools and team hierarchy",
+      "Supervisor, budget, schedule, model/fallback",
+      "Save draft · Validate · Test"
+    ],
+    "steps": [
+      [
+        "Agent list",
+        "Create agent or team and choose role/supervisor.",
+        "Create scoped draft, identify accountable human and permitted delegation edges."
+      ],
+      [
+        "Configuration",
+        "Set instructions, memory, shared knowledge and allowed tools.",
+        "Resolve collection and tool grants, limit memory retention, reject unapproved actions."
+      ],
+      [
+        "Model & schedule",
+        "Select approved model/fallback, spending cap and schedule.",
+        "Validate model policy, fallback compatibility, quota and schedule timezone."
+      ],
+      [
+        "Validation",
+        "Review team delegation and save version.",
+        "Detect unbounded loops and permission escalation; pin agent version for tests."
+      ]
+    ],
+    "exception": [
+      "Unavailable model or tool lacks grant.",
+      "Disable tool or request access; unresolved requirements prevent activation."
+    ],
+    "acceptance": "A supervisor configures an agent with two allowed tools and explicit budget; unauthorized tools fail validation."
+  },
+  "m10-f02.png": {
+    "title": "Evaluate agent before activation",
+    "features": [
+      6,
+      7,
+      15
+    ],
+    "resources": [
+      "agents",
+      "agent-versions",
+      "agent-runs",
+      "agent-evaluations",
+      "test-cases"
+    ],
+    "id": "M10-F02",
+    "wireframe": [
+      "Agent version and scenario selector",
+      "Simulated conversation, tool trace and scorecard",
+      "Expected behavior, grounding and cost",
+      "Run evaluation · Review · Activate"
+    ],
+    "steps": [
+      [
+        "Test studio",
+        "Choose normal, failure and injection-resistant scenarios.",
+        "Create isolated fixtures and pin agent/model/tool versions."
+      ],
+      [
+        "Evaluation",
+        "Run simulated tasks.",
+        "Limit tool access to mocks and approved reads; record tool request, usage, response and expected checks."
+      ],
+      [
+        "Scorecard",
+        "Review performance, grounded answers and failures.",
+        "Calculate actual case results and link evidence; route uncertain output to supervisor."
+      ],
+      [
+        "Activation",
+        "Approve version and schedule after successful evaluation.",
+        "Create active version with allowed tool grants and limits; keep prior active version on failure."
+      ]
+    ],
+    "exception": [
+      "Tool executes an unapproved call or evaluation falls below policy.",
+      "Block tool and activation, capture trace, correct draft and re-evaluate."
+    ],
+    "acceptance": "An unauthorized tool call is blocked in evaluation and failed case prevents policy-gated activation."
+  },
+  "m10-f03.png": {
+    "title": "Operate and supervise agent",
+    "features": [
+      8,
+      11
+    ],
+    "resources": [
+      "agent-runs",
+      "agent-messages",
+      "tool-calls",
+      "approval-tasks",
+      "usage-ledger"
+    ],
+    "id": "M10-F03",
+    "wireframe": [
+      "Live conversations, scheduled runs and handoffs",
+      "Messages and tool-call timeline",
+      "Spend, supervisor decision, trace and memory source",
+      "Pause · Take over · Approve tool · Stop"
+    ],
+    "steps": [
+      [
+        "Agent console",
+        "Start chat, scheduled or workflow task.",
+        "Create versioned run, resolve allowed context, budget and tool grant."
+      ],
+      [
+        "Tool request",
+        "Review planned sensitive action or delegation request.",
+        "Route to policy-approved tool only; create human task for gated action; await durable response."
+      ],
+      [
+        "Supervisor",
+        "Approve, reject or take over conversation.",
+        "Record one decision, recheck permission and resume/stop appropriate branch."
+      ],
+      [
+        "History",
+        "Review action history and final outcome.",
+        "Persist allowed redacted action traces, memory writes and token/effect usage."
+      ]
+    ],
+    "exception": [
+      "Budget reached, unavailable provider or uncertain tool effect.",
+      "Stop further calls, use approved fallback only if safe, reconcile effect or escalate to human."
+    ],
+    "acceptance": "Human takeover pauses autonomous action and resumes only when supervisor explicitly authorizes the next eligible step."
+  },
+  "m11-f01.png": {
+    "title": "Create study and collect evidence",
+    "features": [
+      1,
+      2,
+      3
+    ],
+    "resources": [
+      "studies",
+      "process-cases",
+      "process-events"
+    ],
+    "id": "M11-F01",
+    "wireframe": [
+      "Studies, data sources",
+      "Questionnaire, case/event table, discovered process path",
+      "Purpose, consent, completeness and time range",
+      "Create · Import · Analyze"
+    ],
+    "steps": [
+      [
+        "Study creation",
+        "Enter business problem, department, process owner and recurring task.",
+        "Create scoped study with purpose, owner, approved evidence types and retention."
+      ],
+      [
+        "Evidence intake",
+        "Upload event log or authorized metadata; map case ID, event and timestamp.",
+        "Validate fields, permission, deduplicate events; reject unapproved or out-of-scope evidence."
+      ],
+      [
+        "Process map",
+        "Choose case grouping and analyze repeated paths.",
+        "Order events by timestamp, show path frequency, queues, handoffs and missing sequence data."
+      ],
+      [
+        "Process map",
+        "Inspect example cases, correct mapping and rerun.",
+        "Store analysis and provenance against study snapshot; expose uncertainty and excluded rows."
+      ]
+    ],
+    "exception": [
+      "Evidence incomplete, inconsistent time zones or missing permission.",
+      "Quarantine invalid rows; ask for approved correction with provenance."
+    ],
+    "acceptance": "Event log yields a traceable process map and excluded invalid records are visible."
+  },
+  "m11-f02.png": {
+    "title": "Score and prioritize automations",
+    "features": [
+      4,
+      5,
+      6
+    ],
+    "resources": [
+      "studies",
+      "opportunities",
+      "process-cases"
+    ],
+    "id": "M11-F02",
+    "wireframe": [
+      "Opportunity list and ranked score",
+      "Candidate automation, observed path and bottleneck",
+      "API availability, effort, time/cost assumptions",
+      "Inspect · Edit estimate · Select"
+    ],
+    "steps": [
+      [
+        "Opportunity analysis",
+        "Review repeated path and candidate automation.",
+        "Generate recommendation linked to observed cases and bottleneck evidence."
+      ],
+      [
+        "Feasibility",
+        "Score available APIs, exceptions, access and implementation complexity.",
+        "Record criteria and evidence; distinguish known from unconfirmed provider capabilities."
+      ],
+      [
+        "Value model",
+        "Enter observed frequency, manual time, coverage and labor cost.",
+        "Calculate potential savings with explicit assumptions and duplicate-overlap checks."
+      ],
+      [
+        "Opportunity review",
+        "Select candidate and confirm assumptions.",
+        "Store reviewed decision, owner, target metric and selected evidence."
+      ]
+    ],
+    "exception": [
+      "Benefit relies on guessed inputs or unsupported provider access.",
+      "Flag uncertain score and require owner correction before investment choice."
+    ],
+    "acceptance": "Process owner can explain recommendation and savings estimate from evidence and editable assumptions."
+  },
+  "m11-f03.png": {
+    "title": "Turn opportunity into workflow and track improvement",
+    "features": [
+      7,
+      8
+    ],
+    "resources": [
+      "opportunities",
+      "workflows",
+      "ai-requests",
+      "metric-values"
+    ],
+    "id": "M11-F03",
+    "wireframe": [
+      "Reviewed opportunities",
+      "Selected baseline, proposed draft and target KPI",
+      "Missing accounts, rollout status, actual outcome",
+      "Create draft · Test · Review results"
+    ],
+    "steps": [
+      [
+        "Opportunity review",
+        "Choose Generate workflow draft.",
+        "Send bounded requirement/evidence to AI builder, create editable private draft."
+      ],
+      [
+        "Draft preview",
+        "Review unresolved accounts and scenarios.",
+        "Validate node contracts and route to setup/testing."
+      ],
+      [
+        "Rollout",
+        "Publish through controlled deployment and link opportunity.",
+        "Persist workflow/deployment ID against study and baseline."
+      ],
+      [
+        "Improvement tracking",
+        "Compare measured results after rollout.",
+        "Recompute comparable actual metrics and record deviations and owner feedback."
+      ]
+    ],
+    "exception": [
+      "Opportunity cannot map to available integrations or post-rollout data is incomplete.",
+      "Keep proposal pending and mark metric unavailable; suggest manual follow-up."
+    ],
+    "acceptance": "An approved opportunity links its source, draft, deployment and before/after measurement."
+  },
+  "m12-f01.png": {
+    "title": "Build safe simulation case",
+    "features": [
+      1,
+      2,
+      3
+    ],
+    "resources": [
+      "test-suites",
+      "test-cases",
+      "test-fixtures",
+      "test-mocks",
+      "workflows"
+    ],
+    "id": "M12-F01",
+    "wireframe": [
+      "Suites, selected version and cases",
+      "Sample input JSON, expected route/output and mocked provider",
+      "Test-only connection, unsupported operations, write interception",
+      "Add fixture · Mock · Run"
+    ],
+    "steps": [
+      [
+        "Test suite",
+        "Choose saved graph revision and create positive/negative/boundary case.",
+        "Pin checksum, node contracts and environment; create case record."
+      ],
+      [
+        "Fixture editor",
+        "Upload sample dataset or ask assistant; define expected output and actions.",
+        "Validate fixture schema, sanitize secrets and link fixture version; mark undefined expectation."
+      ],
+      [
+        "Mock editor",
+        "Configure HTTP/email/payment/WhatsApp response stubs.",
+        "Intercept every side-effect operation; validate mock schema, block real production writes and unknown operations."
+      ],
+      [
+        "Simulation run",
+        "Start case and inspect simulated requests.",
+        "Execute same interpreter in isolated mode; record observed route, outputs, blocked operations and redacted request trace."
+      ]
+    ],
+    "exception": [
+      "A node has no simulation implementation or fixture mismatches schema.",
+      "Mark case Blocked with node reference. Require approved mock or fixture correction."
+    ],
+    "acceptance": "Simulated message/payment/CRM writes never reach live providers and expected output is testable."
+  },
+  "m12-f02.png": {
+    "title": "Exercise failures and compare versions",
+    "features": [
+      4,
+      5,
+      6
+    ],
+    "resources": [
+      "test-cases",
+      "test-results",
+      "test-suites",
+      "runs"
+    ],
+    "id": "M12-F02",
+    "wireframe": [
+      "Case library and run history",
+      "Fault injection rules, branch coverage and output diff",
+      "Failure node, attempts and missed paths",
+      "Inject · Replay suite · Compare"
+    ],
+    "steps": [
+      [
+        "Case editor",
+        "Inject timeout, throttling, invalid credentials, duplicate event or outage.",
+        "Create deterministic fixture responses and failure sequence without live access."
+      ],
+      [
+        "Suite execution",
+        "Replay against selected baseline and candidate.",
+        "Pin inputs across both, run isolated and record branch outcomes, expected effects and attempts."
+      ],
+      [
+        "Coverage",
+        "Review outputs, branch and effect comparison.",
+        "Calculate tested/missing paths, distinguish unsupported case and actual failure."
+      ],
+      [
+        "Failure detail",
+        "Open failing node or fix mock and rerun.",
+        "Link editor to exact version/node; record new results without overwriting prior run."
+      ]
+    ],
+    "exception": [
+      "Candidate schema changed or expected fixture obsolete.",
+      "Show compatibility issue and require updated explicit expectations."
+    ],
+    "acceptance": "Regression suite catches route or attempted external effect changes between versions."
+  },
+  "m12-f03.png": {
+    "title": "Gate publishing and test concurrency",
+    "features": [
+      7,
+      8
+    ],
+    "resources": [
+      "test-suites",
+      "test-results",
+      "reviews",
+      "deployments"
+    ],
+    "id": "M12-F03",
+    "wireframe": [
+      "Release policy, selected test suite",
+      "Case results, coverage and load chart",
+      "Revision checksum, queue delay and required evidence",
+      "Run gate · Start load test · Request review"
+    ],
+    "steps": [
+      [
+        "Release checks",
+        "Select required suites and pass criteria.",
+        "Store policy against version scope, including permitted unsupported operations."
+      ],
+      [
+        "Load plan",
+        "Choose isolated concurrency limit and duration.",
+        "Validate isolated infrastructure and quota, run synthetic workload, collect queue and failure metrics."
+      ],
+      [
+        "Review",
+        "Inspect required test results and evidence.",
+        "Check exact revision/checksum, policy coverage and load outcomes; block if not satisfied."
+      ],
+      [
+        "Review",
+        "Submit or publish eligible version.",
+        "Attach evidence to review/deployment and keep gate state linked."
+      ]
+    ],
+    "exception": [
+      "Revision changes or load test impacts shared environment.",
+      "Invalidate matching gate, stop workload, and reconfigure isolated test resources."
+    ],
+    "acceptance": "Required test failing blocks version publication, and passed tests from older revisions do not bypass gate."
+  },
+  "m13-f01.png": {
+    "title": "Author connector package and node forms",
+    "features": [
+      1,
+      2,
+      4,
+      5,
+      8
+    ],
+    "resources": [
+      "connector-drafts",
+      "node-types",
+      "connector-versions"
+    ],
+    "id": "M13-F01",
+    "wireframe": [
+      "Connector operations, import wizard",
+      "REST/GraphQL operation request, response and pagination",
+      "Dynamic form fields, webhook schema, auth contract",
+      "Import · Generate · Validate draft"
+    ],
+    "steps": [
+      [
+        "Studio New",
+        "Create package or import OpenAPI/Swagger/Postman/database schema.",
+        "Parse non-executably, assign connector and operation IDs, flag unsupported protocols."
+      ],
+      [
+        "Operation authoring",
+        "Define REST/GraphQL, SOAP candidate, mapping, pagination and webhooks.",
+        "Validate request/response types, error contract, constraints and approved endpoints."
+      ],
+      [
+        "Form editor",
+        "Set required fields, dynamic options, dependent choices and guidance.",
+        "Generate form metadata from typed schema; prevent arbitrary unsafe expressions or secret defaults."
+      ],
+      [
+        "Draft validation",
+        "Review AI-generated code or advanced protocol proposal.",
+        "Keep generated implementation in review path; validate manifest, package and runtime restrictions."
+      ]
+    ],
+    "exception": [
+      "Unsupported auth protocol, schema cycle, arbitrary code or unsafe endpoint.",
+      "Mark unsupported and require restricted review; block publish."
+    ],
+    "acceptance": "One internal API operation yields matching editor form and typed worker operation contract."
+  },
+  "m13-f02.png": {
+    "title": "Authorize and certify connector",
+    "features": [
+      3,
+      6
+    ],
+    "resources": [
+      "connector-drafts",
+      "connections",
+      "connector-versions",
+      "test-suites",
+      "reviews"
+    ],
+    "id": "M13-F02",
+    "wireframe": [
+      "Auth setup, cases and review",
+      "OAuth scopes, sample request, response and errors",
+      "Security checklist, compatibility evidence",
+      "Test access · Run cases · Submit review"
+    ],
+    "steps": [
+      [
+        "Auth setup",
+        "Configure API key/OAuth consent, refresh and scopes.",
+        "Save auth metadata, not tokens, then bind authorized test credential."
+      ],
+      [
+        "Testing",
+        "Run positive, pagination, expiry and error cases.",
+        "Validate provider responses and redacted logs in test environment; capture fixtures."
+      ],
+      [
+        "Review",
+        "Submit candidate with permissions and test report.",
+        "Record immutable manifest digest and reviewer grants; check version compatibility and outbound policy."
+      ],
+      [
+        "Review",
+        "Approve or request changes.",
+        "Publish eligible private connector version or send to draft with review feedback."
+      ]
+    ],
+    "exception": [
+      "Certification or test fails.",
+      "Keep candidate unpublished and show precise review blockers."
+    ],
+    "acceptance": "A reviewer sees scope and fixture evidence; failed test prevents certification."
+  },
+  "m13-f03.png": {
+    "title": "Distribute and maintain version",
+    "features": [
+      7
+    ],
+    "resources": [
+      "connector-versions",
+      "connector-installs",
+      "connectors",
+      "listings",
+      "usage-ledger"
+    ],
+    "id": "M13-F03",
+    "wireframe": [
+      "Version channels and installs",
+      "Release notes, private/shared distribution and documentation",
+      "Adoption, errors, compatibility and reviews",
+      "Publish · Install · Deprecate"
+    ],
+    "steps": [
+      [
+        "Release",
+        "Select private distribution or reviewed catalog submission.",
+        "Enforce publication permission and sanitize package metadata; marketplace path requires further listing review."
+      ],
+      [
+        "Catalog",
+        "Authorized builder installs pinned connector version.",
+        "Create workspace installation and expose node metadata; request local connection grants."
+      ],
+      [
+        "Version management",
+        "Publish compatible update and compare installs.",
+        "Produce compatibility report, deprecation notice and dependency impact."
+      ],
+      [
+        "Usage",
+        "Inspect adoption and errors; offer existing consumers migration.",
+        "Link affected drafts and test results; keep installed pin unchanged until migration."
+      ]
+    ],
+    "exception": [
+      "Published version has vulnerability or incompatible external API.",
+      "Mark version unavailable/deprecated, identify dependencies and route to safe updated release."
+    ],
+    "acceptance": "Private connector v1 can be installed and v2 adoption requires explicit compatibility-tested update."
+  },
+  "m14-f01.png": {
+    "title": "Design approval and create task",
+    "features": [
+      2,
+      3,
+      4
+    ],
+    "resources": [
+      "approval-tasks",
+      "approval-stages",
+      "approval-policies",
+      "workflows",
+      "runs"
+    ],
+    "id": "M14-F01",
+    "wireframe": [
+      "Approval node, assignment and stages",
+      "Decision form fields and conditional approval chain",
+      "Eligibility, due time, escalation and path preview",
+      "Validate · Save · Test"
+    ],
+    "steps": [
+      [
+        "Node inspector",
+        "Add approval, choose form, role/assignee and approve/reject paths.",
+        "Validate exact task schema and outgoing ports; pin approval policy in workflow version."
+      ],
+      [
+        "Approval path editor",
+        "Define sequence, escalation, delegation and deadlines.",
+        "Check each eligible approver, policy and deadline; prevent self-approval where required."
+      ],
+      [
+        "Run waiting",
+        "Published workflow reaches approval node.",
+        "Atomically create task and first pending stage using run/step key; Temporal waits durably for decision."
+      ],
+      [
+        "Inbox",
+        "Authorized assignee sees request and opens details.",
+        "Query only permitted tasks and display version, current stage, redacted context and deadline."
+      ]
+    ],
+    "exception": [
+      "No active eligible assignee or creation retried.",
+      "Route to configured escalation; deduplicate pending task by logical step and stage."
+    ],
+    "acceptance": "One run creates one waiting task and cannot continue until recorded decision."
+  },
+  "m14-f02.png": {
+    "title": "Handle inbox and decision",
+    "features": [
+      1,
+      5,
+      6,
+      7
+    ],
+    "resources": [
+      "approval-tasks",
+      "approval-votes",
+      "approval-stages",
+      "run-events"
+    ],
+    "id": "M14-F02",
+    "wireframe": [
+      "My tasks, status and due filters",
+      "Task evidence and decision fields",
+      "Approvers, history, current stage, countdown",
+      "Approve · Reject · Request changes · Delegate"
+    ],
+    "steps": [
+      [
+        "Inbox",
+        "Filter assigned, pending or overdue task and inspect form.",
+        "Return authorized assignments and latest pending stage with revision."
+      ],
+      [
+        "Decision form",
+        "Enter decision, comment and required values on desktop/mobile.",
+        "Validate acting identity, eligibility and form schema; use idempotency key and reject stale stage."
+      ],
+      [
+        "Decision receipt",
+        "Confirm decision and view history.",
+        "Atomically record one decision, advance stage or close task, emit signal/outbox for waiting run."
+      ],
+      [
+        "Run link",
+        "Inspect resumed branch or next-stage pending status.",
+        "Temporal processes unique decision event, resumes appropriate path and records timeline."
+      ]
+    ],
+    "exception": [
+      "Another reviewer already decided, deadline passed or revoked access.",
+      "Return current state without second vote; allow eligible escalation only."
+    ],
+    "acceptance": "Concurrent approval attempts give exactly one final decision, and the correct workflow branch resumes once."
+  },
+  "m14-f03.png": {
+    "title": "Manager oversight and escalation",
+    "features": [
+      8
+    ],
+    "resources": [
+      "approval-tasks",
+      "approval-stages",
+      "approval-votes",
+      "audit-log"
+    ],
+    "id": "M14-F03",
+    "wireframe": [
+      "Manager workflow/team filters",
+      "Pending queue, SLA, escalations and outcomes",
+      "Ownership, affected run, approval history",
+      "Reassign · Escalate · Open run"
+    ],
+    "steps": [
+      [
+        "Manager dashboard",
+        "Inspect overdue tasks and owner workload.",
+        "Aggregate authorized stage states and deadline evidence."
+      ],
+      [
+        "Manager dashboard",
+        "Review run context and eligible assignees.",
+        "Check manager grant and role selection; expose policy restrictions."
+      ],
+      [
+        "Escalation",
+        "Reassign or escalate under policy.",
+        "Record assignment change and due policy; notify eligible recipient."
+      ],
+      [
+        "History",
+        "Review decision, expiration and resumed outcome.",
+        "Link immutable votes, task events and run state for audit."
+      ]
+    ],
+    "exception": [
+      "No replacement approver available.",
+      "Mark escalated/blocked and keep workflow waiting until authorized resolution or policy expiry."
+    ],
+    "acceptance": "Overdue task can be escalated without discarding history or letting an unauthorized manager decide."
+  },
+  "m15-f01.png": {
+    "title": "Record permitted browser process",
+    "features": [
+      1,
+      2,
+      4,
+      7
+    ],
+    "resources": [
+      "recipes",
+      "runner-devices",
+      "runner-jobs"
+    ],
+    "id": "M15-F01",
+    "wireframe": [
+      "Recipe list, target origins",
+      "Recording canvas with page actions and selectors",
+      "Session profile, selector alternatives, input schema",
+      "Record · Stop · Edit action · Save"
+    ],
+    "steps": [
+      [
+        "Recipe",
+        "Choose authorized browser context and permitted origins.",
+        "Create isolated session with scoped runner and account policy; maintain separate cookies."
+      ],
+      [
+        "Recorder",
+        "Perform permitted clicks, form inputs and navigation.",
+        "Capture editable action sequence, selectors, timings and sanitized input placeholders."
+      ],
+      [
+        "Editor",
+        "Review selectors, data mapping and session controls.",
+        "Validate origins, allowed actions, required inputs and evidence policy; mark ambiguous selectors."
+      ],
+      [
+        "Recipe",
+        "Save draft and author tests.",
+        "Pin version of recipe and session requirements, clear temporary recording data per retention."
+      ]
+    ],
+    "exception": [
+      "Login requires manual step or page origin/selector changes unexpectedly.",
+      "Pause for authorized user input; avoid recording passwords. Show selector candidates for review."
+    ],
+    "acceptance": "Recorded recipe reproduces intended sample navigation without retaining raw credential fields."
+  },
+  "m15-f02.png": {
+    "title": "Test and automate browser job",
+    "features": [
+      3,
+      5,
+      6
+    ],
+    "resources": [
+      "recipes",
+      "runner-jobs",
+      "runner-artifacts",
+      "run-events"
+    ],
+    "id": "M15-F02",
+    "wireframe": [
+      "Recipe version, schedule and jobs",
+      "Test playback, step status, screenshots/evidence",
+      "Download rules, failure step, allowed outputs",
+      "Run test · Schedule · Retry · Stop"
+    ],
+    "steps": [
+      [
+        "Test playback",
+        "Run approved recipe with synthetic data.",
+        "Dispatch isolated runner using versioned recipe and restricted origin/file access."
+      ],
+      [
+        "Evidence",
+        "Inspect per-step result, screenshots and generated files.",
+        "Redact evidence, store scoped artifact references and mark external side effects and uncertain states."
+      ],
+      [
+        "Schedule",
+        "After pass set schedule/timezone and concurrency policy.",
+        "Create trigger bound to approved recipe and quota; recheck grants at claim."
+      ],
+      [
+        "Job detail",
+        "Inspect run and choose controlled retry or manual review.",
+        "Record attempts, reconcile uncertain page actions and rerun only eligible step/job."
+      ]
+    ],
+    "exception": [
+      "Unexpected dialog, selector failure, download outside approved type or provider action uncertain.",
+      "Stop at safe checkpoint, capture redacted evidence, request review."
+    ],
+    "acceptance": "Recurring browser job pauses when a selector is no longer valid and leaves a reviewable evidence trail."
+  },
+  "m15-f03.png": {
+    "title": "Route job to approved local runner",
+    "features": [
+      8
+    ],
+    "resources": [
+      "runner-devices",
+      "runner-jobs",
+      "runner-artifacts",
+      "device-events"
+    ],
+    "id": "M15-F03",
+    "wireframe": [
+      "Runner selector, online/offline devices",
+      "Job plan and capability requirements",
+      "Device consent, required origin/files, output rules",
+      "Assign · Monitor · Revoke job"
+    ],
+    "steps": [
+      [
+        "Runner selection",
+        "Choose local device for authorized private task.",
+        "Check enrolled device, owner consent, policy and capability."
+      ],
+      [
+        "Job dispatch",
+        "Review job version and permitted files/origins, dispatch.",
+        "Persist unique job and signed lease; device claims if eligible."
+      ],
+      [
+        "Job monitoring",
+        "View progress and pending human interaction.",
+        "Receive authenticated device events and scoped artifact references."
+      ],
+      [
+        "Job completion",
+        "Verify output and finish job.",
+        "Reconcile completion once, record run state and evidence."
+      ]
+    ],
+    "exception": [
+      "Device disconnects or claim expires.",
+      "Keep durable job pending until valid lease or cancel; do not replay uncertain effects blindly."
+    ],
+    "acceptance": "Only an enrolled permitted device can claim job and duplicate completion is idempotent."
+  },
+  "m16-f01.png": {
+    "title": "Receive, prepare and extract documents",
+    "features": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "resources": [
+      "files",
+      "document-jobs",
+      "document-templates",
+      "ai-requests"
+    ],
+    "id": "M16-F01",
+    "wireframe": [
+      "Upload and operation list",
+      "Page preview, OCR, extraction schema and job progress",
+      "Source location, duplicate/check results",
+      "Upload · Process · Extract"
+    ],
+    "steps": [
+      [
+        "Documents intake",
+        "Upload authorized file or select project file.",
+        "Validate type/size, scan, checksum and store scoped object reference; detect duplicate file/version."
+      ],
+      [
+        "Operations",
+        "Choose merge/split/compress/convert or OCR with page ranges.",
+        "Create bounded document job and isolate processing; preserve original and generated artifact reference."
+      ],
+      [
+        "Extraction",
+        "Choose invoice/PO/resume schema and run extraction.",
+        "Validate fields, store source page/coordinates and confidence with model/job metadata."
+      ],
+      [
+        "Results",
+        "Inspect output JSON and document checks.",
+        "Highlight invalid/missing values and route uncertain fields to review."
+      ]
+    ],
+    "exception": [
+      "Corrupt/unsupported input, scan fails or model cannot read a page.",
+      "Reject or quarantine file, preserve source, mark unavailable values and request corrected file/manual review."
+    ],
+    "acceptance": "Invoice fields link to source pages with confidence and missing fields remain unresolved until reviewed."
+  },
+  "m16-f02.png": {
+    "title": "Review and approve extracted records",
+    "features": [
+      5
+    ],
+    "resources": [
+      "document-jobs",
+      "files",
+      "approval-tasks",
+      "approval-votes"
+    ],
+    "id": "M16-F02",
+    "wireframe": [
+      "Review queue, documents",
+      "Document with field evidence and extracted table",
+      "Confidence, source, reviewer edits, validation",
+      "Correct · Approve · Reject"
+    ],
+    "steps": [
+      [
+        "Review queue",
+        "Open low-confidence or sensitive extraction.",
+        "Return assigned permission-scoped review with source and redacted fields."
+      ],
+      [
+        "Field review",
+        "Inspect source, correct value and add reason.",
+        "Validate type and business rule; retain extracted suggestion and corrected record."
+      ],
+      [
+        "Decision",
+        "Approve/reject records and confirm necessary fields.",
+        "Persist one decision and reviewer identity; route back to workflow or reject invalid entries."
+      ],
+      [
+        "Workflow link",
+        "Inspect downstream status.",
+        "Emit approved structured records only and reconcile transfer status."
+      ]
+    ],
+    "exception": [
+      "Reviewer cannot access source or data validation fails.",
+      "Keep pending review and direct owner to resolve permission or missing information."
+    ],
+    "acceptance": "Corrected uncertain invoice amount enters downstream system only after review."
+  },
+  "m16-f03.png": {
+    "title": "Generate and deliver documents",
+    "features": [
+      6,
+      7,
+      8
+    ],
+    "resources": [
+      "document-templates",
+      "document-jobs",
+      "files",
+      "approval-tasks"
+    ],
+    "id": "M16-F03",
+    "wireframe": [
+      "Templates and dataset selection",
+      "Template field mapping, page preview, batch result",
+      "Validation, signing destination, review status",
+      "Preview · Generate · Review · Sign"
+    ],
+    "steps": [
+      [
+        "Template editor",
+        "Choose approved invoice/offer/certificate template and map fields.",
+        "Validate template version, required variables and record schema."
+      ],
+      [
+        "Batch preview",
+        "Choose dataset, preview sample and confirm generation.",
+        "Create idempotent per-record jobs, isolate invalid rows and save output objects."
+      ],
+      [
+        "Review",
+        "Inspect generated files and request approval where required.",
+        "Collect decision against artifacts/version; keep failed items visible."
+      ],
+      [
+        "Delivery",
+        "Choose authorized e-signature or export destination.",
+        "Send approved artifact with stable operation key, record provider status and completed file."
+      ]
+    ],
+    "exception": [
+      "Invalid row or ambiguous signer response.",
+      "Record item failure separately; reconcile signature status before resend."
+    ],
+    "acceptance": "Batch generates approved documents with invalid rows reported separately and traceable source/template."
+  },
+  "m17-f01.png": {
+    "title": "Define digital employee role",
+    "features": [
+      1,
+      2,
+      3
+    ],
+    "resources": [
+      "agents",
+      "agent-versions",
+      "agent-tools",
+      "knowledge-collections",
+      "approval-tasks"
+    ],
+    "id": "M17-F01",
+    "wireframe": [
+      "Role recipes and team list",
+      "Job description, duties, tools, knowledge and languages",
+      "Manager, spend limit, escalation and schedule",
+      "Setup · Test · Hire"
+    ],
+    "steps": [
+      [
+        "Role catalog",
+        "Choose role and name, manager and business outcomes.",
+        "Create role configuration using agent version and supervisor membership; bind project."
+      ],
+      [
+        "Role setup",
+        "Select allowed apps, knowledge, languages and duties.",
+        "Resolve tool grants, collection permissions and allowed actions. Limit role to contract."
+      ],
+      [
+        "Controls",
+        "Define budget, working hours, approval and escalation.",
+        "Validate policy and tests, preserve audit and allowed delegation."
+      ],
+      [
+        "Evaluation",
+        "Run realistic role scenarios and activate after review.",
+        "Simulate actions, score outcomes and activate only reviewed scoped role."
+      ]
+    ],
+    "exception": [
+      "Manager missing or role capability lacks access.",
+      "Keep setup blocked, request specific grants or remove duty."
+    ],
+    "acceptance": "A role has accountable manager and approved list of exact tasks before activation."
+  },
+  "m17-f02.png": {
+    "title": "Operate role-specific assignments",
+    "features": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "resources": [
+      "agent-runs",
+      "tool-calls",
+      "workflows",
+      "approval-tasks",
+      "communications",
+      "document-jobs"
+    ],
+    "id": "M17-F02",
+    "wireframe": [
+      "Role task queue, department filter",
+      "Task instructions, proposed actions and status",
+      "Required approval, assigned manager, data access",
+      "Assign · Review plan · Pause · Take over"
+    ],
+    "steps": [
+      [
+        "Role dashboard",
+        "Assign task such as lead qualify, candidate triage, invoice review, campaign summary or hospitality enquiry.",
+        "Create scoped agent run with role and task inputs; choose approved workflow/tools only."
+      ],
+      [
+        "Work queue",
+        "Inspect proposed actions and needed context.",
+        "Check business prerequisites and document/customer permissions; show planned operations and cost."
+      ],
+      [
+        "Human gate",
+        "Review contact, finance, HR or customer-facing sensitive decision.",
+        "Create human approval where policy requires; reject unapproved action; resume only after durable decision."
+      ],
+      [
+        "Result",
+        "Inspect outcome, evidence and follow-up task.",
+        "Record delivery/write confirmation, unresolved exception and handoff to responsible manager."
+      ]
+    ],
+    "exception": [
+      "Role exceeds permissions, encounters uncertain transaction or handoff needed.",
+      "Pause actions, surface original evidence to manager and log escalation."
+    ],
+    "acceptance": "Role performs approved simulated job and cannot send or write outside configured tool permissions."
+  },
+  "m17-f03.png": {
+    "title": "Manage performance and limits",
+    "features": [
+      4
+    ],
+    "resources": [
+      "agent-runs",
+      "usage-ledger",
+      "metric-values",
+      "approval-tasks"
+    ],
+    "id": "M17-F03",
+    "wireframe": [
+      "Employees, active/paused and manager",
+      "Task completion, quality, time saved and cost",
+      "Evidence, outstanding escalation and budget",
+      "Review daily report · Pause · Modify role"
+    ],
+    "steps": [
+      [
+        "Performance",
+        "Open daily/monthly role report.",
+        "Aggregate task outcomes, confirmed effects, measured costs and unresolved items."
+      ],
+      [
+        "Review",
+        "Compare actual performance with explicit targets.",
+        "Link metrics to agent/tool histories and manager feedback; label estimates."
+      ],
+      [
+        "Manager controls",
+        "Pause or update duties, tools or spending cap.",
+        "Apply authorized state/limits immediately where applicable; create new version for behavior changes."
+      ],
+      [
+        "Re-evaluation",
+        "Test and approve updated role.",
+        "Run quality cases and pin new version; preserve prior role history."
+      ]
+    ],
+    "exception": [
+      "Target fails or budget reached.",
+      "Notify manager and pause relevant future work; preserve last state."
+    ],
+    "acceptance": "Manager sees actual task outcomes and can pause role before another approved operation."
+  },
+  "m18-f01.png": {
+    "title": "Onboard client and brand portal",
+    "features": [
+      1,
+      2,
+      3
+    ],
+    "resources": [
+      "agency-clients",
+      "workspaces",
+      "branding",
+      "memberships",
+      "connections"
+    ],
+    "id": "M18-F01",
+    "wireframe": [
+      "Client portfolio search and status",
+      "Client workspace setup, invitation, logo and portal preview",
+      "Consent, isolated role and environment",
+      "Invite · Accept link · Preview brand"
+    ],
+    "steps": [
+      [
+        "Portfolio",
+        "Create client link or invite client owner.",
+        "Create pending relationship, target workspace and separate scoped onboarding invitation."
+      ],
+      [
+        "Client onboarding",
+        "Client accepts link and connects own accounts.",
+        "Verify client identity and consent, provision local membership and credential grants without revealing secrets to agency."
+      ],
+      [
+        "Branding",
+        "Upload approved assets and set brand, language/domain candidate.",
+        "Validate asset and domain ownership workflow; store branded configuration protected by client scope."
+      ],
+      [
+        "Portfolio",
+        "Inspect setup checklist and client dashboard.",
+        "Show allowed project links, status and missing setup without crossing client records."
+      ]
+    ],
+    "exception": [
+      "Client declines link or domain verification fails.",
+      "Keep link pending/rejected or default brand; avoid activation for unaccepted relationship."
+    ],
+    "acceptance": "Two clients have distinct workspaces, branding and credentials; client sees only own permitted resources."
+  },
+  "m18-f02.png": {
+    "title": "Deliver repeatable customer solutions and support",
+    "features": [
+      4,
+      7,
+      8
+    ],
+    "resources": [
+      "agency-clients",
+      "bundles",
+      "template-installs",
+      "incidents",
+      "audit-log"
+    ],
+    "id": "M18-F02",
+    "wireframe": [
+      "Client selector, templates and support tickets",
+      "Setup plan, open cases and branded report preview",
+      "Permission, deployment status and report recipient",
+      "Install bundle · Assign case · Preview report"
+    ],
+    "steps": [
+      [
+        "Client delivery",
+        "Select sanctioned template and target workspace.",
+        "Verify relationship and project grant, create sanitized install plan with new IDs."
+      ],
+      [
+        "Setup",
+        "Guide client owner to connect and test resources.",
+        "Check local accounts and test evidence; keep activation gated through client policy."
+      ],
+      [
+        "Support",
+        "Create case from client incident and assign agent.",
+        "Scope case/access to the client's grants; link run and redacted evidence."
+      ],
+      [
+        "Reports",
+        "Generate branded report and let authorized client inspect.",
+        "Apply client branding and scoped usage filter; record recipient and delivery status."
+      ]
+    ],
+    "exception": [
+      "Agency staff lacks client permission or content contains cross-client data.",
+      "Deny access and trim report to permitted scope; request client-local authorization."
+    ],
+    "acceptance": "An agency installs same bundle for two clients, and support/report data remains separated."
+  },
+  "m18-f03.png": {
+    "title": "Client prices and profitability",
+    "features": [
+      5,
+      6
+    ],
+    "resources": [
+      "client-rates",
+      "subscriptions",
+      "invoices",
+      "usage-ledger",
+      "agency-clients"
+    ],
+    "id": "M18-F03",
+    "wireframe": [
+      "Plans, client rates, billing period",
+      "Cost, markup, revenue and margin per client",
+      "Currency, invoice state and usage lineage",
+      "Set rate · Preview invoice · Reconcile"
+    ],
+    "steps": [
+      [
+        "Plans",
+        "Configure allowed plan, price and markup for client.",
+        "Validate commercial policy, currency, effective dates and rate version."
+      ],
+      [
+        "Usage reconciliation",
+        "Review client usage and provider/platform costs.",
+        "Deduplicate logical usage, distinguish attempts, reconcile period totals to client workspace."
+      ],
+      [
+        "Preview invoice",
+        "Review line items and adjustments.",
+        "Generate draft immutable-price line snapshots with evidence; require authorized issue/sandbox step."
+      ],
+      [
+        "Profit report",
+        "Compare revenue and actual costs, inspect unpaid/suspended status.",
+        "Calculate transparently and route authorized lifecycle controls and billing disputes."
+      ]
+    ],
+    "exception": [
+      "Usage reconciliation mismatch, unknown price or payment uncertain.",
+      "Hold invoice/adjustment and reconcile transaction state with evidence."
+    ],
+    "acceptance": "Client invoices reflect only its usage and effective prices; no cross-client billing leakage."
+  },
+  "m19-f01.png": {
+    "title": "Register seller and publish listing",
+    "features": [
+      1,
+      2,
+      3
+    ],
+    "resources": [
+      "sellers",
+      "listings",
+      "listing-releases",
+      "templates",
+      "connector-versions",
+      "agents"
+    ],
+    "id": "M19-F01",
+    "wireframe": [
+      "Seller profile, catalog types",
+      "Listing title, product sample, permissions, tests and support",
+      "Verification status, terms and review findings",
+      "Register · Submit · Revise · Publish"
+    ],
+    "steps": [
+      [
+        "Seller onboarding",
+        "Register developer, identity and payout profile.",
+        "Verify eligibility, establish seller account and scoped financial settings."
+      ],
+      [
+        "Listing editor",
+        "Select reviewed template, connector or agent version; provide details and preview.",
+        "Sanitize source artifact, capture dependency versions, permission and expected cost manifest."
+      ],
+      [
+        "Submission review",
+        "Submit listing with support and commercial terms.",
+        "Run quality, permission and security review; record approved version digest and reviewer decision."
+      ],
+      [
+        "Listing review",
+        "Approve, request changes or reject.",
+        "Publish vetted version only or retain draft and feedback; make eligible catalog searchable."
+      ]
+    ],
+    "exception": [
+      "Seller verification or package review fails.",
+      "Block listing visibility, return specific issue for correction and resubmission."
+    ],
+    "acceptance": "Unreviewed package cannot be acquired by another workspace, and approved public preview contains no private data."
+  },
+  "m19-f02.png": {
+    "title": "Buy, license and install product",
+    "features": [
+      4,
+      5
+    ],
+    "resources": [
+      "listings",
+      "listing-releases",
+      "licenses",
+      "listing-reviews",
+      "template-installs",
+      "connector-installs"
+    ],
+    "id": "M19-F02",
+    "wireframe": [
+      "Catalog categories, search, filters",
+      "Product detail, demo, reviews, price and compatibility",
+      "Permission manifest, target project, license and receipt",
+      "Preview · Acquire · Install · Rate"
+    ],
+    "steps": [
+      [
+        "Product detail",
+        "Browse using category, compatibility and feature filters.",
+        "Query published listings and permitted reviews; show version, permissions, pricing, support and demo."
+      ],
+      [
+        "Acquire license",
+        "Choose free/purchase/subscription option and confirm target workspace.",
+        "Check price snapshot, existing entitlement and plan limits; process configured sandbox/authorized payment idempotently."
+      ],
+      [
+        "Install",
+        "After entitlement confirmation, install in selected project.",
+        "Verify license and dependencies, create local drafts/installation with new scoped IDs, prompt for own credentials."
+      ],
+      [
+        "Review",
+        "Test setup and review product after eligible acquisition.",
+        "Persist verified-buyer review with moderation; link updates and support contact."
+      ]
+    ],
+    "exception": [
+      "Payment uncertain, incompatible package or insufficient entitlement.",
+      "Check provider/payment status first, keep license pending; block install until entitlement and compatibility resolved."
+    ],
+    "acceptance": "Retry of a purchase cannot create a duplicate charge/license, and install never copies seller credentials."
+  },
+  "m19-f03.png": {
+    "title": "Manage release, payout and affiliate",
+    "features": [
+      6,
+      7,
+      8
+    ],
+    "resources": [
+      "listing-releases",
+      "listings",
+      "licenses",
+      "seller-payouts",
+      "usage-ledger"
+    ],
+    "id": "M19-F03",
+    "wireframe": [
+      "Seller listings, versions and earnings",
+      "Release diff, license status, sales and payout ledger",
+      "Commission attribution, refund/dispute and review status",
+      "Submit update · Review payout · Retire"
+    ],
+    "steps": [
+      [
+        "Release manager",
+        "Submit changed product version and compatibility notes.",
+        "Run review and compatibility tests for new release; preserve prior license terms and install pin."
+      ],
+      [
+        "Buyer update",
+        "Notify eligible license holders and show upgrade impact.",
+        "Compare installed version and support; require opt-in migration/test where applicable."
+      ],
+      [
+        "Seller finances",
+        "Inspect earnings, refunds and payout cycle.",
+        "Reconcile paid and refundable transactions, calculate fees and record auditable payout status."
+      ],
+      [
+        "Affiliate",
+        "Configure eligible referral tracking and inspect attribution.",
+        "Store consented attribution and anti-duplicate rules; determine commission from reconciled transaction."
+      ]
+    ],
+    "exception": [
+      "Refund dispute, failed payout or incompatible update.",
+      "Hold affected settlement, show error/evidence and avoid modifying existing install automatically."
+    ],
+    "acceptance": "Seller reporting reconciles a license purchase, refund and commission without duplicate payout."
+  },
+  "m20-f01.png": {
+    "title": "Enroll device and establish connection",
+    "features": [
+      1,
+      2,
+      8
+    ],
+    "resources": [
+      "runner-devices",
+      "device-events"
+    ],
+    "id": "M20-F01",
+    "wireframe": [
+      "Device inventory, platform, health",
+      "Enrollment code, device setup and connection status",
+      "Device owner, allowed capability, version and expiry",
+      "Create enrollment · Pair · Test · Revoke"
+    ],
+    "steps": [
+      [
+        "Device inventory",
+        "Admin creates enrollment for Windows device.",
+        "Issue single-use short-lived scoped enrollment challenge; record pending device owner."
+      ],
+      [
+        "Desktop setup",
+        "Install agent, authenticate enrollment and review permission requests.",
+        "Bind device identity and key to workspace; confirm local owner consent and capability manifest."
+      ],
+      [
+        "Connection status",
+        "Agent establishes authenticated cloud connection and heartbeat.",
+        "Verify credentials, report supported files/desktop capabilities and platform version."
+      ],
+      [
+        "Devices",
+        "Test connection and revoke/renew if needed.",
+        "Record health and rotate identity safely; reject revoked device and subsequent claims."
+      ]
+    ],
+    "exception": [
+      "Enrollment expired, unsupported platform or connection fails.",
+      "Keep unpaired/offline state; create replacement challenge and troubleshoot connectivity."
+    ],
+    "acceptance": "A revoked or unpaired device cannot claim a cloud job."
+  },
+  "m20-f02.png": {
+    "title": "Configure local file and private system triggers",
+    "features": [
+      3,
+      4,
+      7
+    ],
+    "resources": [
+      "recipes",
+      "runner-devices",
+      "device-events",
+      "runner-jobs"
+    ],
+    "id": "M20-F02",
+    "wireframe": [
+      "Local trigger list and private system connectors",
+      "Approved folder/events or system query and mappings",
+      "Data egress, consent, clipboard and destination restrictions",
+      "Authorize path · Test · Activate"
+    ],
+    "steps": [
+      [
+        "Trigger setup",
+        "Choose device and permitted folder/private data connector.",
+        "Check declared capabilities, scoped paths and approved egress policy."
+      ],
+      [
+        "Local setup",
+        "Define events, format, filters and data mapping; request clipboard need separately.",
+        "Require explicit local consent and permission boundaries; validate patterns and test input."
+      ],
+      [
+        "Test",
+        "Generate sample local event or read a fixture.",
+        "Normalize event with stable ID and reference; redact and upload only permitted data."
+      ],
+      [
+        "Activation",
+        "Enable trigger when test passes.",
+        "Bind to approved workflow/version, recheck device state and deduplicate delivered events."
+      ]
+    ],
+    "exception": [
+      "Folder outside allowlist, clipboard permission absent, or private database inaccessible.",
+      "Block access, show exact permission/setup issue; keep inactive."
+    ],
+    "acceptance": "Only explicitly allowed file events create one workflow run per event."
+  },
+  "m20-f03.png": {
+    "title": "Dispatch locally, handle offline and finish",
+    "features": [
+      5,
+      6
+    ],
+    "resources": [
+      "runner-jobs",
+      "runner-artifacts",
+      "device-events",
+      "runs"
+    ],
+    "id": "M20-F03",
+    "wireframe": [
+      "Queued, running and completed local jobs",
+      "Job command, capability and files, lease status",
+      "Deadline, evidence, offline queue, uncertain effect",
+      "Assign · Cancel · Resume · Review"
+    ],
+    "steps": [
+      [
+        "Job plan",
+        "Build local file/desktop action with allowed inputs and output.",
+        "Validate recipe, permission and device capability, persist job ID and expiry."
+      ],
+      [
+        "Dispatch",
+        "Choose online device or queue offline job.",
+        "Cloud broker makes job claimable with unique lease; offline queue cannot execute expired tasks."
+      ],
+      [
+        "Agent job",
+        "Device claims, checks local policy and executes bounded action.",
+        "Emit authenticated progress, capture permitted evidence, use idempotency key for logical effects."
+      ],
+      [
+        "Completion",
+        "Inspect returned artifact and final state.",
+        "Verify ownership and lease, store completion once and resume workflow."
+      ]
+    ],
+    "exception": [
+      "Device lost connectivity after acting or lease expired.",
+      "Reconcile local evidence/status on reconnect; block blind replay or expired work."
+    ],
+    "acceptance": "Offline work resumes only within policy and repeated completion receipt is accepted once."
+  },
+  "m21-f01.png": {
+    "title": "Connect systems and define mapping",
+    "features": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "resources": [
+      "sync-jobs",
+      "connections",
+      "project-tables"
+    ],
+    "id": "M21-F01",
+    "wireframe": [
+      "Source and target connectors",
+      "Direction, schema comparison, field map and transform rules",
+      "Key fields, conflicts, data quality checks",
+      "Test connections · Map · Validate"
+    ],
+    "steps": [
+      [
+        "Connection wizard",
+        "Select source and destination and authorize test access.",
+        "Inspect schemas using granted reads; store connection refs and source/destination scope."
+      ],
+      [
+        "Sync direction",
+        "Choose migration, one-way or two-way with recurrence and identity key.",
+        "Check write grants, conflict rule and loop prevention plan for bidirectional sync."
+      ],
+      [
+        "Mapping",
+        "Map fields and accept AI suggestions only after review.",
+        "Validate type/required constraints, transformations, keys and possible data loss."
+      ],
+      [
+        "Data quality",
+        "Set normalization, duplicates and invalid record rules.",
+        "Save job draft with quality policy and mapping revision."
+      ]
+    ],
+    "exception": [
+      "Missing key, incompatible schema or unapproved destination.",
+      "Block sync and show field-level corrections; keep read-only setup."
+    ],
+    "acceptance": "Two-way sync defines conflict and loop rules before any mutation."
+  },
+  "m21-f02.png": {
+    "title": "Preview and execute incremental sync",
+    "features": [
+      5,
+      6
+    ],
+    "resources": [
+      "sync-jobs",
+      "sync-runs",
+      "sync-items",
+      "runs"
+    ],
+    "id": "M21-F02",
+    "wireframe": [
+      "Job/version and sample filters",
+      "Dry-run create/update/unchanged/conflict counts",
+      "Cursor, proposed records, cost and schedule",
+      "Preview · Test sample · Activate"
+    ],
+    "steps": [
+      [
+        "Preview",
+        "Choose sample and inspect proposed changes.",
+        "Read scoped source/destination, normalize and compute diff without production writes."
+      ],
+      [
+        "Preview",
+        "Review changed rows and approve tested mapping.",
+        "Store dry-run results against job revision, capture initial cursor and expected totals."
+      ],
+      [
+        "Execution",
+        "Activate job or start authorized migration.",
+        "Create unique run, process batches using stable source keys and checkpoints; suppress reprocessing/echo."
+      ],
+      [
+        "Progress",
+        "Inspect incremental cursor and per-item outcomes.",
+        "Persist successful writes/attempts and only advance cursor when eligible checkpoint committed."
+      ]
+    ],
+    "exception": [
+      "Target write uncertain, throttled or record conflicts.",
+      "Reconcile destination key before replay; isolate conflict/failure and continue safe items per policy."
+    ],
+    "acceptance": "Incremental run processes changed records exactly once logically and does not echo two-way writes."
+  },
+  "m21-f03.png": {
+    "title": "Recover and reconcile records",
+    "features": [
+      7,
+      8
+    ],
+    "resources": [
+      "sync-runs",
+      "sync-items",
+      "incidents",
+      "usage-ledger"
+    ],
+    "id": "M21-F03",
+    "wireframe": [
+      "Sync history and rejected rows",
+      "Counts, failed records and checkpoint",
+      "Source vs target value, mismatch reason and evidence",
+      "Correct mapping · Retry item · Verify"
+    ],
+    "steps": [
+      [
+        "Sync detail",
+        "Inspect failed items and current checkpoint.",
+        "Return redacted authorized per-item error, intended action and external result."
+      ],
+      [
+        "Correction",
+        "Resolve bad row or mapping and preview repair.",
+        "Create revised mapping/record correction; validate expected result and version compatibility."
+      ],
+      [
+        "Retry",
+        "Retry only eligible failed items.",
+        "Reuse stable destination identity, reconcile status and record attempts."
+      ],
+      [
+        "Verification report",
+        "Compare counts, matched keys and unmatched fields.",
+        "Produce scoped reconciliation report with unresolved discrepancies and observed totals."
+      ]
+    ],
+    "exception": [
+      "Destination was changed externally while repair pending.",
+      "Show conflict, use configured resolution or ask data owner; do not overwrite automatically."
+    ],
+    "acceptance": "Verification separates successful rows, unresolved errors, conflicts and duplicate suppression with traceable evidence."
+  },
+  "m22-f01.png": {
+    "title": "Connect channel and govern audience consent",
+    "features": [
+      1,
+      4,
+      7
+    ],
+    "resources": [
+      "connections",
+      "contacts",
+      "contact-channels",
+      "consents"
+    ],
+    "id": "M22-F01",
+    "wireframe": [
+      "Channels, provider and contacts",
+      "Channel setup and contact identity/linking",
+      "Consent scope, opt-outs and permission status",
+      "Connect · Test · Record consent"
+    ],
+    "steps": [
+      [
+        "Channels",
+        "Connect approved WhatsApp/email/SMS/other channel account.",
+        "Bind local connection, validate callback signature and available channel operations."
+      ],
+      [
+        "Contacts",
+        "Import or link an authorized contact identity.",
+        "Normalize channel addresses, deduplicate identities within workspace and record source."
+      ],
+      [
+        "Consent",
+        "Record opt-in basis/scope or opt-out preference.",
+        "Store consent event and effective channel preference; check channel-specific policy."
+      ],
+      [
+        "Channels",
+        "Test inbound/outbound with authorized test account.",
+        "Validate callback and send test only under permission and consent."
+      ]
+    ],
+    "exception": [
+      "No consent, unapproved channel or signature invalid.",
+      "Reject/ignore unauthorized delivery and block send with reason."
+    ],
+    "acceptance": "Contact opting out is excluded from next eligible outbound action across relevant campaign."
+  },
+  "m22-f02.png": {
+    "title": "Handle customer inbox and automated replies",
+    "features": [
+      2,
+      3,
+      8
+    ],
+    "resources": [
+      "threads",
+      "communications",
+      "delivery-events",
+      "contacts",
+      "approval-tasks"
+    ],
+    "id": "M22-F02",
+    "wireframe": [
+      "Assigned/unassigned thread list",
+      "Conversation messages, reply composer, workflow handoff",
+      "Contact, consent, sentiment and unresolved decision",
+      "Assign · Reply · Escalate · Close"
+    ],
+    "steps": [
+      [
+        "Team inbox",
+        "Open incoming event and assign thread.",
+        "Verify channel/event ID, deduplicate, link contact and authorized team assignment."
+      ],
+      [
+        "Conversation",
+        "Read conversation and approved reply suggestions.",
+        "Use permitted templates or AI context, show source/uncertainty and escalation triggers."
+      ],
+      [
+        "Reply",
+        "Draft or approve outgoing message.",
+        "Recheck consent, template/provider rules, allowed channel and operator grant immediately before send."
+      ],
+      [
+        "Thread detail",
+        "Inspect send receipt, response metrics and close/escalate.",
+        "Reconcile delivery events and store conversation analysis with visible basis."
+      ]
+    ],
+    "exception": [
+      "Provider throttles, sentiment uncertain, consent withdrawn or duplicate callback.",
+      "Retry only eligible logical sends after reconciliation; route uncertain sensitive content to person."
+    ],
+    "acceptance": "A duplicate incoming callback creates one thread event and an opted-out contact receives no new automated reply."
+  },
+  "m22-f03.png": {
+    "title": "Manage journey and delivery results",
+    "features": [
+      5,
+      6
+    ],
+    "resources": [
+      "campaigns",
+      "communications",
+      "delivery-events",
+      "consents",
+      "run-events"
+    ],
+    "id": "M22-F03",
+    "wireframe": [
+      "Journeys and campaign filters",
+      "Audience segment, approved template, delay and fallback",
+      "Eligible/blocked contacts, schedule, delivered/read/failure counts",
+      "Preview · Schedule · Launch · Stop"
+    ],
+    "steps": [
+      [
+        "Journey builder",
+        "Choose segment and channel sequence with approved content.",
+        "Resolve contact set, consent status, template constraints and rate policy; preview exact audience."
+      ],
+      [
+        "Schedule",
+        "Set local timezone, frequency, exclusions and test case.",
+        "Validate campaign scope and expected send counts; use test fixtures for dry run."
+      ],
+      [
+        "Launch",
+        "Approve launch or activation under policy.",
+        "Persist campaign/version and idempotent per-contact message keys; check consent again immediately at dispatch."
+      ],
+      [
+        "Delivery reporting",
+        "Track sent/delivered/read/failed and review fallback.",
+        "Process signed status callbacks idempotently; aggregate real outcomes and allow eligible fallback only."
+      ]
+    ],
+    "exception": [
+      "Opt-out arrives after audience preview or send outcome ambiguous.",
+      "Exclude contact at dispatch and reconcile provider status before resend."
+    ],
+    "acceptance": "A scheduled journey updates actual eligible audience as consent changes and records delivery evidence."
+  },
+  "m23-f01.png": {
+    "title": "Register host application and provision tenant",
+    "features": [
+      2,
+      3,
+      7
+    ],
+    "resources": [
+      "embedded-apps",
+      "embedded-sessions",
+      "workspaces",
+      "memberships",
+      "api-keys"
+    ],
+    "id": "M23-F01",
+    "wireframe": [
+      "Embedded apps and environment",
+      "Host origin, integration credentials, SDK setup and test console",
+      "Allowed scopes, tenant mapping, session TTL",
+      "Register · Generate example · Mint test session"
+    ],
+    "steps": [
+      [
+        "App registration",
+        "Create app, declare approved origins and scopes.",
+        "Create scoped app configuration and server credentials; validate environment and allowed origin."
+      ],
+      [
+        "Host setup",
+        "Generate backend SDK/API example and configure tenant mapping.",
+        "Document authenticated host-server request and deterministic external tenant mapping; no credentials in browser."
+      ],
+      [
+        "Session test",
+        "From host server mint session for permitted user/tenant.",
+        "Verify app, host identity, membership/grants, origin and TTL; issue tightly scoped short-lived token."
+      ],
+      [
+        "Test console",
+        "Open host test page and confirm tenant switch/expiry.",
+        "Verify resource access and reject mismatched tenant/origin; log test evidence."
+      ]
+    ],
+    "exception": [
+      "Unknown tenant, origin mismatch or expired token.",
+      "Deny session/access and guide host backend to mint a valid authorized session."
+    ],
+    "acceptance": "Two host customers cannot read or act on each other's automation resources."
+  },
+  "m23-f02.png": {
+    "title": "Offer embedded editor and connections",
+    "features": [
+      1,
+      4,
+      5,
+      8
+    ],
+    "resources": [
+      "embedded-sessions",
+      "workflows",
+      "connector-installs",
+      "connections",
+      "ai-requests"
+    ],
+    "id": "M23-F02",
+    "wireframe": [
+      "Host product sidebar / fnF embedding",
+      "Embedded workflow canvas and connector picker",
+      "Embedded account consent, assistant prompt, scopes",
+      "Add action · Connect · Generate draft · Save"
+    ],
+    "steps": [
+      [
+        "Host embed",
+        "Load editor with valid tenant session.",
+        "Verify token, app and origin; render only allowed resources with limited navigation."
+      ],
+      [
+        "Connector catalog",
+        "Choose approved host-specific or registry extension.",
+        "Filter operation schema and permissions for app/session; bind host-local installed connector."
+      ],
+      [
+        "Connect account",
+        "Authorize customer's provider inside embedded flow.",
+        "Use scoped redirect state, store connection in customer workspace; never send raw token to host page."
+      ],
+      [
+        "AI assistant",
+        "Generate/edit draft and validate graph.",
+        "Use approved scoped model context, preserve user review; save only allowed workflow draft."
+      ]
+    ],
+    "exception": [
+      "Session expires mid-edit or missing connector grant.",
+      "Preserve eligible local draft and request reauthentication or access; no silent cross-tenant change."
+    ],
+    "acceptance": "Embedded customer builds a valid workflow and authorizes only its own account."
+  },
+  "m23-f03.png": {
+    "title": "Expose run visibility and revoke embedding",
+    "features": [
+      6
+    ],
+    "resources": [
+      "embedded-apps",
+      "embedded-sessions",
+      "runs",
+      "run-events",
+      "audit-log"
+    ],
+    "id": "M23-F03",
+    "wireframe": [
+      "Embedded run list and status filters",
+      "Run timeline, failure details and host callback settings",
+      "Limited scopes, event cursor and support view",
+      "Inspect · Refresh · Revoke session"
+    ],
+    "steps": [
+      [
+        "Run view",
+        "Open scoped execution list or approved manual trigger.",
+        "Validate embedded action and project scope; return permitted run projection."
+      ],
+      [
+        "Runtime visibility",
+        "Inspect authorized node history/event updates.",
+        "Use persisted cursor and redacted payload, prevent full workspace admin access."
+      ],
+      [
+        "Developer settings",
+        "Revoke session or rotate app credentials.",
+        "Invalidate affected access, record lifecycle event and stop new embedded actions."
+      ],
+      [
+        "Host",
+        "Obtain fresh permitted session if needed.",
+        "Recheck host identity and grants before new token; retain historical audit."
+      ]
+    ],
+    "exception": [
+      "Lost event connection, revoked session or host integration error.",
+      "Refresh stored history if authorized; otherwise close embed with reauthentication state."
+    ],
+    "acceptance": "Revocation blocks subsequent embedded actions and run visibility recovers after an allowed reconnect."
+  },
+  "m24-f01.png": {
+    "title": "Import and analyze source workflow",
+    "features": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "resources": [
+      "migration-jobs",
+      "migration-items",
+      "node-types",
+      "workflows",
+      "ai-requests"
+    ],
+    "id": "M24-F01",
+    "wireframe": [
+      "Import source platform and project",
+      "Source nodes, mapped graph, expressions and credential refs",
+      "Direct/AI/manual mapping and compatibility flags",
+      "Upload · Analyze · Review mapping"
+    ],
+    "steps": [
+      [
+        "Import",
+        "Upload supported n8n JSON export and choose target project.",
+        "Parse without evaluating code or executing workflow; store source hash and scoped import job."
+      ],
+      [
+        "Inspection",
+        "Review triggers, source node versions, edges/credentials and expressions.",
+        "Inventory and classify operation compatibility; mark unsupported/custom nodes and expressions."
+      ],
+      [
+        "Mapping",
+        "Apply versioned direct mappings or ask AI for uncertain conversion.",
+        "Generate target graph proposal constrained to registry; translate supported references and show assumptions."
+      ],
+      [
+        "Mapping review",
+        "Inspect side-by-side node difference and confirm choices.",
+        "Store each mapping decision and unresolved dependencies; calculate direct mapping ratio."
+      ]
+    ],
+    "exception": [
+      "Malformed export, unknown node or source code requires unsupported sandbox.",
+      "Report exact node and keep unmapped placeholder for manual correction; never execute import."
+    ],
+    "acceptance": "50-node export produces correct direct/AI/manual counts and source credential references remain unbound."
+  },
+  "m24-f02.png": {
+    "title": "Correct and reconnect dependencies",
+    "features": [
+      5,
+      6
+    ],
+    "resources": [
+      "migration-jobs",
+      "migration-items",
+      "workflows",
+      "connections",
+      "connector-drafts"
+    ],
+    "id": "M24-F02",
+    "wireframe": [
+      "Source/target diagrams and issue list",
+      "Selected source-to-target configuration, expression diff",
+      "Missing account, manual step and compatible alternatives",
+      "Map · Reconnect · Save draft"
+    ],
+    "steps": [
+      [
+        "Correction interface",
+        "Select unresolved node and inspect source configuration.",
+        "Show redacted source, target schema, suggested alternative and unsupported gaps."
+      ],
+      [
+        "Node correction",
+        "Choose equivalent installed connector or draft private operation.",
+        "Validate target ports and mapping; maintain trace from source to target IDs."
+      ],
+      [
+        "Credential setup",
+        "Authorize local connection for target node.",
+        "Bind valid target environment grants; never transfer source token."
+      ],
+      [
+        "Draft",
+        "Save corrected graph and run validation.",
+        "Persist private target draft and item status; block unresolved execution path."
+      ]
+    ],
+    "exception": [
+      "Provider unavailable or source expression has no equivalent.",
+      "Require manual rewrite/explicit exclusion and document impact; keep incomplete draft unpublished."
+    ],
+    "acceptance": "Imported graph retains source-target mapping and required connections are reauthorized locally."
+  },
+  "m24-f03.png": {
+    "title": "Verify compatibility and support migration batches",
+    "features": [
+      7,
+      8
+    ],
+    "resources": [
+      "migration-jobs",
+      "migration-items",
+      "test-suites",
+      "test-results",
+      "workflows"
+    ],
+    "id": "M24-F03",
+    "wireframe": [
+      "Jobs, compatibility summary and batch queue",
+      "Sample input, source expected output and target replay diff",
+      "Mapping percentage vs test success, blockers, reports",
+      "Run comparison · Export report · Open draft"
+    ],
+    "steps": [
+      [
+        "Verification",
+        "Import representative expected source outputs and sample inputs.",
+        "Pin target graph and fixtures, validate sensitive fields, label unavailable baselines."
+      ],
+      [
+        "Simulation",
+        "Run target with mocks and compare output/attempted effects.",
+        "Calculate pass/fail/unverified scenarios, identify incompatible nodes and differences."
+      ],
+      [
+        "Report",
+        "Review direct mapping ratio separately from test pass rate.",
+        "Create compatibility and manual-setup report; require eligible reviewer before publish."
+      ],
+      [
+        "Batch import",
+        "Queue authorized additional exports or supported platform adapters.",
+        "Deduplicate by file/source hash and target, track each workflow job independently."
+      ]
+    ],
+    "exception": [
+      "Comparison fails or sample unavailable.",
+      "Report failure/unverified rather than implying readiness; keep target unpublished."
+    ],
+    "acceptance": "Compatibility report exposes direct mapping, unresolved nodes, credential setup and tested output separately."
+  },
+  "m25-f01.png": {
+    "title": "Configure providers and model routing",
+    "features": [
+      1,
+      4,
+      5,
+      6
+    ],
+    "resources": [
+      "model-providers",
+      "model-configs",
+      "model-policies",
+      "connections",
+      "ai-requests"
+    ],
+    "id": "M25-F01",
+    "wireframe": [
+      "Provider catalog, model versions",
+      "Allowed models, model capability/cost, routing rule",
+      "Credentials, fallback, data class filter",
+      "Connect · Test · Set policy"
+    ],
+    "steps": [
+      [
+        "Provider catalog",
+        "Connect approved provider using organization or customer key.",
+        "Vault credential, validate model availability and capability with approved sample."
+      ],
+      [
+        "Model routing",
+        "Set allowed model per task/agent/data class and preferred fallback.",
+        "Validate pricing availability, capability and data residency/handling requirements recorded by owner."
+      ],
+      [
+        "Data policy",
+        "Set allowed sensitive categories and prompt filtering.",
+        "Store policy, apply redaction, block unapproved provider/context before transmission."
+      ],
+      [
+        "Provider test",
+        "Run structured sample and simulate fallback.",
+        "Record quality, latency and usage; activate allowed policy version if valid."
+      ]
+    ],
+    "exception": [
+      "Fallback lacks capability, policy or permission.",
+      "Block request or use separately approved compatible model; record provider failure."
+    ],
+    "acceptance": "A request containing restricted data cannot be sent to an unapproved provider."
+  },
+  "m25-f02.png": {
+    "title": "Meter requests and enforce budgets",
+    "features": [
+      2,
+      3
+    ],
+    "resources": [
+      "ai-requests",
+      "usage-ledger",
+      "usage-aggregates",
+      "incidents"
+    ],
+    "id": "M25-F02",
+    "wireframe": [
+      "Period, model, workflow and agent filters",
+      "Tokens, measured/estimated cost, budget progress",
+      "Request ID, actual provider usage, missing price",
+      "Set cap · Review ledger · Pause"
+    ],
+    "steps": [
+      [
+        "Usage accounting",
+        "Inspect per-provider model, request and workflow totals.",
+        "Record request identity, tokens, cost if available, pricing version and actual/estimated source."
+      ],
+      [
+        "Budget setup",
+        "Define daily/monthly agent or workspace spend and warnings.",
+        "Validate policy and limits, implement concurrency-safe reservation/check before request."
+      ],
+      [
+        "Request dispatch",
+        "When eligible, submit model request and reconcile actual usage.",
+        "Reserve budget, reconcile provider returned tokens/cost and append recorded usage; release unused reservation."
+      ],
+      [
+        "Budget alert",
+        "When threshold reached inspect and approve eligible action.",
+        "Stop or route for approval per policy; record decision and update usage report."
+      ]
+    ],
+    "exception": [
+      "Provider charges but response fails, price unavailable or concurrent budget pressure.",
+      "Reconcile actual known usage and hold further requests when policy lacks budget certainty."
+    ],
+    "acceptance": "Retry does not duplicate logical event, and each billed provider attempt appears separately in accounting."
+  },
+  "m25-f03.png": {
+    "title": "Benchmark and optimize prompts",
+    "features": [
+      7,
+      8
+    ],
+    "resources": [
+      "ai-requests",
+      "agent-evaluations",
+      "test-cases",
+      "usage-ledger"
+    ],
+    "id": "M25-F03",
+    "wireframe": [
+      "Model comparison and benchmark dataset",
+      "Quality, speed, cost and prompt variants",
+      "Dataset version, evaluation evidence, tradeoffs",
+      "Run benchmark · Compare · Apply draft"
+    ],
+    "steps": [
+      [
+        "Benchmark",
+        "Choose sanitized task fixtures and candidate approved models.",
+        "Pin dataset, model capabilities and budgets; run isolated quality checks."
+      ],
+      [
+        "Comparison",
+        "Compare quality, latency and cost.",
+        "Calculate evidence-based metrics and confidence; retain failures and price gaps."
+      ],
+      [
+        "Prompt efficiency",
+        "Inspect repeated prompts and choose proposed reduction.",
+        "Generate revisioned prompt variant with explicit expected outputs and test requirements."
+      ],
+      [
+        "Review",
+        "Run regression cases, accept updated policy/prompt only if allowed.",
+        "Record comparison and activate reviewed version while preserving previous behavior."
+      ]
+    ],
+    "exception": [
+      "Cheaper variant reduces quality or model unavailable.",
+      "Reject variant and show observed tradeoff; retain approved prior configuration."
+    ],
+    "acceptance": "Administrator can justify model switch using observed quality/cost and passing regression evidence."
+  },
+  "m26-f01.png": {
+    "title": "Secure mobile access and monitor",
+    "features": [
+      1,
+      4,
+      7
+    ],
+    "resources": [
+      "devices",
+      "sessions",
+      "workspaces",
+      "runs",
+      "run-events",
+      "usage-aggregates"
+    ],
+    "id": "M26-F01",
+    "wireframe": [
+      "Mobile tab bar: Home, Runs, Tasks, Profile",
+      "Status cards, run list, dashboard chart",
+      "Run details, device/session and sync state",
+      "Sign in · Refresh · Open run"
+    ],
+    "steps": [
+      [
+        "Mobile sign-in",
+        "Authenticate account and choose workspace, opt into device unlock.",
+        "Verify session, device binding and membership; store protected credential material, set local unlock policy."
+      ],
+      [
+        "Home",
+        "Inspect assigned metrics and active/failed runs.",
+        "Fetch scope-limited dashboard projection with freshness; do not cache sensitive payloads unnecessarily."
+      ],
+      [
+        "Run detail",
+        "Open steps and redacted error history.",
+        "Recover missed updates from API/event cursor; display version and state eligible actions."
+      ],
+      [
+        "Profile",
+        "Manage device access or sign out.",
+        "Revoke session/device where authorized, clear protected session/cache on sign-out."
+      ]
+    ],
+    "exception": [
+      "Session revoked or network unavailable.",
+      "Show stale/read-only status and require authentication for action; clear revoked access."
+    ],
+    "acceptance": "Revoked mobile device cannot refresh run or task details."
+  },
+  "m26-f02.png": {
+    "title": "Make quick operational decisions",
+    "features": [
+      2,
+      3
+    ],
+    "resources": [
+      "runs",
+      "approval-tasks",
+      "approval-votes",
+      "run-events"
+    ],
+    "id": "M26-F02",
+    "wireframe": [
+      "Task and failed-run tabs",
+      "Task evidence and compact action sheet",
+      "Current stage, reason, permission and receipt",
+      "Approve · Reject · Start · Cancel"
+    ],
+    "steps": [
+      [
+        "Task inbox",
+        "Open assigned pending task notification.",
+        "Fetch current stage and protected context after authentication, not from notification payload."
+      ],
+      [
+        "Decision sheet",
+        "Enter required decision/comment and confirm.",
+        "Validate role, stage, form schema and idempotency key; record one decision."
+      ],
+      [
+        "Runs",
+        "Select authorized manual run, cancellation or eligible retry.",
+        "Validate version, environment, state and current grants before dispatch; reconcile uncertain effects."
+      ],
+      [
+        "Receipt",
+        "Inspect confirmed decision and resumed run path.",
+        "Show latest server receipt and durable status; do not report success without response."
+      ]
+    ],
+    "exception": [
+      "Offline, stale stage or action already completed.",
+      "Keep pending local intent where safe without auto-repeat; reload server state and require confirmation for uncertain action."
+    ],
+    "acceptance": "Two mobile approvals cannot advance a task twice and stale run action shows updated status."
+  },
+  "m26-f03.png": {
+    "title": "Collect field input and invoke AI",
+    "features": [
+      5,
+      6,
+      8
+    ],
+    "resources": [
+      "files",
+      "triggers",
+      "forms",
+      "inbound-events",
+      "ai-requests",
+      "device-events"
+    ],
+    "id": "M26-F03",
+    "wireframe": [
+      "Mobile Forms, Camera, Assistant",
+      "Form fields, file capture, optional location and prompt",
+      "Validation, consent, upload state and missing info",
+      "Submit · Attach · Ask AI · Review"
+    ],
+    "steps": [
+      [
+        "Mobile form",
+        "Select approved form and enter required data or photo.",
+        "Validate input, file type/size and scope; keep local unsent preview with safe storage policy."
+      ],
+      [
+        "Location event",
+        "Choose optional event and grant purpose-bound location permission.",
+        "Capture permitted data only, attach consent and event ID, respect disabled permission."
+      ],
+      [
+        "Submit",
+        "Review payload and send once online.",
+        "Persist accepted event by stable submission ID, validate schema and trigger authorized workflow."
+      ],
+      [
+        "Assistant",
+        "Ask about permitted run or draft change.",
+        "Send filtered context to approved AI gateway, show response/proposed action for review, no unapproved live mutation."
+      ]
+    ],
+    "exception": [
+      "Upload interrupted, invalid field or location permission denied.",
+      "Resume safely by file/submission ID, correct field or allow form path without location when optional."
+    ],
+    "acceptance": "Mobile form retries produce one accepted event; location is collected only with explicit scope."
+  },
+  "m27-f01.png": {
+    "title": "Install and validate lead, appointment and customer journeys",
+    "features": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      9,
+      10
+    ],
+    "resources": [
+      "bundles",
+      "bundle-items",
+      "template-installs",
+      "workflows",
+      "connections",
+      "contacts",
+      "communications"
+    ],
+    "id": "M27-F01",
+    "wireframe": [
+      "Industry cards and bundle selection",
+      "Lead/booking/order or campaign workflow, forms and dashboard preview",
+      "Required providers, consent, role, sample cases",
+      "Preview · Configure · Install · Test"
+    ],
+    "steps": [
+      [
+        "Solutions catalog",
+        "Choose real estate, healthcare, restaurant, hotel, travel, commerce or marketing pack.",
+        "List pinned templates, forms, credentials, data schema and sector-specific ownership requirements."
+      ],
+      [
+        "Setup wizard",
+        "Connect approved CRM, booking, order, communication or marketing systems.",
+        "Check local provider permissions and communication consent; remap resources without private source data."
+      ],
+      [
+        "Simulation",
+        "Run domain scenario from lead/appointment/order/campaign to notification or follow-up.",
+        "Use synthetic fixture, expected routes and blocked send/payment, test duplicates and exceptions."
+      ],
+      [
+        "Launch",
+        "Review outcome, publish approved versions and activate triggers.",
+        "Deploy authorized sector workflows, link operational dashboard and setup checklist."
+      ]
+    ],
+    "exception": [
+      "Missing provider permission, incorrect booking/order mapping or sensitive medical/customer data issue.",
+      "Keep affected workflow inactive; require corrected mapping/consent/access and retest."
+    ],
+    "acceptance": "Real-estate lead flows through capture, deduplication, visit and follow-up in test before deployment; household/customer data stays scoped."
+  },
+  "m27-f02.png": {
+    "title": "Install back-office and education process",
+    "features": [
+      3,
+      7,
+      8,
+      11,
+      12,
+      13
+    ],
+    "resources": [
+      "bundles",
+      "template-installs",
+      "project-tables",
+      "document-jobs",
+      "sync-jobs",
+      "approval-tasks",
+      "workflows"
+    ],
+    "id": "M27-F02",
+    "wireframe": [
+      "Sector bundle and process selection",
+      "Student/employee/invoice/PO/legal/shipment forms and states",
+      "Approval roles, output templates, validation and integration",
+      "Configure · Preview data · Test · Review"
+    ],
+    "steps": [
+      [
+        "Solutions catalog",
+        "Choose education, HR, accounting, manufacturing, legal or logistics pack.",
+        "Prepare dependency manifest and industry data fields, role assignments and expected outputs."
+      ],
+      [
+        "Configuration",
+        "Map imported records, connect authorized systems and templates.",
+        "Validate field types, duplicate keys, document permissions, deadlines and human approval policy."
+      ],
+      [
+        "Simulation",
+        "Test admissions/leave/invoice/stock/deadline/shipment scenario with fixtures.",
+        "Run validation, route to approvals, produce sample output and expected exception report without production writes."
+      ],
+      [
+        "Install review",
+        "Approve setup, activate eligible workflows and assign owner.",
+        "Create versions and deployment, keep unresolved items inactive, link tasks/reports."
+      ]
+    ],
+    "exception": [
+      "Invalid source data, untrusted document, missing reviewer or unsupported action.",
+      "Isolate records, route review and preserve inactive deployment until tests pass."
+    ],
+    "acceptance": "Education pack turns approved sample student records into reviewed certificate outputs and reports per-row failures."
+  },
+  "m27-f03.png": {
+    "title": "Operate bundle and measure sector results",
+    "features": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "resources": [
+      "bundles",
+      "template-installs",
+      "runs",
+      "approval-tasks",
+      "usage-ledger",
+      "metric-values"
+    ],
+    "id": "M27-F03",
+    "wireframe": [
+      "Installed solutions, role filters",
+      "Operational dashboard: pending tasks, success, failures and business metrics",
+      "Version notices, owners, actual vs baseline outcomes",
+      "Open workflow · Review task · Report · Upgrade"
+    ],
+    "steps": [
+      [
+        "Operations dashboard",
+        "Open installed bundle and select department/branch with access.",
+        "Aggregate scoped workflows, tasks, records and metrics using template install ID."
+      ],
+      [
+        "Exceptions",
+        "Inspect failed actions, pending review or delivery issue.",
+        "Link authorized run, task, document and communication evidence; offer controlled actions."
+      ],
+      [
+        "ROI report",
+        "Review time saved, cost, domain metric and reconciliation.",
+        "Use comparable measured source data and label estimates; show unresolved errors."
+      ],
+      [
+        "Upgrade",
+        "Review new template package version and test proposed changes.",
+        "Diff installed customization, preserve active version and require verified setup before adoption."
+      ]
+    ],
+    "exception": [
+      "Metric unavailable or bundle update conflicts with custom processes.",
+      "Mark unknown metric, preserve working deployment and ask owner to resolve mismatch."
+    ],
+    "acceptance": "Business owner sees each installed workflow, pending approvals, failures, and reconciled outcome metrics for its own workspace."
+  },
+  "p-f01.png": {
+    "title": "Discover fnF, register and recover access",
+    "features": [
+      0
+    ],
+    "resources": [
+      "auth",
+      "sessions",
+      "me",
+      "factors",
+      "sso",
+      "devices"
+    ],
+    "id": "P-F01",
+    "wireframe": [
+      "Public navigation: Product, Pricing, Sign in",
+      "Create account / email verification / Sign in",
+      "Verification state, recovery link, session status",
+      "Register · Verify · Sign in · Recover"
+    ],
+    "steps": [
+      [
+        "Public landing",
+        "Review workflow platform, plans and sign-up link.",
+        "Load public product metadata and open register/sign-in; never disclose private workspace records."
+      ],
+      [
+        "Registration",
+        "Enter required identity details, password or approved managed identity option.",
+        "Validate input and rate policy, establish account; send verification challenge if provider requires."
+      ],
+      [
+        "Verification/sign-in",
+        "Complete verification or sign in with enabled SSO and factor.",
+        "Verify external identity/challenge and create secure session; route zero-membership user to onboarding."
+      ],
+      [
+        "Account recovery",
+        "Request password reset or inspect/revoke sessions after login.",
+        "Use verified challenge flow with non-enumerating response, rotate or revoke session as appropriate and show confirmation."
+      ]
+    ],
+    "exception": [
+      "Invalid/expired challenge, bad credentials or provider unavailable.",
+      "Explain allowed retry, preserve safe form context, issue a fresh challenge and throttle per policy."
+    ],
+    "acceptance": "Verified member can sign in, recover access and revoke a device/session; another identity cannot use the challenge."
+  },
+  "p-f02.png": {
+    "title": "Create organization, workspace and initial project",
+    "features": [
+      0
+    ],
+    "resources": [
+      "organizations",
+      "workspaces",
+      "memberships",
+      "projects",
+      "environments",
+      "invitations"
+    ],
+    "id": "P-F02",
+    "wireframe": [
+      "Onboarding steps: Account, Team, Project, First automation",
+      "Organization name, workspace, region/timezone and project",
+      "Owner membership, roles, initial test environment",
+      "Create · Invite · Continue"
+    ],
+    "steps": [
+      [
+        "Onboarding",
+        "Choose personal or team workspace and enter business details.",
+        "Create organization/workspace and first owner membership atomically; require verified account and unique identifiers."
+      ],
+      [
+        "Project setup",
+        "Name project, choose timezone and initial test environment.",
+        "Create project and default safe environment/policies; set responsible owner and project membership."
+      ],
+      [
+        "Invite",
+        "Invite teammates with intended role or skip.",
+        "Issue scoped invitation with expiry and grant only after acceptance by verified intended identity."
+      ],
+      [
+        "Home",
+        "Choose first workflow from blank, template, AI or import.",
+        "Direct user to selected module with active workspace/project context and checklist."
+      ]
+    ],
+    "exception": [
+      "Duplicate name, invitation expired or partial setup failure.",
+      "Keep onboarding state recoverable; retry using same request key and display missing setup items."
+    ],
+    "acceptance": "New account establishes a scoped workspace with owner and project; another account receives no access until invitation accepted."
+  },
+  "p-f03.png": {
+    "title": "Switch workspace, projects, members and policy",
+    "features": [
+      0
+    ],
+    "resources": [
+      "workspaces",
+      "memberships",
+      "roles",
+      "member-roles",
+      "project-members",
+      "projects",
+      "environments",
+      "policies"
+    ],
+    "id": "P-F03",
+    "wireframe": [
+      "Workspace switcher, projects and members",
+      "Project list, roles, invitation and policy editor",
+      "Effective membership, access scope and environment",
+      "Switch · Invite · Assign · Revoke"
+    ],
+    "steps": [
+      [
+        "Workspace home",
+        "Switch active workspace or project.",
+        "Validate membership for selected context; reload filters/cache and remove prior tenant data from view."
+      ],
+      [
+        "Members",
+        "Invite user or edit role, project membership and approval grant.",
+        "Check actor can grant intended role, record invitation or direct allowed role change with audit."
+      ],
+      [
+        "Project settings",
+        "Create test/production environment, folder and project policy.",
+        "Apply workspace/project rules, environment isolation and safe connection/trigger constraints."
+      ],
+      [
+        "Access review",
+        "Transfer responsibility and revoke member or key.",
+        "Recheck active owner and dependencies; revoke future API and worker access and update audit."
+      ]
+    ],
+    "exception": [
+      "Attempted access crosses workspace or role cannot grant requested permission.",
+      "Deny resource/action, preserve current permitted context and show appropriate request-access path."
+    ],
+    "acceptance": "Switching workspaces never exposes cached prior tenant data; revocation blocks future scoped queries/actions."
+  },
+  "p-f04.png": {
+    "title": "Create, review, publish and deploy workflow",
+    "features": [
+      0
+    ],
+    "resources": [
+      "workflows",
+      "versions",
+      "reviews",
+      "deployments",
+      "promotions",
+      "version-dependencies"
+    ],
+    "id": "P-F04",
+    "wireframe": [
+      "Workflows, draft history and review queue",
+      "Revision diff, validation/test results and target env",
+      "Approvers, pinned dependencies, deployment status",
+      "Save · Request review · Publish · Activate"
+    ],
+    "steps": [
+      [
+        "Workflows",
+        "Create draft or open existing flow and edit against revision.",
+        "Check project grant and optimistic revision; validate schema/ports and dependency bindings."
+      ],
+      [
+        "Testing/review",
+        "Run required fixture cases and request review.",
+        "Persist tests by checksum and route review to eligible person; invalid or changed graph invalidates gate."
+      ],
+      [
+        "Publish",
+        "Select approved revision to publish.",
+        "Create immutable workflow version and checksum, record dependencies and publish actor."
+      ],
+      [
+        "Deployments",
+        "Promote to environment and activate or rollback authorized deployment.",
+        "Validate target connections, policy, quotas and trigger configuration; record version/environment mapping and preserve old version."
+      ]
+    ],
+    "exception": [
+      "Tests fail, required reviewer missing, or production connection unauthorized.",
+      "Keep draft or prior deployment unchanged and show exact blocker; retest new revision after fix."
+    ],
+    "acceptance": "One published version remains immutable while a later draft is edited; production uses explicitly approved/pinned version."
+  },
+  "p-f05.png": {
+    "title": "Configure triggers and event intake",
+    "features": [
+      0
+    ],
+    "resources": [
+      "triggers",
+      "webhooks",
+      "schedules",
+      "forms",
+      "provider-subscriptions",
+      "inbound-events",
+      "form-submissions",
+      "runs"
+    ],
+    "id": "P-F05",
+    "wireframe": [
+      "Trigger types and test/production tabs",
+      "Webhook URL, signature, cron/timezone, form fields",
+      "Version, test receipt, dedupe and activation policy",
+      "Test event · Save · Activate · Disable"
+    ],
+    "steps": [
+      [
+        "Trigger setup",
+        "Choose manual, webhook, recurrence, form or approved provider event.",
+        "Validate selected deployment/environment and trigger configuration."
+      ],
+      [
+        "Test event",
+        "Copy test URL or preview form; send synthetic test/choose schedule occurrence.",
+        "Authenticate or validate signature/form, normalize payload, deduplicate test data and invoke simulation path where supported."
+      ],
+      [
+        "Activation",
+        "Set production signature policy, timezone, response, enabled switch.",
+        "Create versioned trigger and provider subscription/schedule as applicable; confirm grant and limits."
+      ],
+      [
+        "Event timeline",
+        "Receive external form/webhook/schedule and inspect accepted receipt.",
+        "Verify event identity and dedupe, commit accepted event/run plus outbox; return receipt and persist dispatch state."
+      ]
+    ],
+    "exception": [
+      "Invalid signature, malformed payload, duplicate event, DST ambiguity or inactive trigger.",
+      "Reject unauthorized/invalid input, return same receipt for duplicate, explain missed or ambiguous schedule using configured timezone policy."
+    ],
+    "acceptance": "A signed lead callback and its replay create one run; disabled trigger prevents future starts."
+  },
+  "p-f06.png": {
+    "title": "Manage files and project data",
+    "features": [
+      0
+    ],
+    "resources": [
+      "files",
+      "uploads",
+      "data-tables",
+      "data-columns",
+      "data-rows",
+      "imports",
+      "step-files"
+    ],
+    "id": "P-F06",
+    "wireframe": [
+      "Files, tables, import history",
+      "Preview, schema, row editor and import results",
+      "Scope, file type, checksum and rejected rows",
+      "Upload · Create table · Preview · Import"
+    ],
+    "steps": [
+      [
+        "Project files",
+        "Upload authorized project file or choose existing scoped file.",
+        "Validate type, size, checksum and policy; use object storage reference and permitted download URL."
+      ],
+      [
+        "Data tables",
+        "Create schema or preview CSV/Excel import.",
+        "Validate columns/types/required keys, show sample rows and proposed mapping before import."
+      ],
+      [
+        "Import review",
+        "Confirm dataset and map fields, select duplicate/invalid row policy.",
+        "Create idempotent import batch, validate records and isolate rejects without losing accepted rows."
+      ],
+      [
+        "Table detail",
+        "Review results or select file/table as workflow input.",
+        "Persist accepted rows, provenance and file references; enforce read/write grant and audit data changes."
+      ]
+    ],
+    "exception": [
+      "Invalid file, missing required column or duplicate/conflicting row.",
+      "Show row-level issue and allow corrected retry using import ID; retain source and other accepted rows."
+    ],
+    "acceptance": "A CSV with invalid records imports eligible rows once and reports rejected data, with workspace-local file access."
+  },
+  "p-f07.png": {
+    "title": "Manage subscription, usage and payments",
+    "features": [
+      0
+    ],
+    "resources": [
+      "plans",
+      "subscriptions",
+      "invoices",
+      "invoice-lines",
+      "payments",
+      "billing-events",
+      "usage-ledger",
+      "budgets"
+    ],
+    "id": "P-F07",
+    "wireframe": [
+      "Plan and billing menu",
+      "Plan limits, current usage, invoice history and payment state",
+      "Pricing terms, currency, taxes and quota policy",
+      "Compare plan · Checkout · View invoice · Request change"
+    ],
+    "steps": [
+      [
+        "Plans",
+        "Review tiers, included runs/AI/workspaces, currency and billing period.",
+        "Load active price plan configuration and show measured/estimated usage and effective limits."
+      ],
+      [
+        "Checkout",
+        "Choose authorized plan and confirm sandbox/payment flow.",
+        "Create idempotent checkout request; never mark payment complete based on redirect alone."
+      ],
+      [
+        "Subscription",
+        "Inspect confirmed payment/plan change, cancel or adjust authorized plan.",
+        "Verify signed payment event and reconcile provider reference; update entitlement effective state and preserve invoice price snapshot."
+      ],
+      [
+        "Usage",
+        "Monitor quotas, invoice lines and charges; view report.",
+        "Aggregate deduplicated usage, distinguish attempts/model charges and link billing evidence; apply plan gating at new actions."
+      ]
+    ],
+    "exception": [
+      "Payment uncertain, repeated callback, unknown price or incomplete reconciliation.",
+      "Keep pending; verify provider event/payment status; never duplicate invoice or charge on retry."
+    ],
+    "acceptance": "Sandbox checkout changes entitlement only after confirmed provider event, with logical usage reconciliation and billing audit trail."
+  },
+  "p-f08.png": {
+    "title": "Manage user settings, API keys and audit",
+    "features": [
+      0
+    ],
+    "resources": [
+      "me",
+      "sessions",
+      "devices",
+      "api-keys",
+      "policies",
+      "audit-log"
+    ],
+    "id": "P-F08",
+    "wireframe": [
+      "Account, API access, Security, Audit",
+      "Profile, session list, scoped API key creation and audit filters",
+      "Current role, expiration and effective grants",
+      "Save · Create key · Revoke · Export"
+    ],
+    "steps": [
+      [
+        "Profile",
+        "Update display settings, timezone and allowed identity information.",
+        "Validate fields and identity provider requirements; preserve account ID and audit sensitive changes."
+      ],
+      [
+        "Security",
+        "Review sessions, device list and MFA configuration if enabled.",
+        "List only own/account-authorized sessions, verify challenge for sensitive action, revoke selected credential/session."
+      ],
+      [
+        "API access",
+        "Create scoped key for approved workspace/project operation and expiry.",
+        "Check role, show secret once, store only protected digest/reference, associate literal permission scope."
+      ],
+      [
+        "Audit",
+        "Filter permitted audit events and export redacted evidence.",
+        "Query immutable event history with actor, resource, time and outcome; enforce retention and export grant."
+      ]
+    ],
+    "exception": [
+      "Key invalid/revoked or requested scope beyond member grant.",
+      "Deny creation/use and identify grant or expiry issue; issue replacement only through authorized flow."
+    ],
+    "acceptance": "A revoked API key fails subsequent request, while scoped key cannot access unrelated workspace."
+  },
+  "p-f09.png": {
+    "title": "Operate administration and private beta controls",
+    "features": [
+      0
+    ],
+    "resources": [
+      "workspaces",
+      "organizations",
+      "subscriptions",
+      "usage-ledger",
+      "audit-log",
+      "incidents",
+      "health"
+    ],
+    "id": "P-F09",
+    "wireframe": [
+      "Platform administration, service health, users and subscriptions",
+      "Health/queue, tenant status, incidents and release evidence",
+      "Admin role, action reason, affected tenant and audit",
+      "Inspect · Suspend · Restore · Rollback"
+    ],
+    "steps": [
+      [
+        "Admin access",
+        "Sign in with explicit platform administrator grant.",
+        "Require distinct admin authority and log privileged access; return scoped operational projections."
+      ],
+      [
+        "Tenant overview",
+        "Inspect user/workspace health, usage, subscription and ongoing incidents.",
+        "Show minimum necessary operational data; authorize any cross-tenant investigation separately and record access."
+      ],
+      [
+        "Control review",
+        "Choose authorized action such as suspend/reactivate, incident escalation or release rollback.",
+        "Present consequences, reason and second review where policy requires; preserve data/evidence and record decision."
+      ],
+      [
+        "Operations",
+        "Review worker/queue, deployment status, restore test and beta release checklist.",
+        "Validate monitoring, backups, tenant isolation, recovery and rollback evidence; record release outcome and follow-up owners."
+      ]
+    ],
+    "exception": [
+      "Admin privilege missing, action scope unclear or security/recovery gate fails.",
+      "Deny privilege or hold release, show actionable incident; require authorized operator correction."
+    ],
+    "acceptance": "Normal workspace member cannot access admin view. A gated admin action has clear authorization, reason and audit entry."
+  },
+  "app-overview.png": {
+    "id": "APP",
+    "title": "First visit to operational automation",
+    "steps": [
+      [
+        "Onboarding",
+        "Register, verify, create workspace and project.",
+        "Identity and membership established"
+      ],
+      [
+        "Build",
+        "Create from blank, templates, AI or migration.",
+        "Editable workflow with pinned node schema"
+      ],
+      [
+        "Test & publish",
+        "Bind accounts, simulate, review and deploy.",
+        "Immutable version and approved active trigger"
+      ],
+      [
+        "Operations",
+        "Inspect runs, tasks, cost, recovery and results.",
+        "Recorded operational outcomes and improvements"
+      ]
+    ],
+    "wireframe": [
+      "Home, Workflows, Runs, Tasks, Integrations, AI, Data, Business, Settings",
+      "First automation checklist, workflow activity, run health, open task summary",
+      "Workspace and project, latest failures, setup needs, usage and role",
+      "Create workflow · Connect account · Start from template"
+    ],
+    "exception": [
+      "Validation, permissions or test gate fails.",
+      "Return to the responsible module with the previous confirmed state intact."
+    ]
+  }
+}

@@ -14,7 +14,7 @@ class Model(BaseModel):
 
 class Node(Model):
     id: Id
-    kind: Literal["manual", "set", "if", "notify", "stop"]
+    kind: Literal["manual", "set", "if", "filter", "notify", "stop", "error"]
     label: str = Field(min_length=1, max_length=80)
     x: float = Field(ge=-10000, le=10000)
     y: float = Field(ge=-10000, le=10000)
@@ -45,7 +45,7 @@ class Graph(Model):
             if e.source not in nodes or e.target not in nodes:
                 raise ValueError("Connection references an unknown node.")
             kind = nodes[e.source].kind
-            ports = {"yes", "no"} if kind == "if" else set() if kind == "stop" else {"next"}
+            ports = {"yes", "no"} if kind == "if" else set() if kind in {"stop", "error"} else {"next"}
             if e.port not in ports or e.port in links[e.source]:
                 raise ValueError("Each output accepts one connection. Check the selected port.")
             links[e.source][e.port] = e.target

@@ -5,11 +5,10 @@ import {
   QueryClientProvider,
   useQuery,
 } from "@tanstack/react-query";
-import { ReactFlowProvider } from "@xyflow/react";
 import { Workflow, ArrowRight } from "lucide-react";
 import { api } from "@/lib/studio";
 import { Button } from "@/components/ui/button";
-import Studio from "@/components/studio";
+import WorkspaceApp from "@/components/workspace-app";
 export type User = { username: string; runtime: string; ai: string };
 function Workspace() {
   const user = useQuery({
@@ -22,11 +21,7 @@ function Workspace() {
     [error, setError] = useState("");
   if (user.isPending) return <main>Opening workspace…</main>;
   if (user.data)
-    return (
-      <ReactFlowProvider>
-        <Studio user={user.data} />
-      </ReactFlowProvider>
-    );
+    return <WorkspaceApp user={user.data} />;
   return (
     <main className="gate">
       <section>

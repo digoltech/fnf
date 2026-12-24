@@ -15,10 +15,9 @@ import {
   type Edge,
 } from "@xyflow/react";
 import {
-  Workflow,
+  ArrowLeft,
   Save,
   Plus,
-  LogOut,
   Play,
   Sparkles,
   GitBranch,
@@ -26,6 +25,8 @@ import {
   Bell,
   Octagon,
   MousePointerClick,
+  ShieldCheck,
+  TestTube2,
 } from "lucide-react";
 import { z } from "zod";
 import type { Graph, NodeKind, Node as Spec } from "@/lib/api";
@@ -82,18 +83,28 @@ const inputs = z.record(
   z.string(),
   z.union([z.string(), z.number(), z.boolean(), z.null()]),
 );
-export default function Studio({ user }: { user: User }) {
+type StudioProps = {
+  user: User;
+  projectId: string;
+  readOnly: boolean;
+  source: "blank" | "sample" | "saved";
+  flowId?: string;
+  onClose: () => void;
+};
+
+export default function Studio(props: StudioProps) {
+  const { projectId } = props;
   const library = useQuery({
-    queryKey: ["flows"],
-    queryFn: () => api<Saved[]>("/flows"),
+    queryKey: ["flows", projectId],
+    queryFn: () => api<Saved[]>("/flows", undefined, "GET", projectId),
   });
   const sample = useQuery({
     queryKey: ["sample"],
     queryFn: () => api<Graph>("/sample"),
   });
   const runs = useQuery({
-    queryKey: ["runs"],
-    queryFn: () => api<Run[]>("/runs"),
+    queryKey: ["runs", projectId],
+    queryFn: () => api<Run[]>("/runs", undefined, "GET", projectId),
   });
   if (sample.isError || library.isError || runs.isError)
     return <main>Could not load workspace. Refresh to sign in again.</main>;
@@ -101,7 +112,7 @@ export default function Studio({ user }: { user: User }) {
     return <main>Loading editor…</main>;
   return (
     <Editor
-      user={user}
+      {...props}
       sample={sample.data}
       library={library.data}
       runs={runs.data}
@@ -114,19 +125,29 @@ export default function Studio({ user }: { user: User }) {
 }
 function Editor({
   user,
+  projectId,
+  readOnly,
+  source,
+  flowId,
+  onClose,
   sample,
   library,
   runs,
   refresh,
-}: {
-  user: User;
+}: StudioProps & {
   sample: Graph;
   library: Saved[];
   runs: Run[];
   refresh: () => void;
 }) {
-  const first = library[0];
-  const initial = first?.graph || sample;
+  const first = source === "saved" ? library.find((flow) => flow.id === flowId) : undefined;
+  const blank: Graph = {
+    schema_version: 1,
+    name: "Untitled workflow",
+    nodes: [{ id: "start", kind: "manual", label: "Manual trigger", x: 100, y: 100 }],
+    edges: [],
+  };
+  const initial = first?.graph || (source === "blank" ? blank : sample);
   const [nodes, setNodes, onNodesChange] = useNodesState<Tile>(
     unpack(initial).nodes,
   );
@@ -142,10 +163,14 @@ function Editor({
   const [prompt, setPrompt] = useState("Alert sales when priority=high"),
     [input, setInput] = useState('{"priority":"high","name":"Demo Lead"}');
   const [run, show] = useState<Run>();
+  const [simulation, setSimulation] = useState<Run["result"]>();
   const { panel, open } = usePanel(),
     { fitView, screenToFlowPosition } = useReactFlow();
   const node = nodes.find((n) => n.id === selected)?.data.spec;
   const graph = pack(name, nodes, edges);
+  const result = run?.result || simulation;
+  const request = <T,>(path: string, body?: unknown, method = body === undefined ? "GET" : "POST") =>
+    api<T>(path, body, method, projectId);
   function load(g: Graph, record?: Saved) {
     const next = unpack(g);
     setNodes(next.nodes);
@@ -153,6 +178,7 @@ function Editor({
     setName(g.name);
     setSaved(record);
     show(undefined);
+    setSimulation(undefined);
     select("");
     open("Test");
     msg("");
@@ -160,6 +186,7 @@ function Editor({
     setTimeout(() => void fitView({ padding: 0.12 }), 90);
   }
   function patch(changes: Partial<Spec>) {
+    if (readOnly) return;
     setNodes((all) =>
       all.map((n) =>
         n.id === selected
@@ -181,13 +208,14 @@ function Editor({
     }
   }
   async function save() {
+    if (readOnly) throw Error("Your role has read-only access.");
     const record = await (saved
-      ? api<Saved>(
+      ? request<Saved>(
           "/flows/" + saved.id,
           { graph, revision: saved.revision },
           "PUT",
         )
-      : api<Saved>("/flows", graph));
+      : request<Saved>("/flows", graph));
     setSaved(record);
     refresh();
     msg("Saved revision " + record.revision);
@@ -197,15 +225,25 @@ function Editor({
     const parsed = inputs.safeParse(JSON.parse(input));
     if (!parsed.success) throw Error("Use a JSON object with simple values.");
     const record = await save();
-    const v = await api<{ version: string }>(
+    const v = await request<{ version: string }>(
       "/flows/" + record.id + "/publish?revision=" + record.revision,
       {},
     );
-    const r = await api<Run>("/versions/" + v.version + "/run", parsed.data);
+    const r = await request<Run>("/versions/" + v.version + "/run", parsed.data);
+    setSimulation(undefined);
     show(r);
     msg("Run complete · revision " + record.revision);
     open("Test");
     refresh();
+  }
+  async function simulate() {
+    const parsed = inputs.safeParse(JSON.parse(input));
+    if (!parsed.success) throw Error("Use a JSON object with simple values.");
+    const response = await request<{ result: Run["result"] }>("/simulate", { graph, inputs: parsed.data });
+    show(undefined);
+    setSimulation(response.result);
+    msg("Draft simulation complete");
+    open("Test");
   }
   function add(kind: NodeKind) {
     const id = "n" + crypto.randomUUID().replaceAll("-", "");
@@ -228,18 +266,17 @@ function Editor({
   return (
     <div className="shell">
       <header>
-        <div className="brand">
-          <Workflow /> fnF
-        </div>
-        <span className="workspace">{user.username} / Studio</span>
+        <Button onClick={onClose}><ArrowLeft size={16} /> Workflows</Button>
+        <span className="workspace">Editor</span>
         <input
           aria-label="Workflow name"
           className="name"
           value={name}
+          readOnly={readOnly}
           onChange={(e) => setName(e.target.value)}
         />
         <Button
-          disabled={busy}
+          disabled={busy || readOnly}
           onClick={() =>
             attempt(async () => {
               await save();
@@ -249,26 +286,22 @@ function Editor({
           <Save size={15} />
           Save
         </Button>
+        <Button disabled={busy} onClick={() => attempt(async () => {
+          await request("/validate", graph);
+          msg("Workflow is valid");
+        })}><ShieldCheck size={15} /> Validate</Button>
+        <Button disabled={busy} onClick={() => attempt(simulate)}><TestTube2 size={15} /> Simulate</Button>
         <Button
           className="primary"
-          disabled={busy}
+          disabled={busy || readOnly}
           onClick={() => attempt(test)}
         >
           <Play size={15} />
           {busy ? "Working…" : "Publish & run"}
         </Button>
-        <button
-          title="Sign out"
-          onClick={async () => {
-            await api("/logout", {});
-            location.reload();
-          }}
-        >
-          <LogOut size={17} />
-        </button>
       </header>
       <div className="bar">
-        <Button onClick={() => load(sample)}>
+        <Button disabled={readOnly} onClick={() => load(sample)}>
           <Plus size={16} />
           New from sample
         </Button>
@@ -276,13 +309,13 @@ function Editor({
         {(["set", "if", "notify", "stop"] as NodeKind[]).map((k) => {
           const [label, Icon] = kinds[k];
           return (
-            <Button key={k} onClick={() => add(k)}>
+            <Button disabled={readOnly} key={k} onClick={() => add(k)}>
               <Icon size={15} />
               {label}
             </Button>
           );
         })}
-        <Button className="ml-auto" onClick={() => open("Draft")}>
+        <Button disabled={readOnly} className="ml-auto" onClick={() => open("Draft")}>
           <Sparkles size={15} />
           Draft assistant
         </Button>
@@ -292,6 +325,9 @@ function Editor({
           <ReactFlow
             nodes={nodes}
             edges={edges}
+            nodesDraggable={!readOnly}
+            nodesConnectable={!readOnly}
+            deleteKeyCode={readOnly ? null : "Backspace"}
             nodeTypes={nodeTypes}
             onNodesChange={onNodesChange}
             onEdgesChange={onEdgesChange}
@@ -355,16 +391,16 @@ function Editor({
                   Try “high” or “low” for priority. Publishing saves a version.
                   Notifications are simulated.
                 </p>
-                {run && (
+                {result && (
                   <>
-                    <h2>Run snapshot</h2>
-                    {run.result.steps.map((s) => (
+                    <h2>{simulation ? "Simulation snapshot" : "Run snapshot"}</h2>
+                    {result.steps.map((s) => (
                       <div className="step" key={s.id}>
                         <b>{s.label}</b>
                         <p>{s.message}</p>
                       </div>
                     ))}
-                    <pre>{JSON.stringify(run.result.output, null, 2)}</pre>
+                    <pre>{JSON.stringify(result.output, null, 2)}</pre>
                   </>
                 )}
               </>
@@ -378,6 +414,7 @@ function Editor({
                     Label
                     <input
                       value={node.label}
+                      readOnly={readOnly}
                       onChange={(e) => patch({ label: e.target.value })}
                     />
                   </label>
@@ -386,6 +423,7 @@ function Editor({
                       Field
                       <input
                         value={node.field || ""}
+                        readOnly={readOnly}
                         onChange={(e) => patch({ field: e.target.value })}
                       />
                     </label>
@@ -400,6 +438,7 @@ function Editor({
                       (text)
                       <input
                         value={String(node.value ?? "")}
+                        readOnly={readOnly}
                         onChange={(e) => patch({ value: e.target.value })}
                       />
                     </label>
@@ -410,7 +449,7 @@ function Editor({
                       saving.
                     </p>
                   )}
-                  {node.kind !== "manual" && (
+                  {node.kind !== "manual" && !readOnly && (
                     <Button
                       onClick={() => {
                         setNodes((ns) => ns.filter((n) => n.id !== node.id));
@@ -455,6 +494,7 @@ function Editor({
                     className="step"
                     key={r.id}
                     onClick={() => {
+                      setSimulation(undefined);
                       show(r);
                       open("Test");
                       msg("Past run · " + r.id.slice(0, 8));
@@ -487,7 +527,7 @@ function Editor({
                   className="primary"
                   onClick={() =>
                     attempt(async () =>
-                      load(await api<Graph>("/draft", { prompt })),
+                      load(await request<Graph>("/draft", { prompt })),
                     )
                   }
                 >

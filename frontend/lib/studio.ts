@@ -49,10 +49,16 @@ export async function api<T>(
   path: string,
   body?: unknown,
   method = body === undefined ? "GET" : "POST",
+  projectId?: string,
 ): Promise<T> {
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    "X-FnF": "1",
+  };
+  if (projectId) headers["X-FnF-Project"] = projectId;
   const res = await fetch("/api" + path, {
     method,
-    headers: { "Content-Type": "application/json", "X-FnF": "1" },
+    headers,
     body: JSON.stringify(body),
   });
   const data = await res.json().catch(() => null);

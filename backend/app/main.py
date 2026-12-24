@@ -1,11 +1,9 @@
-import hashlib
 import secrets
 import time
 from datetime import datetime, timedelta, timezone
-from typing import Annotated
 from uuid import uuid4
 
-from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pwdlib import PasswordHash
@@ -15,12 +13,17 @@ from sqlalchemy import delete, insert, select, text, update
 from sqlalchemy.exc import IntegrityError
 
 from app.ai.drafts import draft, sample
+from app.auth import User, digest
 from app.config import settings
 from app.db import engine, flows, runs, sessions, users, versions
 from app.engine.run import execute
 from app.engine.schema import Graph, Model, Value
+from app.integrations.registry import NODE_CATALOG
+from app.workspaces import EditableProject, Project, provision
+from app.workspaces import router as workspace_router
 
 app = FastAPI(title="fnF developer API", version="0.1.0")
+app.include_router(workspace_router)
 hasher = PasswordHash.recommended()
 
 
@@ -38,6 +41,11 @@ class Prompt(Model):
     prompt: str = Field(min_length=1, max_length=1500)
 
 
+class Simulation(Model):
+    graph: Graph
+    inputs: dict[str, Value]
+
+
 @app.middleware("http")
 async def require_header(request: Request, call_next):
     if request.method not in {"GET", "HEAD", "OPTIONS"} and request.headers.get("x-fnf") != "1":
@@ -51,30 +59,6 @@ async def require_header(request: Request, call_next):
 async def invalid(request: Request, exc: RequestValidationError):
     err = exc.errors()[0]
     return JSONResponse({"detail": str(err["loc"][-1]) + ": " + err["msg"]}, 422)
-
-
-def digest(raw: str):
-    return hashlib.sha256(raw.encode()).hexdigest()
-
-
-def current(request: Request):
-    token = digest(request.cookies.get("fnf", ""))
-    with engine.connect() as db:
-        row = (
-            db.execute(
-                select(users.c.id, users.c.username)
-                .join(sessions)
-                .where(sessions.c.digest == token, sessions.c.expires > int(time.time()))
-            )
-            .mappings()
-            .first()
-        )
-    if not row:
-        raise HTTPException(401, "Sign in to continue")
-    return dict(row)
-
-
-User = Annotated[dict, Depends(current)]
 
 
 @app.get("/health")
@@ -99,6 +83,7 @@ def login(action: str, body: Login, response: Response):
                 )
             except IntegrityError:
                 raise HTTPException(409, "Username already in use")
+            provision(db, uid, f"{username}'s workspace", personal=True)
         elif action == "login":
             r = db.execute(select(users).where(users.c.username == username)).mappings().first()
             if not r or not hasher.verify(password, r["password"]):
@@ -140,8 +125,13 @@ def example() -> Graph:
     return sample()
 
 
+@app.get("/node-types")
+def node_types(project: Project):
+    return NODE_CATALOG
+
+
 @app.post("/draft")
-async def propose(body: Prompt, user: User) -> Graph:
+async def propose(body: Prompt, user: User, project: EditableProject) -> Graph:
     try:
         return await draft(body.prompt)
     except Exception:
@@ -151,31 +141,44 @@ async def propose(body: Prompt, user: User) -> Graph:
 
 
 @app.get("/flows")
-def library(user: User):
+def library(project: Project):
     with engine.connect() as db:
         return [
-            dict(r) for r in db.execute(select(flows).where(flows.c.owner == user["id"])).mappings()
+            dict(r)
+            for r in db.execute(
+                select(flows).where(
+                    flows.c.project_id == project["id"], flows.c.archived.is_(False)
+                )
+            ).mappings()
         ]
 
 
 @app.post("/flows")
-def create(graph: Graph, user: User):
-    item = dict(id=str(uuid4()), owner=user["id"], graph=graph.model_dump(), revision=1)
+def create(graph: Graph, user: User, project: EditableProject):
+    item = dict(
+        id=str(uuid4()),
+        owner=user["id"],
+        project_id=project["id"],
+        graph=graph.model_dump(),
+        revision=1,
+        archived=False,
+    )
     with engine.begin() as db:
         db.execute(insert(flows).values(**item))
     return item
 
 
 @app.put("/flows/{flow_id}")
-def edit(flow_id: str, body: Edit, user: User):
+def edit(flow_id: str, body: Edit, project: EditableProject):
     with engine.begin() as db:
         item = (
             db.execute(
                 update(flows)
                 .where(
                     flows.c.id == flow_id,
-                    flows.c.owner == user["id"],
+                    flows.c.project_id == project["id"],
                     flows.c.revision == body.revision,
+                    flows.c.archived.is_(False),
                 )
                 .values(graph=body.graph.model_dump(), revision=body.revision + 1)
                 .returning(flows)
@@ -188,14 +191,84 @@ def edit(flow_id: str, body: Edit, user: User):
     return dict(item)
 
 
+@app.get("/flows/{flow_id}")
+def get_flow(flow_id: str, project: Project):
+    with engine.connect() as db:
+        row = (
+            db.execute(
+                select(flows).where(
+                    flows.c.id == flow_id,
+                    flows.c.project_id == project["id"],
+                    flows.c.archived.is_(False),
+                )
+            )
+            .mappings()
+            .first()
+        )
+    if not row:
+        raise HTTPException(404, "Workflow not found.")
+    return dict(row)
+
+
+@app.post("/flows/{flow_id}/duplicate")
+def duplicate_flow(flow_id: str, user: User, project: EditableProject):
+    row = get_flow(flow_id, project)
+    graph = Graph.model_validate(row["graph"])
+    graph.name = graph.name[:94] + " copy"
+    return create(graph, user, project)
+
+
+@app.delete("/flows/{flow_id}")
+def archive_flow(flow_id: str, project: EditableProject):
+    with engine.begin() as db:
+        changed = db.execute(
+            update(flows)
+            .where(
+                flows.c.id == flow_id,
+                flows.c.project_id == project["id"],
+                flows.c.archived.is_(False),
+            )
+            .values(archived=True)
+            .returning(flows.c.id)
+        ).scalar_one_or_none()
+        if not changed:
+            raise HTTPException(404, "Workflow not found.")
+    return {"ok": True}
+
+
+@app.get("/flows/{flow_id}/versions")
+def workflow_versions(flow_id: str, project: Project):
+    with engine.connect() as db:
+        rows = db.execute(
+            select(versions.c.id, versions.c.revision, versions.c.graph)
+            .join(flows, flows.c.id == versions.c.flow)
+            .where(versions.c.flow == flow_id, flows.c.project_id == project["id"])
+            .order_by(versions.c.revision.desc())
+        ).mappings()
+        return [dict(row) for row in rows]
+
+
+@app.post("/validate")
+def validate_workflow(graph: Graph, project: Project):
+    return {"valid": True, "nodes": len(graph.nodes), "edges": len(graph.edges)}
+
+
+@app.post("/simulate")
+def simulate_workflow(body: Simulation, project: Project):
+    return {"mode": "simulation", "result": execute(body.graph, body.inputs)}
+
+
 @app.post("/flows/{flow_id}/publish")
-def publish(flow_id: str, revision: int, user: User):
+def publish(flow_id: str, revision: int, user: User, project: EditableProject):
     with engine.begin() as db:
         item = (
             db.execute(
                 select(flows)
                 .where(
-                    flows.c.id == flow_id, flows.c.owner == user["id"], flows.c.revision == revision
+                    flows.c.id == flow_id,
+                    flows.c.project_id == project["id"],
+                    flows.c.revision == revision,
+                    flows.c.archived.is_(False),
                 )
                 .with_for_update()
             )
@@ -218,11 +291,15 @@ def publish(flow_id: str, revision: int, user: User):
 
 
 @app.post("/versions/{version_id}/run")
-async def run(version_id: str, inputs: dict[str, Value], user: User):
+async def run(version_id: str, inputs: dict[str, Value], user: User, project: EditableProject):
     with engine.connect() as db:
         graph = db.scalar(
-            select(versions.c.graph).where(
-                versions.c.id == version_id, versions.c.owner == user["id"]
+            select(versions.c.graph)
+            .join(flows, flows.c.id == versions.c.flow)
+            .where(
+                versions.c.id == version_id,
+                flows.c.project_id == project["id"],
+                flows.c.archived.is_(False),
             )
         )
     if not graph:
@@ -259,12 +336,13 @@ async def run(version_id: str, inputs: dict[str, Value], user: User):
 
 
 @app.get("/runs")
-def history(user: User):
+def history(project: Project):
     with engine.connect() as db:
         rows = db.execute(
             select(runs, versions.c.revision, versions.c.flow)
-            .join(versions)
-            .where(runs.c.owner == user["id"])
+            .select_from(runs.join(versions, runs.c.version == versions.c.id)
+                         .join(flows, flows.c.id == versions.c.flow))
+            .where(flows.c.project_id == project["id"])
             .order_by(runs.c.created.desc())
             .limit(25)
         ).mappings()

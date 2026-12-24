@@ -6,6 +6,7 @@ test("a new builder can simulate both outcomes and reload", async ({
   await page.getByLabel("Username").fill("tester" + Date.now());
   await page.getByLabel("Password").fill("development-only");
   await page.getByRole("button", { name: "Create workspace" }).click();
+  await page.getByRole("button", { name: "Open sample" }).click();
   await expect(page.getByText("Check priority")).toBeVisible();
   const run = page.getByRole("button", { name: "Publish & run" });
   await run.click();
@@ -16,6 +17,6 @@ test("a new builder can simulate both outcomes and reload", async ({
   await run.click();
   await expect(page.getByText("Updated status")).toBeVisible();
   await page.reload();
-  await page.getByRole("button", { name: "Runs", exact: true }).click();
-  await expect(page.locator("button.step")).toHaveCount(2);
+  await page.getByRole("button", { name: "Executions", exact: true }).click();
+  await expect(page.locator("button.run-row")).toHaveCount(2);
 });
