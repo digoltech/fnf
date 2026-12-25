@@ -167,6 +167,15 @@ p {
   background: #deefff;
   color: #2867b0;
 }
+.task.filter i {
+  background: #eef1f5;
+  color: #4a5a6b;
+}
+/* The only kind that ends a run in failure, so it is the only one in red. */
+.task.error i {
+  background: #ffe6e4;
+  color: #b03a32;
+}
 small {
   letter-spacing: 1px;
   color: #567;

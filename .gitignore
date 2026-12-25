@@ -24,3 +24,13 @@ out/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# brainstorming visual companion
+.superpowers/
+
+# Database backups written by scripts/backup.sh
+backups/
+
+# Object storage, filesystem backend (development)
+.storage/
+backend/.storage/

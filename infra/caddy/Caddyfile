@@ -1,0 +1,70 @@
+# Reverse proxy and TLS termination for staging and production.
+#
+# Caddy rather than nginx: it obtains and renews certificates itself, which is
+# the single largest source of operational toil on a one-VPS deployment. Nothing
+# here is specific to Caddy's feature set, so swapping it out later is a
+# contained change.
+#
+# In development this file is unused — `web` and `api` publish to localhost
+# directly. See compose.prod.yaml and compose.staging.yaml.
+
+{
+	# Where Let's Encrypt sends expiry warnings.
+	email {$ACME_EMAIL}
+
+	# Staging overrides this to Let's Encrypt's staging directory so repeated
+	# deploys do not burn the production rate limit on a throwaway host.
+	acme_ca {$ACME_CA:https://acme-v02.api.letsencrypt.org/directory}
+
+	# Access logs as JSON on stdout, to be collected by the Docker log driver.
+	log {
+		output stdout
+		format json
+	}
+}
+
+{$PUBLIC_HOSTNAME} {
+	encode zstd gzip
+
+	# Security headers. The studio is the only first-party origin; the API is
+	# reached through the /api prefix below, never cross-origin, so no CORS
+	# allowance is granted here.
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+		-Server
+	}
+
+	# Public webhook ingress. Separated from the rest of the API because it is
+	# the only unauthenticated write path: providers deliver here, signatures
+	# are verified inside the application, and duplicate deliveries are expected
+	# rather than exceptional. Kept on its own matcher so a future rate limit or
+	# a move to a dedicated webhook-gateway service is a one-line change.
+	handle /api/v1/hooks/* {
+		# Bodies above this are a misconfigured provider, not a real delivery.
+		request_body {
+			max_size 1MB
+		}
+		reverse_proxy api:8000
+	}
+
+	handle /api/* {
+		uri strip_prefix /api
+		request_body {
+			max_size 10MB
+		}
+		reverse_proxy api:8000 {
+			health_uri /health
+			health_interval 10s
+			health_timeout 3s
+		}
+	}
+
+	# Everything else is the Next.js studio.
+	handle {
+		reverse_proxy web:3000
+	}
+}

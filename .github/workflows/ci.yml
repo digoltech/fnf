@@ -2,10 +2,102 @@ name: Starter checks
 on: [push, pull_request]
 permissions:
   contents: read
+
 jobs:
+  # Fast, independent, and the two things most likely to be wrong after an
+  # infrastructure change. Split from the main job so a broken Compose file or
+  # a drifted environment contract is reported in under a minute rather than
+  # after the test suite.
+  infrastructure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Tooling
+        # PyYAML is not in the runner's Python, and the ingress assertion below
+        # parses the resolved Compose configuration rather than grepping it.
+        run: python -m pip install --quiet pyyaml
+
+      - name: Environment contract
+        # --allow-placeholders because .env.example is supposed to contain
+        # placeholders. What this catches is a variable declared in the
+        # contract but never documented in the example, or the reverse.
+        run: python scripts/check-env.py --file .env.example --env production --allow-placeholders
+
+      - name: Compose configuration
+        # All three stacks. Production and staging carry the overrides that
+        # unpublish ports and switch storage backends, so validating only the
+        # development file would miss exactly the changes that matter.
+        run: |
+          docker compose --env-file .env.example config --quiet
+          docker compose --env-file .env.example -f compose.yaml -f compose.staging.yaml config --quiet
+          docker compose --env-file .env.example -f compose.yaml -f compose.prod.yaml config --quiet
+
+      - name: Production publishes nothing but the reverse proxy
+        # An accidental `ports:` on api, web or temporal-ui in production puts
+        # an unauthenticated service on a public interface. Asserted here
+        # because it is invisible in review once the override files grow.
+        run: |
+          python - <<'PY'
+          import subprocess, sys, yaml
+          config = subprocess.run(
+              ["docker", "compose", "--env-file", ".env.example",
+               "-f", "compose.yaml", "-f", "compose.prod.yaml", "config"],
+              capture_output=True, text=True, check=True,
+          ).stdout
+          services = yaml.safe_load(config)["services"]
+          published = {name: svc.get("ports", []) for name, svc in services.items() if svc.get("ports")}
+          if set(published) != {"caddy"}:
+              print("Only caddy may publish ports in production. Found:", file=sys.stderr)
+              for name, ports in sorted(published.items()):
+                  print(f"  {name}: {ports}", file=sys.stderr)
+              sys.exit(1)
+
+          # The activity worker is the only process that acts on user-supplied
+          # URLs. It must have no network other than the internal one, whose
+          # only route out is the egress proxy.
+          worker_networks = sorted((services["activity-worker"].get("networks") or {}))
+          if worker_networks != ["internal"]:
+              print(f"activity-worker must be on ['internal'] only, found {worker_networks}", file=sys.stderr)
+              sys.exit(1)
+
+          print("Production ingress and worker isolation are as expected.")
+          PY
+
+      - name: Shell scripts parse
+        run: |
+          bash -n scripts/deploy.sh
+          bash -n scripts/backup.sh
+          bash -n infra/postgres/02-roles.sh
+
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+
+    # A real PostgreSQL, so migrations and anything touching row-level security
+    # are exercised against the engine that actually enforces them. SQLite
+    # cannot, which is why it is being retired from this project.
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: fnf
+          POSTGRES_DB: fnf
+          POSTGRES_PASSWORD: ci-not-a-secret
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U fnf -d fnf"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    env:
+      CI_DATABASE_URL: postgresql+psycopg://fnf:ci-not-a-secret@127.0.0.1:5432/fnf
+
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,6 +110,7 @@ jobs:
         with:
           node-version: '24'
       - run: npm install --global pnpm@11.25.0
+
       - name: Python checks and contracts
         working-directory: backend
         run: |
@@ -27,6 +120,28 @@ jobs:
           uv run pyright
           uv run pytest -q
           uv run python export.py
+
+      - name: Migrations apply and reverse
+        working-directory: backend
+        # Downgrade then upgrade again, because a migration that cannot be
+        # reversed is one a failed deploy cannot back out of. Run against
+        # PostgreSQL so that extension, constraint and policy statements are
+        # really executed rather than silently skipped.
+        env:
+          DATABASE_URL: ${{ env.CI_DATABASE_URL }}
+          MIGRATION_DATABASE_URL: ${{ env.CI_DATABASE_URL }}
+          PGPASSWORD: ci-not-a-secret
+        run: |
+          # A service container does not run infra/postgres/*.sql, so the
+          # extensions the schema depends on have to be created here.
+          psql -h 127.0.0.1 -U fnf -d fnf -v ON_ERROR_STOP=1 \
+            -c 'CREATE EXTENSION IF NOT EXISTS vector' \
+            -c 'CREATE EXTENSION IF NOT EXISTS pgcrypto' \
+            -c 'CREATE EXTENSION IF NOT EXISTS pg_trgm'
+          uv run alembic upgrade head
+          uv run alembic downgrade base
+          uv run alembic upgrade head
+
       - name: Check generated files and build the editor
         working-directory: frontend
         run: |
@@ -37,5 +152,3 @@ jobs:
           pnpm build
           pnpm exec playwright install --with-deps chromium
           pnpm test
-      - name: Check local infrastructure
-        run: docker compose --env-file .env.example config --quiet

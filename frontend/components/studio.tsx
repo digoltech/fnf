@@ -24,6 +24,8 @@ import {
   PenLine,
   Bell,
   Octagon,
+  Filter,
+  TriangleAlert,
   MousePointerClick,
   ShieldCheck,
   TestTube2,
@@ -41,12 +43,18 @@ import {
 } from "@/lib/studio";
 import { Button } from "./ui/button";
 import type { User } from "@/app/page";
-const kinds = {
+// One entry per node kind the backend declares. Keyed by NodeKind from the
+// generated client, so a kind added to the registry without a label here is a
+// type error rather than a crash on the canvas — which is how `filter` and
+// `error` went unnoticed while contracts/openapi.json was stale.
+const kinds: Record<NodeKind, readonly [string, typeof MousePointerClick]> = {
   manual: ["Trigger", MousePointerClick],
   set: ["Edit field", PenLine],
   if: ["Condition", GitBranch],
+  filter: ["Filter", Filter],
   notify: ["Notify", Bell],
   stop: ["Stop", Octagon],
+  error: ["Stop with error", TriangleAlert],
 } as const;
 function Task({ data, selected }: NodeProps<Tile>) {
   const n = data.spec;

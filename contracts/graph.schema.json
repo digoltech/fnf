@@ -44,8 +44,10 @@
             "manual",
             "set",
             "if",
+            "filter",
             "notify",
-            "stop"
+            "stop",
+            "error"
           ],
           "title": "Kind",
           "type": "string"

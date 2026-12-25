@@ -1,0 +1,250 @@
+# Production overrides. Layered on the development base:
+#
+#   docker compose -f compose.yaml -f compose.prod.yaml up -d
+#
+# Or, which is what scripts/deploy.sh does, export COMPOSE_FILE so every
+# subsequent `docker compose` command in the shell picks both files up:
+#
+#   export COMPOSE_FILE=compose.yaml:compose.prod.yaml
+#
+# What this file changes:
+#   - Nothing is published to the host except Caddy's 80 and 443. The API, the
+#     studio and the Temporal UI are reachable only through the reverse proxy.
+#   - Every service restarts unless deliberately stopped, with memory and CPU
+#     ceilings so one runaway worker cannot take the host down with it.
+#   - Object storage is real S3-compatible storage, not the local filesystem.
+#   - Cookies are secure-only and logs are JSON.
+#
+# Image tags here are exact versions, never `latest`. Pin them to digests
+# before a release you intend to reproduce:
+#   docker compose -f compose.yaml -f compose.prod.yaml config --resolve-image-digests > compose.pinned.yaml
+
+# A distinct project name, so volumes, networks and containers never collide
+# with another stack on the same host.
+name: fnf-prod
+
+x-prod-env: &prod-env
+  APP_ENV: production
+  LOG_FORMAT: json
+  LOG_LEVEL: info
+  SECURE_COOKIE: "true"
+  PUBLIC_BASE_URL: https://${PUBLIC_HOSTNAME:?Set PUBLIC_HOSTNAME in .env}
+
+  DATABASE_URL: postgresql+psycopg://fnf_app:${APP_DB_PASSWORD:?}@postgres:5432/fnf
+  MIGRATION_DATABASE_URL: postgresql+psycopg://fnf:${POSTGRES_PASSWORD:?}@postgres:5432/fnf
+  REDIS_URL: redis://redis:6379/0
+  RUNTIME: temporal
+  TEMPORAL_ADDRESS: temporal:7233
+  TEMPORAL_NAMESPACE: default
+
+  # Large inputs, outputs and files do not belong in table rows or in workflow
+  # history (AD-2). R2 or S3, addressed by endpoint so either works.
+  STORAGE_BACKEND: s3
+  STORAGE_ENDPOINT: ${STORAGE_ENDPOINT:?Set STORAGE_ENDPOINT in .env}
+  STORAGE_BUCKET: ${STORAGE_BUCKET:?Set STORAGE_BUCKET in .env}
+  STORAGE_REGION: ${STORAGE_REGION:-auto}
+  STORAGE_ACCESS_KEY: ${STORAGE_ACCESS_KEY:?Set STORAGE_ACCESS_KEY in .env}
+  STORAGE_SECRET_KEY: ${STORAGE_SECRET_KEY:?Set STORAGE_SECRET_KEY in .env}
+
+  # Per-connection data keys are encrypted under this key (AD-7). Losing it
+  # makes every stored credential unrecoverable; rotating it requires
+  # re-wrapping each connection's data key.
+  CREDENTIAL_MASTER_KEY: ${CREDENTIAL_MASTER_KEY:?Set CREDENTIAL_MASTER_KEY in .env}
+
+x-egress-env: &egress-env
+  HTTP_PROXY: http://proxy:3128
+  HTTPS_PROXY: http://proxy:3128
+  NO_PROXY: localhost,127.0.0.1,postgres,redis,temporal,api,web,proxy,.internal
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "50m"
+    max-file: "5"
+
+services:
+  postgres:
+    restart: unless-stopped
+    # The data volume is the state of record. Back it up before every deploy;
+    # scripts/backup.sh does this and scripts/deploy.sh calls it.
+    shm_size: 256mb
+    command:
+      - postgres
+      - -c
+      - max_connections=200
+      - -c
+      - shared_buffers=512MB
+      - -c
+      - effective_cache_size=1536MB
+      - -c
+      - work_mem=8MB
+      # Log anything slower than a second. The run list and the step-attempt
+      # views are the queries that degrade first as run volume grows.
+      - -c
+      - log_min_duration_statement=1000
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+
+  redis:
+    restart: unless-stopped
+    # Derived state only, so eviction is correct behaviour rather than data
+    # loss. Rate-limit counters and status fan-out rebuild themselves.
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - 384mb
+      - --maxmemory-policy
+      - allkeys-lru
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+
+  temporal:
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+
+  temporal-ui:
+    restart: unless-stopped
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+      TEMPORAL_UI_PORT: "8080"
+      TEMPORAL_CORS_ORIGINS: https://${PUBLIC_HOSTNAME}
+    # Not published. Temporal's UI has no authentication of its own, so it is
+    # reached by an SSH tunnel to the host:
+    #   ssh -L 8233:localhost:8233 <host>   (after adding a localhost publish)
+    # or, preferably, with `temporal` CLI against the server directly.
+    ports: !override []
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+
+  proxy:
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+
+  migrate:
+    environment:
+      <<: *prod-env
+    logging: *logging
+
+  orchestrator-worker:
+    restart: unless-stopped
+    environment:
+      <<: *prod-env
+    logging: *logging
+    deploy:
+      resources:
+        limits:
+          memory: 768m
+      # Deterministic replay is single-threaded per workflow; scale by adding
+      # replicas rather than by raising concurrency inside one process.
+      replicas: 1
+
+  activity-worker:
+    restart: unless-stopped
+    environment:
+      <<: [*prod-env, *egress-env]
+    logging: *logging
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+      # The pool that actually does provider I/O. Raise this first when runs
+      # queue; split it into per-queue pools when one queue starves another.
+      replicas: 2
+
+  api:
+    restart: unless-stopped
+    environment:
+      <<: *prod-env
+    # Reached only through Caddy.
+    ports: !override []
+    logging: *logging
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+    command:
+      - uvicorn
+      - app.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      # Caddy terminates TLS and is the only thing in front, so trust its
+      # forwarded client address. Without this every client appears as the
+      # proxy's address and per-IP rate limits collapse into one bucket.
+      - --proxy-headers
+      - --forwarded-allow-ips
+      - "*"
+      - --workers
+      - "4"
+
+  web:
+    restart: unless-stopped
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+      API_ORIGIN: http://api:8000
+    ports: !override []
+    logging: *logging
+    networks: [frontend]
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+
+  # -------------------------------------------------------------------------
+  # Public ingress
+  # -------------------------------------------------------------------------
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    environment:
+      PUBLIC_HOSTNAME: ${PUBLIC_HOSTNAME}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in .env}
+      ACME_CA: ${ACME_CA:-https://acme-v02.api.letsencrypt.org/directory}
+    volumes:
+      - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      # Certificates and ACME account keys. Losing this volume means
+      # re-issuing, which the rate limit punishes.
+      - caddy-data:/data
+      - caddy-config:/config
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "caddy", "validate", "--config", "/etc/caddy/Caddyfile"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    logging: *logging
+    networks: [frontend]
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+
+volumes:
+  caddy-data:
+  caddy-config:

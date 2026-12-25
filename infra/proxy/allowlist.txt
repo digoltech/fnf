@@ -1,0 +1,21 @@
+# Hosts that activity workers may reach through the egress proxy.
+#
+# One entry per line. A leading dot matches the domain and every subdomain:
+#   .example.com   matches example.com, api.example.com, a.b.example.com
+#   api.example.com  matches that host only
+#
+# Everything not listed here is denied. Adding a host is a deliberate act:
+# whoever adds it is deciding that the platform may send tenant data there.
+#
+# Reload after editing, without restarting workers or dropping runs:
+#   docker compose exec proxy squid -k reconfigure
+
+# --- Development and tests -------------------------------------------------
+# A public request/response echo service, used by the HTTP node's integration
+# tests and by anyone verifying that egress works at all.
+.httpbin.org
+.postman-echo.com
+
+# --- Example.com, reserved by the IETF for documentation -------------------
+# Present so the allowlist is never empty, which Squid treats as a parse error.
+.example.com

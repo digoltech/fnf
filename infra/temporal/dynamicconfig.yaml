@@ -1,0 +1,55 @@
+# Temporal dynamic configuration.
+#
+# The pilot ran `temporal server start-dev`, which keeps history in memory. That
+# makes the Stage A exit gate untestable: a killed worker cannot be shown to
+# recover if the history died with the process. This file configures the
+# persisted server that replaces it.
+
+# Namespace retention. Run history is the audit trail for every external effect,
+# so this is a compliance decision as much as a storage one. Raise it once the
+# retention policy has an owner (ARCHITECTURE_AND_ROADMAP.md section 9).
+frontend.namespaceRPS:
+  - value: 2400
+frontend.namespaceCount:
+  - value: 1200
+
+# Payload ceiling. Large inputs and outputs belong in object storage with only a
+# reference in history, per AD-2. These limits make a violation of that rule
+# fail loudly during development rather than bloat history in production.
+limit.blobSize.warn:
+  - value: 262144 # 256 KiB
+limit.blobSize.error:
+  - value: 2097152 # 2 MiB
+
+# History ceilings. A workflow that trips these is almost always a loop without
+# an iteration cap; the bounded Loop node exists so this cannot happen by
+# accident.
+limit.historySize.warn:
+  - value: 10485760 # 10 MiB
+limit.historySize.error:
+  - value: 52428800 # 50 MiB
+limit.historyCount.warn:
+  - value: 10240
+limit.historyCount.error:
+  - value: 51200
+
+# Task queue partitioning. One partition is correct until measured worker count
+# justifies more; raising it is a live change requiring no redeploy.
+matching.numTaskqueueReadPartitions:
+  - value: 1
+matching.numTaskqueueWritePartitions:
+  - value: 1
+
+# Worker versioning, required by AD-3 so a deterministic interpreter change can
+# be rolled out without breaking workflows already in flight.
+frontend.workerVersioningRuleAPIs:
+  - value: true
+frontend.workerVersioningWorkflowAPIs:
+  - value: true
+
+# Archival is off: object-storage archival is a Stage C concern and switching it
+# on without a lifecycle policy produces unbounded cost.
+history.archival.state:
+  - value: disabled
+visibility.archival.state:
+  - value: disabled
