@@ -17,6 +17,7 @@ The application will be built in dependency order from [the approved module flow
 
 ## Implementation rules
 
+- The [architecture decisions and build roadmap](./ARCHITECTURE_AND_ROADMAP.md) records the binding technical decisions behind this sequence, the defects in the pilot data model that must be corrected before increment 2, and a measured effort baseline. The [eight-week sprint plan](./SPRINT_PLAN_8_WEEKS.md) schedules increments 1 to 3 across four contributors.
 - The [feature coverage index](../module-flow/feature-coverage.md) tracks feature groups and their source scenarios. Keep implementation status at feature or scenario granularity; an increment is complete only when its acceptance checks pass.
 - Begin with the PostgreSQL/SQLite-compatible data model and migrations. Separate tenancy, workflow draft, published version, deployment, accepted event, run and external effect records as their relevant increments ship.
 - Preserve compatibility with the starter API and graph format while moving new features to the versioned API. Verify membership and role on each new project-scoped operation.

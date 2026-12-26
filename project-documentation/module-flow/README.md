@@ -75,6 +75,8 @@ A developer-ready blueprint for the entire fnF product, with a complete user-sid
 - [Database architecture](../project-documentation/04.fnF_Database_Architecture.pdf) and [ERD](../project-documentation/fnF_Database_ERD.drawio)
 - [Feature expansion and priorities](../project-documentation/05.fnF_Feature_Expansion_and_Priorities.pdf)
 - [Sprint plan](../project-documentation/SPRINTS.md) and [starter application README](../README.md)
+- [Architecture decisions and build roadmap](../ARCHITECTURE_AND_ROADMAP.md) assesses the current implementation against these designs and records the binding technical decisions
+- [Eight-week sprint plan](../SPRINT_PLAN_8_WEEKS.md) schedules the first private-beta slice across four contributors
 
 The retained wireframes illustrate the supporting grouped journeys. The individual module and feature flows are expressed as editable Mermaid fences within each Markdown document and rendered as diagrams in its PDF. The Mermaid diagrams and supporting wireframes together specify functional behavior.
 
