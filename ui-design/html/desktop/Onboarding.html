@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 · First run — create workspace</title>
+<style>
+
+body{margin:0;font-family:ui-sans-serif,system-ui,Arial,sans-serif}
+a{color:#00705e}a:hover{color:#004f42}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5f7681;display:block;margin-bottom:8px}
+.fld{border:1px solid rgba(23,43,53,.12);border-radius:13px;padding:12px 14px;font-size:14px;font-family:inherit;color:#10242e;background:rgba(255,255,255,.82);width:100%;box-sizing:border-box}
+.btn{font-size:13.5px;font-weight:650;padding:12px 18px;border-radius:13px;border:1px solid rgba(23,43,53,.11);background:rgba(255,255,255,.78);color:#415862;font-family:inherit}
+.pri{background:linear-gradient(180deg,#00917a,#00705e);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:0 8px 24px rgba(0,117,97,.36),inset 0 1px 0 rgba(255,255,255,.36)}
+.g{background:rgba(255,255,255,.60);backdrop-filter:blur(24px) saturate(168%);-webkit-backdrop-filter:blur(24px) saturate(168%);border:1px solid rgba(255,255,255,.82);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 16px 40px rgba(22,56,70,.10)}
+.stp{display:flex;align-items:center;gap:9px;font-size:13px;color:#5f7681}
+.stp i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;border:1.5px solid rgba(23,43,53,.14);flex:0 0 26px}
+.nx{display:flex;gap:13px;align-items:center;padding:15px 18px;border-bottom:1px solid rgba(23,43,53,.07)}
+
+</style>
+</head>
+<body>
+<div style="width:1280px;height:1060px;box-sizing:border-box;color:#10242e;display:flex;flex-direction:column;background:radial-gradient(860px 600px at 2% -8%, #b9efde 0%, rgba(185,239,222,0) 60%), radial-gradient(720px 540px at 98% 6%, #c6dcff 0%, rgba(198,220,255,0) 62%), radial-gradient(800px 660px at 72% 106%, #e0d6ff 0%, rgba(224,214,255,0) 58%), linear-gradient(165deg,#f3f8f9,#edf3f6)">
+
+  <div style="padding:16px 40px;display:flex;align-items:center;gap:20px;background:rgba(255,255,255,.52);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);border-bottom:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)">
+    <div style="display:flex;align-items:center;gap:11px;margin-right:10px">
+      <span style="display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#00a287,#00584a);color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,117,97,.36),inset 0 1px 0 rgba(255,255,255,.4)">f</span>
+      <span style="font-size:20px;font-weight:700;letter-spacing:-.9px;color:#00705e">fnF</span>
+    </div>
+    <div class="stp" style="color:#4d646d"><i style="background:linear-gradient(180deg,#00917a,#00705e);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(0,117,97,.35)">&#10003;</i>Account</div>
+    <span style="flex:1;height:2px;border-radius:2px;background:rgba(23,43,53,.1);max-width:84px"></span>
+    <div class="stp" style="color:#10242e;font-weight:650"><i style="border-color:rgba(0,117,97,.4);color:#00594b;background:rgba(0,117,97,.14);box-shadow:0 0 0 4px rgba(0,117,97,.08)">2</i>Organisation</div>
+    <span style="flex:1;height:2px;border-radius:2px;background:rgba(23,43,53,.1);max-width:84px"></span>
+    <div class="stp"><i>3</i>First project</div>
+    <span style="flex:1;height:2px;border-radius:2px;background:rgba(23,43,53,.1);max-width:84px"></span>
+    <div class="stp"><i>4</i>Invite the team</div>
+    <span style="margin-left:auto;font-size:12.5px;color:#5f7681">Step 2 of 4</span>
+  </div>
+
+  <div style="flex:1;display:grid;grid-template-columns:minmax(0,1fr) 412px;gap:0;min-height:0">
+
+    <div style="padding:36px 40px;overflow:auto">
+      <h1 style="margin:0 0 8px;font-size:32px;letter-spacing:-1.1px;font-weight:700">Name your organisation</h1>
+      <p style="margin:0 0 26px;font-size:14px;color:#4d646d;max-width:540px;line-height:1.6">An organisation holds your workspaces. Each workspace is a hard boundary — members, connections and run history never cross between them.</p>
+
+      <div class="g" style="padding:28px;max-width:560px">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div>
+            <label class="lbl" for="org">Organisation name</label>
+            <input id="org" class="fld" value="Acme Ops">
+          </div>
+          <div>
+            <label class="lbl" for="slug">Workspace</label>
+            <input id="slug" class="fld" value="Growth">
+            <p style="margin:7px 0 0;font-size:11.5px;color:#5f7681">You can add more workspaces later. Most teams start with one.</p>
+          </div>
+          <div>
+            <label class="lbl" for="region">Data region</label>
+            <select id="region" class="fld"><option>Asia Pacific (Mumbai)</option><option>Europe (Frankfurt)</option><option>US East (Virginia)</option></select>
+            <p style="margin:7px 0 0;font-size:11.5px;color:#9d3022;font-weight:500">This cannot be changed after the first run is recorded.</p>
+          </div>
+          <div style="display:flex;gap:11px;align-items:center;padding-top:2px">
+            <button class="btn pri">Continue</button>
+            <button class="btn">Back</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:24px;max-width:560px">
+        <p class="lbl">What happens next</p>
+        <div class="g" style="overflow:hidden">
+          <div class="nx">
+            <span style="display:grid;place-items:center;width:32px;height:32px;border-radius:11px;background:rgba(0,117,97,.13);color:#06695a;flex:0 0 32px;font-size:13px;font-weight:650">1</span>
+            <div style="flex:1"><strong style="font-size:13.5px;font-weight:650">Create your first project</strong>
+            <p style="margin:3px 0 0;font-size:11.5px;color:#5f7681">A project scopes workflows, connections and deployments.</p></div>
+          </div>
+          <div class="nx">
+            <span style="display:grid;place-items:center;width:32px;height:32px;border-radius:11px;background:rgba(0,117,97,.13);color:#06695a;flex:0 0 32px;font-size:13px;font-weight:650">2</span>
+            <div style="flex:1"><strong style="font-size:13.5px;font-weight:650">Invite the people who will build</strong>
+            <p style="margin:3px 0 0;font-size:11.5px;color:#5f7681">Owner, admin, editor, operator and viewer roles.</p></div>
+          </div>
+          <div class="nx" style="border-bottom:0">
+            <span style="display:grid;place-items:center;width:32px;height:32px;border-radius:11px;background:rgba(0,117,97,.13);color:#06695a;flex:0 0 32px;font-size:13px;font-weight:650">3</span>
+            <div style="flex:1"><strong style="font-size:13.5px;font-weight:650">Build your first automation</strong>
+            <p style="margin:3px 0 0;font-size:11.5px;color:#5f7681">From a template, the assistant, or an n8n import.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:30px 30px;overflow:auto;background:rgba(255,255,255,.4);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-left:1px solid rgba(255,255,255,.7)">
+      <p class="lbl">How it will look</p>
+      <div style="border-radius:20px;overflow:hidden;margin-bottom:24px;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.66);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 28px rgba(22,56,70,.08)">
+        <div style="padding:14px 16px;border-bottom:1px solid rgba(23,43,53,.07)">
+          <div style="font-size:10px;color:#5f7681;font-weight:700;letter-spacing:.07em">ORGANISATION</div>
+          <div style="font-size:14.5px;font-weight:650;margin-top:4px">Acme Ops</div>
+        </div>
+        <div style="padding:14px 16px 14px 30px;border-bottom:1px solid rgba(23,43,53,.07)">
+          <div style="font-size:10px;color:#5f7681;font-weight:700;letter-spacing:.07em">WORKSPACE</div>
+          <div style="font-size:14px;font-weight:650;margin-top:4px;color:#00705e">Growth</div>
+        </div>
+        <div style="padding:14px 16px 14px 44px;background:rgba(0,117,97,.05)">
+          <div style="font-size:10px;color:#5f7681;font-weight:700;letter-spacing:.07em">PROJECT</div>
+          <div style="font-size:13px;color:#5f7681;margin-top:4px;font-style:italic">next step</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:13px;padding:16px;border:1px solid rgba(0,117,97,.2);background:linear-gradient(135deg,rgba(0,145,122,.12),rgba(99,120,230,.09));border-radius:18px;align-items:flex-start;box-shadow:0 6px 20px rgba(0,117,97,.12)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06695a" stroke-width="2" style="margin-top:1px;flex:0 0 18px" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 9.2-8 10-4.6-.8-8-5-8-10V6l8-4z"/></svg>
+        <div><strong style="font-size:13px;font-weight:650">Workspaces are isolated</strong>
+        <p style="margin:5px 0 0;font-size:12px;line-height:1.6;color:#4d646d">A member of one workspace cannot read another's workflows, use its connections, or see its run history — enforced at the API, the worker and the database row.</p></div>
+      </div>
+
+      <p class="lbl" style="margin-top:26px">Need help?</p>
+      <p style="margin:0;font-size:12.5px;line-height:1.65;color:#4d646d">Start from a sector bundle instead and we will create the project, the sample workflow and the connection placeholders for you.</p>
+      <button class="btn" style="margin-top:14px;width:100%">Browse sector bundles</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

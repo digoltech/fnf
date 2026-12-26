@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fnF &#8212; UI design</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:ui-sans-serif,system-ui,Arial,sans-serif;color:#10242e;
+background:radial-gradient(1100px 700px at 3% -6%,#b6efdd 0%,rgba(182,239,221,0) 58%),
+radial-gradient(900px 620px at 99% 4%,#c4dbff 0%,rgba(196,219,255,0) 60%),
+radial-gradient(1000px 800px at 78% 102%,#ded4ff 0%,rgba(222,212,255,0) 56%),
+linear-gradient(170deg,#f3f8f9,#ecf2f5);min-height:100vh}
+.wrap{max-width:1400px;margin:0 auto;padding:44px 28px 72px}
+h1{margin:0 0 8px;font-size:40px;letter-spacing:-1.4px}
+.sub{margin:0 0 6px;font-size:15px;color:#4d646d;max-width:760px;line-height:1.6}
+h2{margin:48px 0 6px;font-size:24px;letter-spacing:-.6px}
+.note{margin:0 0 20px;font-size:13.5px;color:#4d646d;max-width:760px;line-height:1.6}
+.dl{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+.dl a{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:650;
+text-decoration:none;padding:11px 16px;border-radius:13px;border:1px solid rgba(23,43,53,.11);
+background:rgba(255,255,255,.78);color:#415862}
+.dl a.pri{background:linear-gradient(180deg,#00917a,#00705e);color:#fff;
+border-color:rgba(255,255,255,.32);box-shadow:0 7px 20px rgba(0,117,97,.3)}
+.grid{display:grid;gap:18px}
+.g-desk{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.g-mob{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.card{display:block;text-decoration:none;color:inherit;border-radius:20px;overflow:hidden;
+background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.84);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 12px 30px rgba(22,56,70,.09)}
+.card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 18px 40px rgba(22,56,70,.16)}
+.frame{display:block;position:relative;overflow:hidden;background:#eef3f5;border-bottom:1px solid rgba(23,43,53,.07)}
+.g-desk .frame{height:210px}
+.g-mob .frame{height:330px}
+.frame iframe{position:absolute;top:0;left:0;border:0;transform-origin:top left;pointer-events:none}
+.meta{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:12px 14px}
+.meta strong{font-size:13px;font-weight:650}
+.meta em{font-style:normal;font-size:11px;color:#8ba0a8;font-family:ui-monospace,monospace;white-space:nowrap}
+footer{margin-top:56px;font-size:12.5px;color:#5f7681;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>fnF &#8212; UI design</h1>
+  <p class="sub">Every screen of the platform, desktop and phone, drawn from one set of tokens.
+  Click any card to open that screen on its own at full size.</p>
+  <div class="dl">
+    <a class="pri" href="../pdf/fnF-UI-desktop.pdf">Desktop PDF &#183; 21 screens</a>
+    <a class="pri" href="../pdf/fnF-UI-mobile.pdf">Mobile PDF &#183; 15 screens</a>
+    <a href="desktop-print.html">Desktop, all on one page</a>
+    <a href="mobile-print.html">Mobile, all on one page</a>
+  </div>
+
+  <h2>Desktop</h2>
+  <p class="note">Four phases: foundation and shell (01&#8211;06), build (07&#8211;11),
+  operate (12&#8211;16), scale (17&#8211;21). Boards are 1280 or 1440 wide.</p>
+  <div class="grid g-desk">
+<a class="card" href="desktop/Main.html"><span class="frame" data-w="1280"><iframe src="desktop/Main.html" loading="lazy" tabindex="-1" title="01 · Foundation — tokens and components" style="width:1280px;height:1560px"></iframe></span><span class="meta"><strong>01 · Foundation — tokens and components</strong><em>1280 &#215; 1560</em></span></a>
+<a class="card" href="desktop/Auth.html"><span class="frame" data-w="1280"><iframe src="desktop/Auth.html" loading="lazy" tabindex="-1" title="02 · Sign in" style="width:1280px;height:1000px"></iframe></span><span class="meta"><strong>02 · Sign in</strong><em>1280 &#215; 1000</em></span></a>
+<a class="card" href="desktop/Onboarding.html"><span class="frame" data-w="1280"><iframe src="desktop/Onboarding.html" loading="lazy" tabindex="-1" title="03 · First run — create workspace" style="width:1280px;height:1060px"></iframe></span><span class="meta"><strong>03 · First run — create workspace</strong><em>1280 &#215; 1060</em></span></a>
+<a class="card" href="desktop/Home.html"><span class="frame" data-w="1440"><iframe src="desktop/Home.html" loading="lazy" tabindex="-1" title="04 · App shell + workspace home" style="width:1440px;height:980px"></iframe></span><span class="meta"><strong>04 · App shell + workspace home</strong><em>1440 &#215; 980</em></span></a>
+<a class="card" href="desktop/Members.html"><span class="frame" data-w="1440"><iframe src="desktop/Members.html" loading="lazy" tabindex="-1" title="05 · Settings — members and roles" style="width:1440px;height:900px"></iframe></span><span class="meta"><strong>05 · Settings — members and roles</strong><em>1440 &#215; 900</em></span></a>
+<a class="card" href="desktop/States.html"><span class="frame" data-w="1280"><iframe src="desktop/States.html" loading="lazy" tabindex="-1" title="06 · The state set" style="width:1280px;height:920px"></iframe></span><span class="meta"><strong>06 · The state set</strong><em>1280 &#215; 920</em></span></a>
+<a class="card" href="desktop/Library.html"><span class="frame" data-w="1440"><iframe src="desktop/Library.html" loading="lazy" tabindex="-1" title="07 · Workflow library" style="width:1440px;height:900px"></iframe></span><span class="meta"><strong>07 · Workflow library</strong><em>1440 &#215; 900</em></span></a>
+<a class="card" href="desktop/Editor.html"><span class="frame" data-w="1440"><iframe src="desktop/Editor.html" loading="lazy" tabindex="-1" title="08 · Canvas editor + node inspector" style="width:1440px;height:980px"></iframe></span><span class="meta"><strong>08 · Canvas editor + node inspector</strong><em>1440 &#215; 980</em></span></a>
+<a class="card" href="desktop/Mapping.html"><span class="frame" data-w="1280"><iframe src="desktop/Mapping.html" loading="lazy" tabindex="-1" title="09 · Mapping, expressions, validation" style="width:1280px;height:900px"></iframe></span><span class="meta"><strong>09 · Mapping, expressions, validation</strong><em>1280 &#215; 900</em></span></a>
+<a class="card" href="desktop/Versions.html"><span class="frame" data-w="1280"><iframe src="desktop/Versions.html" loading="lazy" tabindex="-1" title="10 · Version history + publish" style="width:1280px;height:900px"></iframe></span><span class="meta"><strong>10 · Version history + publish</strong><em>1280 &#215; 900</em></span></a>
+<a class="card" href="desktop/Assistant.html"><span class="frame" data-w="1280"><iframe src="desktop/Assistant.html" loading="lazy" tabindex="-1" title="11 · AI assistant + n8n import" style="width:1280px;height:900px"></iframe></span><span class="meta"><strong>11 · AI assistant + n8n import</strong><em>1280 &#215; 900</em></span></a>
+<a class="card" href="desktop/Runs.html"><span class="frame" data-w="1440"><iframe src="desktop/Runs.html" loading="lazy" tabindex="-1" title="12 · Runs console" style="width:1440px;height:920px"></iframe></span><span class="meta"><strong>12 · Runs console</strong><em>1440 &#215; 920</em></span></a>
+<a class="card" href="desktop/RunDetail.html"><span class="frame" data-w="1440"><iframe src="desktop/RunDetail.html" loading="lazy" tabindex="-1" title="13 · Run detail + recovery" style="width:1440px;height:980px"></iframe></span><span class="meta"><strong>13 · Run detail + recovery</strong><em>1440 &#215; 980</em></span></a>
+<a class="card" href="desktop/Triggers.html"><span class="frame" data-w="1280"><iframe src="desktop/Triggers.html" loading="lazy" tabindex="-1" title="14 · Triggers" style="width:1280px;height:900px"></iframe></span><span class="meta"><strong>14 · Triggers</strong><em>1280 &#215; 900</em></span></a>
+<a class="card" href="desktop/Connections.html"><span class="frame" data-w="1280"><iframe src="desktop/Connections.html" loading="lazy" tabindex="-1" title="15 · Connections + OAuth" style="width:1280px;height:920px"></iframe></span><span class="meta"><strong>15 · Connections + OAuth</strong><em>1280 &#215; 920</em></span></a>
+<a class="card" href="desktop/Approvals.html"><span class="frame" data-w="1280"><iframe src="desktop/Approvals.html" loading="lazy" tabindex="-1" title="16 · Approvals + simulation lab" style="width:1280px;height:900px"></iframe></span><span class="meta"><strong>16 · Approvals + simulation lab</strong><em>1280 &#215; 900</em></span></a>
+<a class="card" href="desktop/Analytics.html"><span class="frame" data-w="1440"><iframe src="desktop/Analytics.html" loading="lazy" tabindex="-1" title="17 · Analytics & reporting" style="width:1440px;height:900px"></iframe></span><span class="meta"><strong>17 · Analytics & reporting</strong><em>1440 &#215; 900</em></span></a>
+<a class="card" href="desktop/Billing.html"><span class="frame" data-w="1280"><iframe src="desktop/Billing.html" loading="lazy" tabindex="-1" title="18 · Usage, quotas & billing" style="width:1280px;height:920px"></iframe></span><span class="meta"><strong>18 · Usage, quotas & billing</strong><em>1280 &#215; 920</em></span></a>
+<a class="card" href="desktop/Admin.html"><span class="frame" data-w="1440"><iframe src="desktop/Admin.html" loading="lazy" tabindex="-1" title="19 · Admin console + agency" style="width:1440px;height:900px"></iframe></span><span class="meta"><strong>19 · Admin console + agency</strong><em>1440 &#215; 900</em></span></a>
+<a class="card" href="desktop/Marketplace.html"><span class="frame" data-w="1280"><iframe src="desktop/Marketplace.html" loading="lazy" tabindex="-1" title="20 · Marketplace + embedded SDK" style="width:1280px;height:900px"></iframe></span><span class="meta"><strong>20 · Marketplace + embedded SDK</strong><em>1280 &#215; 900</em></span></a>
+<a class="card" href="desktop/Dark.html"><span class="frame" data-w="1280"><iframe src="desktop/Dark.html" loading="lazy" tabindex="-1" title="21 · Dark theme + phone" style="width:1280px;height:920px"></iframe></span><span class="meta"><strong>21 · Dark theme + phone</strong><em>1280 &#215; 920</em></span></a>
+  </div>
+
+  <h2>Mobile</h2>
+  <p class="note">390 &#215; 844. The phone is for monitoring, approving and recovering &#8212; not building.
+  The canvas editor is read-only here, and the admin console, marketplace, embed SDK, mapping editor,
+  version diff and simulation lab have no phone screen at all: each needs width to be honest.</p>
+  <div class="grid g-mob">
+<a class="card" href="mobile/Main.html"><span class="frame" data-w="390"><iframe src="mobile/Main.html" loading="lazy" tabindex="-1" title="M01 · Mobile foundation" style="width:390px;height:1400px"></iframe></span><span class="meta"><strong>M01 · Mobile foundation</strong><em>390 &#215; 1400</em></span></a>
+<a class="card" href="mobile/Auth.html"><span class="frame" data-w="390"><iframe src="mobile/Auth.html" loading="lazy" tabindex="-1" title="M02 · Sign in" style="width:390px;height:844px"></iframe></span><span class="meta"><strong>M02 · Sign in</strong><em>390 &#215; 844</em></span></a>
+<a class="card" href="mobile/Onboarding.html"><span class="frame" data-w="390"><iframe src="mobile/Onboarding.html" loading="lazy" tabindex="-1" title="M03 · First run" style="width:390px;height:844px"></iframe></span><span class="meta"><strong>M03 · First run</strong><em>390 &#215; 844</em></span></a>
+<a class="card" href="mobile/Drawer.html"><span class="frame" data-w="390"><iframe src="mobile/Drawer.html" loading="lazy" tabindex="-1" title="M04 · Nav drawer + switcher" style="width:390px;height:844px"></iframe></span><span class="meta"><strong>M04 · Nav drawer + switcher</strong><em>390 &#215; 844</em></span></a>
+<a class="card" href="mobile/Home.html"><span class="frame" data-w="390"><iframe src="mobile/Home.html" loading="lazy" tabindex="-1" title="M05 · Workspace home" style="width:390px;height:844px"></iframe></span><span class="meta"><strong>M05 · Workspace home</strong><em>390 &#215; 844</em></span></a>
+<a class="card" href="mobile/Library.html"><span class="frame" data-w="390"><iframe src="mobile/Library.html" loading="lazy" tabindex="-1" title="M06 · Workflow library" style="width:390px;height:844px"></iframe></span><span class="meta"><strong>M06 · Workflow library</strong><em>390 &#215; 844</em></span></a>
+<a class="card" href="mobile/Workflow.html"><span class="frame" data-w="390"><iframe src="mobile/Workflow.html" loading="lazy" tabindex="-1" title="M07 · Workflow (read-only) + sheet" style="width:390px;height:844px"></iframe></span><span class="meta"><strong>M07 · Workflow (read-only) + sheet</strong><em>390 &#215; 844</em></span></a>
+<a class="card" href="mobile/Runs.html"><span class="frame" data-w="390"><iframe src="mobile/Runs.html" loading="lazy" tabindex="-1" title="M08 · Runs + filter sheet" style="width:390px;height:844px"></iframe></span><span class="meta"><strong>M08 · Runs + filter sheet</strong><em>390 &#215; 844</em></span></a>
+<a class="card" href="mobile/RunDetail.html"><span class="frame" data-w="390"><iframe src="mobile/RunDetail.html" loading="lazy" tabindex="-1" title="M09 · Run detail + recovery" style="width:390px;height:844px"></iframe></span><span class="meta"><strong>M09 · Run detail + recovery</strong><em>390 &#215; 844</em></span></a>
+<a class="card" href="mobile/Approvals.html"><span class="frame" data-w="390"><iframe src="mobile/Approvals.html" loading="lazy" tabindex="-1" title="M10 · Approvals inbox" style="width:390px;height:844px"></iframe></span><span class="meta"><strong>M10 · Approvals inbox</strong><em>390 &#215; 844</em></span></a>
+<a class="card" href="mobile/Connections.html"><span class="frame" data-w="390"><iframe src="mobile/Connections.html" loading="lazy" tabindex="-1" title="M11 · Connections + reconnect" style="width:390px;height:844px"></iframe></span><span class="meta"><strong>M11 · Connections + reconnect</strong><em>390 &#215; 844</em></span></a>
+<a class="card" href="mobile/Analytics.html"><span class="frame" data-w="390"><iframe src="mobile/Analytics.html" loading="lazy" tabindex="-1" title="M12 · Analytics" style="width:390px;height:844px"></iframe></span><span class="meta"><strong>M12 · Analytics</strong><em>390 &#215; 844</em></span></a>
+<a class="card" href="mobile/Billing.html"><span class="frame" data-w="390"><iframe src="mobile/Billing.html" loading="lazy" tabindex="-1" title="M13 · Usage and billing" style="width:390px;height:844px"></iframe></span><span class="meta"><strong>M13 · Usage and billing</strong><em>390 &#215; 844</em></span></a>
+<a class="card" href="mobile/Settings.html"><span class="frame" data-w="390"><iframe src="mobile/Settings.html" loading="lazy" tabindex="-1" title="M14 · Settings + members" style="width:390px;height:844px"></iframe></span><span class="meta"><strong>M14 · Settings + members</strong><em>390 &#215; 844</em></span></a>
+<a class="card" href="mobile/States.html"><span class="frame" data-w="390"><iframe src="mobile/States.html" loading="lazy" tabindex="-1" title="M15 · The state set" style="width:390px;height:844px"></iframe></span><span class="meta"><strong>M15 · The state set</strong><em>390 &#215; 844</em></span></a>
+  </div>
+
+  <footer>
+    Generated 26 December 2026 &#183; 36 artboards &#183; no build step, no dependencies &#8212; open any file directly in a browser.<br>
+    Source canvases live as Claude artifacts; this folder is the self-contained copy.
+  </footer>
+</div>
+<script>
+(function fit(){
+  var run = function(){
+    document.querySelectorAll('.frame').forEach(function(f){
+      var w = parseFloat(f.getAttribute('data-w'));
+      var s = f.clientWidth / w;
+      var i = f.querySelector('iframe');
+      i.style.transform = 'scale(' + s.toFixed(4) + ')';
+    });
+  };
+  run();
+  addEventListener('resize', run);
+  addEventListener('load', run);
+})();
+</script>
+</body>
+</html>

@@ -34,3 +34,6 @@ backups/
 # Object storage, filesystem backend (development)
 .storage/
 backend/.storage/
+
+# ui-design bundle (regenerable from the html/ and pdf/ files beside it)
+ui-design/fnF-UI-design.zip

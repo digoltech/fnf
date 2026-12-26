@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M01 · Mobile foundation</title>
+<style>
+
+body{margin:0;font-family:ui-sans-serif,system-ui,Arial,sans-serif}
+a{color:#00705e}a:hover{color:#004f42}
+.lbl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#5f7681;margin:0 0 9px}
+.g{background:rgba(255,255,255,.62);backdrop-filter:blur(22px) saturate(168%);-webkit-backdrop-filter:blur(22px) saturate(168%);border:1px solid rgba(255,255,255,.84);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 10px 26px rgba(22,56,70,.08);overflow:hidden}
+.btn{font-size:14px;font-weight:650;min-height:44px;padding:0 16px;border-radius:13px;border:1px solid rgba(23,43,53,.11);background:rgba(255,255,255,.8);color:#415862;font-family:inherit;white-space:nowrap}
+.pri{background:linear-gradient(180deg,#00917a,#00705e);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:0 7px 20px rgba(0,117,97,.34),inset 0 1px 0 rgba(255,255,255,.36)}
+.pill{font-size:11px;font-weight:650;padding:5px 10px;border-radius:20px;display:inline-block;white-space:nowrap}
+.fld{border:1px solid rgba(23,43,53,.12);border-radius:13px;padding:0 13px;min-height:46px;font-size:14px;font-family:inherit;color:#10242e;background:rgba(255,255,255,.86);width:100%;box-sizing:border-box}
+.sec{padding:16px;border-radius:18px;background:rgba(255,255,255,.52);border:1px solid rgba(255,255,255,.8)}
+.sw{height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.6)}
+
+</style>
+</head>
+<body>
+<div style="width:390px;height:1400px;box-sizing:border-box;padding:20px 16px;color:#10242e;display:flex;flex-direction:column;gap:14px;background:radial-gradient(420px 320px at 6% -6%, #b6efdd 0%, rgba(182,239,221,0) 60%), radial-gradient(380px 300px at 100% 10%, #c4dbff 0%, rgba(196,219,255,0) 62%), radial-gradient(420px 380px at 80% 102%, #ded4ff 0%, rgba(222,212,255,0) 58%), linear-gradient(170deg,#f3f8f9,#ecf2f5)">
+
+  <div>
+    <h1 style="margin:0 0 4px;font-size:25px;letter-spacing:-.7px;font-weight:700">Mobile foundation</h1>
+    <p style="margin:0;font-size:12.5px;color:#4d646d;line-height:1.5">The same tokens as the desktop canvas, sized for a thumb.</p>
+  </div>
+
+  <div class="sec">
+    <p class="lbl">Colour · unchanged</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+      <div><div class="sw" style="background:linear-gradient(160deg,#00a689,#00705e)"></div><span style="display:block;font-size:9.5px;color:#5f7681;margin-top:5px;font-family:ui-monospace,monospace">007561</span></div>
+      <div><div class="sw" style="background:linear-gradient(160deg,#17333f,#0b1c24)"></div><span style="display:block;font-size:9.5px;color:#5f7681;margin-top:5px;font-family:ui-monospace,monospace">10242E</span></div>
+      <div><div class="sw" style="background:linear-gradient(160deg,#7a8f98,#5f7681)"></div><span style="display:block;font-size:9.5px;color:#5f7681;margin-top:5px;font-family:ui-monospace,monospace">5F7681</span></div>
+      <div><div class="sw" style="background:linear-gradient(160deg,#f6fbfb,#e6eef1)"></div><span style="display:block;font-size:9.5px;color:#5f7681;margin-top:5px;font-family:ui-monospace,monospace">ECF2F5</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="lbl">Status · the same five words</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24)">Succeeded</span>
+      <span class="pill" style="background:rgba(49,98,159,.13);color:#2a568e;border:1px solid rgba(49,98,159,.24)">Running</span>
+      <span class="pill" style="background:rgba(154,100,22,.15);color:#86560f;border:1px solid rgba(154,100,22,.26)">Waiting</span>
+      <span class="pill" style="background:rgba(180,56,42,.13);color:#9d3022;border:1px solid rgba(180,56,42,.24)">Failed</span>
+      <span class="pill" style="background:rgba(60,80,90,.11);color:#4d646d;border:1px solid rgba(60,80,90,.2)">Canceled</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="lbl">Touch targets</p>
+    <div style="display:flex;gap:9px;align-items:center;margin-bottom:11px">
+      <button class="btn pri" style="flex:1">Primary · 44px</button>
+      <button class="btn" aria-label="More" style="width:44px;padding:0;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button>
+    </div>
+    <p style="margin:0;font-size:11.5px;color:#4d646d;line-height:1.55">Nothing tappable is under 44&#215;44. A row that looks like text is still a 48px target.</p>
+  </div>
+
+  <div class="sec">
+    <p class="lbl">Fields</p>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <input class="fld" type="email" value="ops@acme.example" aria-label="Email" readonly>
+      <div>
+        <input class="fld" type="text" value="lead-triage-prod" aria-label="Workflow name" readonly style="border-color:rgba(180,56,42,.46);background:rgba(180,56,42,.05)">
+        <span style="display:block;font-size:11px;color:#9d3022;margin-top:5px">That name is already taken in this project</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="lbl">Bottom sheet</p>
+    <div class="g" style="border-radius:18px 18px 8px 8px">
+      <div style="display:grid;place-items:center;padding:9px 0 3px"><span style="display:block;width:38px;height:4px;border-radius:4px;background:rgba(23,43,53,.2)"></span></div>
+      <div style="padding:4px 15px 15px">
+        <strong style="font-size:14px;font-weight:650;display:block;margin-bottom:3px">Score the lead</strong>
+        <span style="font-size:11.5px;color:#5f7681;display:block;margin-bottom:11px">AI step · model claude-sonnet</span>
+        <button class="btn" style="width:100%">Close</button>
+      </div>
+    </div>
+    <p style="margin:11px 0 0;font-size:11.5px;color:#4d646d;line-height:1.55">Every desktop right-hand inspector becomes this, with a grab handle and a 44px dismiss.</p>
+  </div>
+
+  <div class="sec">
+    <p class="lbl">Tab bar · four, never more</p>
+    <div class="g" style="border-radius:16px">
+      <div style="display:flex">
+        <span style="flex:1;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:650;color:#00705e"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>Home</span>
+        <span style="flex:1;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:650;color:#5f7681"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Runs</span>
+        <span style="flex:1;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:650;color:#5f7681"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l2.5 2.5L20 5"/><path d="M20 12v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1h10"/></svg>Tasks</span>
+        <span style="flex:1;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:650;color:#5f7681"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0114 0"/></svg>You</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="lbl">A desktop table row becomes a card</p>
+    <div class="g" style="padding:13px 14px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:7px">
+        <strong style="font-size:14px;font-weight:650;flex:1;min-width:0">Lead triage</strong>
+        <span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24)">Succeeded</span>
+      </div>
+      <span style="font-size:11.5px;color:#5f7681;display:block">Webhook &#183; HubSpot &#183; v7 &#183; 2 min ago</span>
+    </div>
+    <p style="margin:11px 0 0;font-size:11.5px;color:#4d646d;line-height:1.55">Name and status on the first line, everything else as one muted line beneath. No horizontal scrolling, ever.</p>
+  </div>
+
+  <div style="padding:15px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(0,145,122,.12),rgba(99,120,230,.09));border:1px solid rgba(0,117,97,.2);box-shadow:0 8px 22px rgba(0,117,97,.11)">
+    <p style="margin:0;font-size:11.5px;line-height:1.6;color:#4d646d"><strong style="color:#10242e">Nothing here is new.</strong> Every value on this board is the desktop token re-measured for a thumb. A component that needed inventing for mobile would mean the desktop design was wrong.</p>
+  </div>
+
+</div>
+</body>
+</html>

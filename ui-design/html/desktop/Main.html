@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01 · Foundation — tokens and components</title>
+<style>
+
+body{margin:0;font-family:ui-sans-serif,system-ui,Arial,sans-serif}
+a{color:#00705e}a:hover{color:#004f42}
+.g{background:rgba(255,255,255,.60);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);border:1px solid rgba(255,255,255,.80);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 14px 34px rgba(22,56,70,.09)}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5f7681;margin:0 0 13px}
+.btn{font-size:13px;font-weight:650;padding:10px 16px;border-radius:12px;border:1px solid rgba(23,43,53,.11);background:rgba(255,255,255,.74);color:#415862;font-family:inherit}
+.pri{background:linear-gradient(180deg,#00917a,#00705e);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:0 7px 20px rgba(0,117,97,.34),inset 0 1px 0 rgba(255,255,255,.36)}
+.pill{font-size:11.5px;font-weight:650;padding:6px 12px;border-radius:20px;display:inline-block;white-space:nowrap}
+.fld{border:1px solid rgba(23,43,53,.12);border-radius:12px;padding:11px 13px;font-size:13.5px;font-family:inherit;color:#10242e;background:rgba(255,255,255,.76);width:100%;box-sizing:border-box}
+.sw i{display:block;height:50px;border-radius:14px;border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 12px rgba(22,56,70,.10)}
+.sw b{display:block;font-size:11.5px;font-weight:650;margin-top:8px;color:#10242e}
+.sw s{display:block;font-size:10.5px;color:#647c86;font-family:ui-monospace,monospace;text-decoration:none}
+.tr{display:flex;align-items:baseline;gap:16px;padding:9px 0;border-bottom:1px solid rgba(23,43,53,.07)}
+.tr code{font-size:10.5px;color:#647c86;font-family:ui-monospace,monospace;width:120px;flex:0 0 120px}
+.cap{font-size:11.5px;color:#647c86;margin:9px 0 0;line-height:1.5}
+
+</style>
+</head>
+<body>
+<div style="width:1280px;height:1560px;box-sizing:border-box;padding:54px 56px;color:#10242e;display:flex;flex-direction:column;gap:26px;background:radial-gradient(900px 620px at 6% -8%, #bdf0e0 0%, rgba(189,240,224,0) 62%), radial-gradient(760px 540px at 98% 4%, #c8ddff 0%, rgba(200,221,255,0) 64%), radial-gradient(820px 700px at 76% 104%, #ded5ff 0%, rgba(222,213,255,0) 60%), radial-gradient(640px 520px at 12% 98%, #cdf4e6 0%, rgba(205,244,230,0) 62%), linear-gradient(170deg,#f4f8f9,#eef4f6)">
+
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px">
+    <div>
+      <h1 style="margin:0 0 7px;font-size:38px;letter-spacing:-1.3px;font-weight:700">Foundation</h1>
+      <p style="margin:0;font-size:14px;color:#4d646d;max-width:640px;line-height:1.55">Every screen in all four phases is built from what is on this board. Change a token here and the product follows.</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#007561,#00584a);color:#fff;font-weight:700;font-size:19px;box-shadow:0 8px 22px rgba(0,117,97,.36),inset 0 1px 0 rgba(255,255,255,.4)">f</span>
+      <div><div style="font-size:24px;font-weight:700;letter-spacing:-1.1px;color:#007561;line-height:1">fnF</div><div style="font-size:10.5px;color:#5f7681;margin-top:3px">Studio · glass</div></div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start">
+
+    <div style="display:flex;flex-direction:column;gap:22px">
+
+      <div class="g" style="padding:26px">
+        <p class="lbl">Colour</p>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px">
+          <div class="sw"><i style="background:linear-gradient(160deg,#00917a,#00705e)"></i><b>primary</b><s>#007561</s></div>
+          <div class="sw"><i style="background:linear-gradient(160deg,#006b5a,#004135)"></i><b>primary-deep</b><s>#00594B</s></div>
+          <div class="sw"><i style="background:linear-gradient(160deg,#e9f8f3,#d6f0e7)"></i><b>primary-soft</b><s>#E4F4EF</s></div>
+          <div class="sw"><i style="background:linear-gradient(160deg,#1d3741,#0b1b22)"></i><b>foreground</b><s>#10242E</s></div>
+          <div class="sw"><i style="background:linear-gradient(160deg,#58707a,#41565f)"></i><b>muted-fg</b><s>#4D646D</s></div>
+          <div class="sw"><i style="background:linear-gradient(160deg,#7b929c,#60777f)"></i><b>subtle-fg</b><s>#5F7681</s></div>
+          <div class="sw"><i style="background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.55))"></i><b>glass</b><s>#FFF · 60%</s></div>
+          <div class="sw"><i style="background:linear-gradient(160deg,#bdf0e0,#ded5ff)"></i><b>mesh</b><s>teal→violet</s></div>
+          <div class="sw"><i style="background:linear-gradient(160deg,#17a07f,#077a5f)"></i><b>success</b><s>#087A62</s></div>
+          <div class="sw"><i style="background:linear-gradient(160deg,#4f88d4,#2f5f9e)"></i><b>info</b><s>#31629F</s></div>
+          <div class="sw"><i style="background:linear-gradient(160deg,#d59432,#9a6416)"></i><b>warning</b><s>#9A6416</s></div>
+          <div class="sw"><i style="background:linear-gradient(160deg,#d35a49,#b4382a)"></i><b>danger</b><s>#B4382A</s></div>
+        </div>
+      </div>
+
+      <div class="g" style="padding:26px">
+        <p class="lbl">Run status — the five states, used on every screen</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24);box-shadow:0 3px 12px rgba(8,122,98,.18)">Succeeded</span>
+          <span class="pill" style="background:rgba(49,98,159,.13);color:#2a568e;border:1px solid rgba(49,98,159,.24);box-shadow:0 3px 12px rgba(49,98,159,.18)">Running</span>
+          <span class="pill" style="background:rgba(154,100,22,.14);color:#86560f;border:1px solid rgba(154,100,22,.25);box-shadow:0 3px 12px rgba(154,100,22,.18)">Waiting</span>
+          <span class="pill" style="background:rgba(180,56,42,.13);color:#9d3022;border:1px solid rgba(180,56,42,.24);box-shadow:0 3px 12px rgba(180,56,42,.18)">Failed</span>
+          <span class="pill" style="background:rgba(60,80,90,.11);color:#4d646d;border:1px solid rgba(60,80,90,.2)">Canceled</span>
+        </div>
+        <p class="cap">Each pill is a tinted glass chip with a matching glow. Status is never carried by hue alone — the word is always present, and the text colour clears 4.5:1 on the tint.</p>
+      </div>
+
+      <div class="g" style="padding:26px">
+        <p class="lbl">Type scale</p>
+        <div class="tr"><code>display · 38/700</code><span style="font-size:38px;font-weight:700;letter-spacing:-1.3px">Page title</span></div>
+        <div class="tr"><code>heading · 26/700</code><span style="font-size:26px;font-weight:700;letter-spacing:-.8px">Section heading</span></div>
+        <div class="tr"><code>card · 15/650</code><span style="font-size:15px;font-weight:650">Card heading</span></div>
+        <div class="tr"><code>body · 13.5/400</code><span style="font-size:13.5px">Body copy, table cells and field values</span></div>
+        <div class="tr"><code>meta · 11.5/400</code><span style="font-size:11.5px;color:#4d646d">Secondary metadata beneath a row</span></div>
+        <div class="tr" style="border:0"><code>label · 11/700</code><span class="lbl" style="margin:0">Field label</span></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
+        <div class="g" style="padding:24px">
+          <p class="lbl">Radius</p>
+          <div style="display:flex;gap:13px;align-items:flex-end">
+            <div style="text-align:center"><div style="width:54px;height:46px;background:linear-gradient(160deg,#d8f2ea,#c3e7dc);border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)"></div><s style="font-size:10px;color:#647c86;font-family:ui-monospace,monospace">ctl 12</s></div>
+            <div style="text-align:center"><div style="width:54px;height:46px;background:linear-gradient(160deg,#d8f2ea,#c3e7dc);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)"></div><s style="font-size:10px;color:#647c86;font-family:ui-monospace,monospace">panel 18</s></div>
+            <div style="text-align:center"><div style="width:54px;height:46px;background:linear-gradient(160deg,#d8f2ea,#c3e7dc);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)"></div><s style="font-size:10px;color:#647c86;font-family:ui-monospace,monospace">card 22</s></div>
+          </div>
+        </div>
+        <div class="g" style="padding:24px">
+          <p class="lbl">Elevation · glow not shadow</p>
+          <div style="display:flex;gap:14px;align-items:center;height:46px">
+            <div style="width:54px;height:34px;border-radius:12px;background:rgba(255,255,255,.8);box-shadow:0 4px 12px rgba(22,56,70,.08)"></div>
+            <div style="width:54px;height:34px;border-radius:12px;background:rgba(255,255,255,.8);box-shadow:0 14px 34px rgba(22,56,70,.14)"></div>
+            <div style="width:54px;height:34px;border-radius:12px;background:linear-gradient(180deg,#00917a,#00705e);box-shadow:0 8px 22px rgba(0,117,97,.4)"></div>
+          </div>
+          <s style="font-size:10px;color:#647c86;font-family:ui-monospace,monospace">rest · raised · primary glow</s>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:22px">
+
+      <div class="g" style="padding:26px">
+        <p class="lbl">Buttons</p>
+        <div style="display:flex;gap:11px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
+          <button class="btn pri">Publish</button>
+          <button class="btn">Validate</button>
+          <button class="btn" style="border-color:transparent;background:transparent">Cancel</button>
+          <button class="btn" style="background:linear-gradient(180deg,#c9493a,#a93224);border-color:rgba(255,255,255,.3);color:#fff;box-shadow:0 7px 20px rgba(180,56,42,.34),inset 0 1px 0 rgba(255,255,255,.3)">Delete</button>
+        </div>
+        <div style="display:flex;gap:11px;flex-wrap:wrap;align-items:center">
+          <button class="btn pri" style="font-size:12px;padding:8px 13px">Small</button>
+          <button class="btn pri" style="font-size:14.5px;padding:12px 20px">Large</button>
+          <button class="btn" disabled style="opacity:.45">Disabled</button>
+          <button class="btn" style="box-shadow:0 0 0 2px #00a083,0 0 0 5px rgba(0,160,131,.25)">Focus ring</button>
+        </div>
+        <p class="cap">Minimum target 44&nbsp;px including the row it sits in. Focus is a 2&nbsp;px ring with a soft halo, never removed.</p>
+      </div>
+
+      <div class="g" style="padding:26px">
+        <p class="lbl">Fields</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div>
+            <label for="f-name" class="lbl" style="margin-bottom:7px;display:block">Workflow name</label>
+            <input id="f-name" class="fld" value="Lead triage">
+          </div>
+          <div>
+            <label for="f-env" class="lbl" style="margin-bottom:7px;display:block">Environment</label>
+            <select id="f-env" class="fld"><option>Production</option><option>Staging</option></select>
+          </div>
+          <div>
+            <label for="f-bad" class="lbl" style="margin-bottom:7px;display:block">Value</label>
+            <input id="f-bad" class="fld" style="border-color:rgba(180,56,42,.5);box-shadow:0 0 0 3px rgba(180,56,42,.12)" value="">
+            <p style="margin:6px 0 0;font-size:11.5px;color:#9d3022;font-weight:500">Required — the condition cannot be evaluated without it.</p>
+          </div>
+          <div>
+            <label for="f-note" class="lbl" style="margin-bottom:7px;display:block">Note</label>
+            <textarea id="f-note" class="fld" rows="2" style="resize:none">Routes gold-tier leads first.</textarea>
+          </div>
+        </div>
+        <div style="display:flex;gap:20px;align-items:center;margin-top:17px;flex-wrap:wrap">
+          <label style="display:flex;gap:9px;align-items:center;font-size:13.5px"><input type="checkbox" checked style="width:16px;height:16px;accent-color:#00705e">Notify on failure</label>
+          <label style="display:flex;gap:9px;align-items:center;font-size:13.5px"><input type="radio" name="r" checked style="width:16px;height:16px;accent-color:#00705e">All branches</label>
+          <label style="display:flex;gap:9px;align-items:center;font-size:13.5px"><input type="radio" name="r" style="width:16px;height:16px;accent-color:#00705e">First match</label>
+        </div>
+      </div>
+
+      <div class="g" style="padding:26px">
+        <p class="lbl">Navigation and selection</p>
+        <div style="display:flex;gap:4px;border-bottom:1px solid rgba(23,43,53,.09);margin-bottom:17px">
+          <button class="btn" style="border:0;background:none;border-bottom:2px solid #00705e;color:#00705e;border-radius:0;padding:11px 12px">Settings</button>
+          <button class="btn" style="border:0;background:none;border-radius:0;padding:11px 12px;color:#5f7681">Input</button>
+          <button class="btn" style="border:0;background:none;border-radius:0;padding:11px 12px;color:#5f7681">Output</button>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <div style="display:flex;border:1px solid rgba(23,43,53,.1);border-radius:13px;overflow:hidden;background:rgba(255,255,255,.6)">
+            <button class="btn" style="border:0;border-radius:0;background:rgba(0,117,97,.14);color:#00594b;font-size:12px">All</button>
+            <button class="btn" style="border:0;border-radius:0;background:transparent;font-size:12px">Published</button>
+            <button class="btn" style="border:0;border-radius:0;background:transparent;font-size:12px">Drafts</button>
+          </div>
+          <div style="display:flex;gap:9px;align-items:center;border:1px solid rgba(23,43,53,.12);border-radius:13px;padding:0 13px;background:rgba(255,255,255,.76);flex:1;min-width:180px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5f7681" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input class="fld" style="border:0;padding:10px 0;background:transparent" placeholder="Search workflows" aria-label="Search workflows">
+          </div>
+        </div>
+        <div style="display:flex;gap:9px;align-items:center;margin-top:16px;font-size:13.5px;color:#4d646d">
+          <span>Acme Ops</span><span style="color:#aebec4">/</span><span>Growth</span><span style="color:#aebec4">/</span><strong style="color:#10242e;font-weight:650">Lead triage</strong>
+        </div>
+      </div>
+
+      <div class="g" style="padding:26px">
+        <p class="lbl">Feedback</p>
+        <div style="display:flex;flex-direction:column;gap:11px">
+          <div style="display:flex;gap:11px;padding:13px 15px;border-radius:14px;background:rgba(8,122,98,.11);border:1px solid rgba(8,122,98,.22);color:#045946;font-size:13.5px;align-items:center;box-shadow:0 4px 16px rgba(8,122,98,.14)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="flex:0 0 16px" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Version 7 published. New events will use it.</span>
+          </div>
+          <div style="display:flex;gap:11px;padding:13px 15px;border-radius:14px;background:rgba(180,56,42,.11);border:1px solid rgba(180,56,42,.22);color:#962e20;font-size:13.5px;align-items:center;box-shadow:0 4px 16px rgba(180,56,42,.14)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex:0 0 16px" aria-hidden="true"><path d="M12 8v5M12 17h.01M10.3 3.9L2.4 18a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+            <span>Save rejected — the draft changed in another tab. Reload revision 13.</span>
+          </div>
+          <div style="display:flex;gap:13px;padding:15px;border:1px solid rgba(0,117,97,.2);background:linear-gradient(135deg,rgba(0,145,122,.12),rgba(99,120,230,.09));border-radius:18px;align-items:flex-start;box-shadow:0 6px 20px rgba(0,117,97,.12)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06695a" stroke-width="2" style="margin-top:1px;flex:0 0 18px" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 118 0v3"/></svg>
+            <div><strong style="font-size:13.5px;font-weight:650">Editors can use a connection without reading its token.</strong>
+            <p style="margin:5px 0 0;font-size:12.5px;color:#4d646d;line-height:1.55">The secret resolves inside the worker at the moment of use.</p></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

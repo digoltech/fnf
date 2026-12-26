@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M15 · The state set</title>
+<style>
+
+body{margin:0;font-family:ui-sans-serif,system-ui,Arial,sans-serif}
+a{color:#00705e}a:hover{color:#004f42}
+.lbl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#5f7681;margin:0 0 9px}
+.g{background:rgba(255,255,255,.62);backdrop-filter:blur(22px) saturate(168%);-webkit-backdrop-filter:blur(22px) saturate(168%);border:1px solid rgba(255,255,255,.84);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 10px 26px rgba(22,56,70,.08);overflow:hidden}
+.btn{font-size:14px;font-weight:650;min-height:44px;padding:0 16px;border-radius:13px;border:1px solid rgba(23,43,53,.11);background:rgba(255,255,255,.8);color:#415862;font-family:inherit;white-space:nowrap}
+.pri{background:linear-gradient(180deg,#00917a,#00705e);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:0 7px 20px rgba(0,117,97,.34),inset 0 1px 0 rgba(255,255,255,.36)}
+.pill{font-size:11px;font-weight:650;padding:5px 10px;border-radius:20px;display:inline-block;white-space:nowrap}
+.fld{border:1px solid rgba(23,43,53,.12);border-radius:13px;padding:0 13px;min-height:46px;font-size:14px;font-family:inherit;color:#10242e;background:rgba(255,255,255,.86);width:100%;box-sizing:border-box}
+.bar{display:flex;border-top:1px solid rgba(23,43,53,.08);background:rgba(255,255,255,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.tab{flex:1;padding:9px 0 11px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:650;color:#5f7681;border:0;background:transparent;font-family:inherit;min-height:44px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px 12px}
+.ic{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;border:1px solid rgba(23,43,53,.1);background:rgba(255,255,255,.76);color:#415862;flex:0 0 44px}
+.card{padding:13px 14px;border-bottom:1px solid rgba(23,43,53,.06)}
+.card:last-child{border-bottom:0}
+.sh{background:rgba(255,255,255,.76);backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);border:1px solid rgba(255,255,255,.88);border-radius:22px 22px 0 0;box-shadow:0 -10px 34px rgba(22,56,70,.14),inset 0 1px 0 rgba(255,255,255,.96)}
+.mesh{background:radial-gradient(420px 320px at 6% -6%, #b6efdd 0%, rgba(182,239,221,0) 60%),radial-gradient(380px 300px at 100% 10%, #c4dbff 0%, rgba(196,219,255,0) 62%),radial-gradient(420px 380px at 80% 102%, #ded4ff 0%, rgba(222,212,255,0) 58%),linear-gradient(170deg,#f3f8f9,#ecf2f5)}
+
+</style>
+</head>
+<body>
+<div class="mesh" style="width:390px;height:844px;box-sizing:border-box;color:#10242e;display:flex;flex-direction:column;overflow:hidden">
+  <div style="padding:18px 16px 12px">
+    <h1 style="margin:0 0 4px;font-size:22px;letter-spacing:-.6px;font-weight:700">The state set</h1>
+    <p style="margin:0;font-size:12.5px;color:#4d646d;line-height:1.5">Every list and panel needs all five. On a phone they take the whole screen, not a card.</p>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:0 16px 16px;display:flex;flex-direction:column;gap:11px">
+
+    <div class="g" style="padding:20px 16px;text-align:center">
+      <span style="display:inline-grid;place-items:center;width:46px;height:46px;border-radius:15px;background:rgba(0,117,97,.11);color:#06695a;margin-bottom:11px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 013 3v4"/></svg></span>
+      <strong style="display:block;font-size:14.5px;font-weight:650;margin-bottom:4px">No workflows yet</strong>
+      <p style="margin:0 0 13px;font-size:12px;color:#4d646d;line-height:1.55">Start from a template, or describe what you want in a sentence.</p>
+      <button class="btn pri" style="width:100%;min-height:42px;font-size:13px">Browse templates</button>
+      <span style="display:block;font-size:11px;color:#5f7681;margin-top:9px">An empty state names the next step. It never just says "no data".</span>
+    </div>
+
+    <div class="g" style="padding:15px">
+      <p class="lbl">Loading</p>
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <div style="display:flex;gap:10px;align-items:center"><span style="width:32px;height:32px;border-radius:11px;background:rgba(23,43,53,.07);flex:0 0 32px"></span><div style="flex:1"><span style="display:block;height:11px;width:62%;border-radius:6px;background:rgba(23,43,53,.07);margin-bottom:6px"></span><span style="display:block;height:9px;width:40%;border-radius:6px;background:rgba(23,43,53,.05)"></span></div></div>
+        <div style="display:flex;gap:10px;align-items:center"><span style="width:32px;height:32px;border-radius:11px;background:rgba(23,43,53,.07);flex:0 0 32px"></span><div style="flex:1"><span style="display:block;height:11px;width:50%;border-radius:6px;background:rgba(23,43,53,.07);margin-bottom:6px"></span><span style="display:block;height:9px;width:55%;border-radius:6px;background:rgba(23,43,53,.05)"></span></div></div>
+        <div style="display:flex;gap:10px;align-items:center"><span style="width:32px;height:32px;border-radius:11px;background:rgba(23,43,53,.07);flex:0 0 32px"></span><div style="flex:1"><span style="display:block;height:11px;width:70%;border-radius:6px;background:rgba(23,43,53,.07);margin-bottom:6px"></span><span style="display:block;height:9px;width:33%;border-radius:6px;background:rgba(23,43,53,.05)"></span></div></div>
+      </div>
+      <span style="display:block;font-size:11px;color:#5f7681;margin-top:11px">The skeleton has the shape of the real rows, so nothing jumps when they arrive.</span>
+    </div>
+
+    <div class="g" style="padding:20px 16px;text-align:center;border-color:rgba(180,56,42,.26);background:rgba(180,56,42,.055)">
+      <span style="display:inline-grid;place-items:center;width:46px;height:46px;border-radius:15px;background:rgba(180,56,42,.13);color:#9d3022;margin-bottom:11px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 17h.01"/></svg></span>
+      <strong style="display:block;font-size:14.5px;font-weight:650;margin-bottom:4px;color:#8e2c1f">We could not load your runs</strong>
+      <p style="margin:0 0 11px;font-size:12px;color:#4d646d;line-height:1.55">The request timed out after 30 seconds. Your runs are not affected.</p>
+      <button class="btn" style="width:100%;min-height:42px;font-size:13px">Try again</button>
+      <span style="display:block;font-size:10.5px;color:#5f7681;margin-top:9px;font-family:ui-monospace,monospace">trace 7f2a9c41</span>
+    </div>
+
+    <div class="g" style="padding:20px 16px;text-align:center">
+      <span style="display:inline-grid;place-items:center;width:46px;height:46px;border-radius:15px;background:rgba(60,80,90,.1);color:#4d646d;margin-bottom:11px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span>
+      <strong style="display:block;font-size:14.5px;font-weight:650;margin-bottom:4px">You cannot see this project</strong>
+      <p style="margin:0;font-size:12px;color:#4d646d;line-height:1.55">Ask an admin of Growth for access. We do not say what is inside it.</p>
+    </div>
+
+    <div class="g" style="padding:20px 16px;text-align:center">
+      <strong style="display:block;font-size:14.5px;font-weight:650;margin-bottom:4px">No runs match those filters</strong>
+      <p style="margin:0 0 11px;font-size:12px;color:#4d646d;line-height:1.55">Failed &#183; Invoice extract &#183; last hour</p>
+      <button class="btn" style="width:100%;min-height:42px;font-size:13px">Clear the filters</button>
+    </div>
+
+    <div style="padding:15px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(0,145,122,.13),rgba(99,120,230,.1));border:1px solid rgba(0,117,97,.2);box-shadow:0 8px 22px rgba(0,117,97,.12)">
+      <p style="margin:0;font-size:11.5px;line-height:1.6;color:#4d646d"><strong style="color:#10242e">The rule.</strong> A screen is not finished until all five exist. Most of the hours lost in a build are spent adding them back one incident at a time.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

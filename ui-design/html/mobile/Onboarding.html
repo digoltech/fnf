@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M03 · First run</title>
+<style>
+
+body{margin:0;font-family:ui-sans-serif,system-ui,Arial,sans-serif}
+a{color:#00705e}a:hover{color:#004f42}
+.lbl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#5f7681;margin:0 0 9px}
+.g{background:rgba(255,255,255,.62);backdrop-filter:blur(22px) saturate(168%);-webkit-backdrop-filter:blur(22px) saturate(168%);border:1px solid rgba(255,255,255,.84);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 10px 26px rgba(22,56,70,.08);overflow:hidden}
+.btn{font-size:14px;font-weight:650;min-height:44px;padding:0 16px;border-radius:13px;border:1px solid rgba(23,43,53,.11);background:rgba(255,255,255,.8);color:#415862;font-family:inherit;white-space:nowrap}
+.pri{background:linear-gradient(180deg,#00917a,#00705e);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:0 7px 20px rgba(0,117,97,.34),inset 0 1px 0 rgba(255,255,255,.36)}
+.pill{font-size:11px;font-weight:650;padding:5px 10px;border-radius:20px;display:inline-block;white-space:nowrap}
+.fld{border:1px solid rgba(23,43,53,.12);border-radius:13px;padding:0 13px;min-height:46px;font-size:14px;font-family:inherit;color:#10242e;background:rgba(255,255,255,.86);width:100%;box-sizing:border-box}
+.bar{display:flex;border-top:1px solid rgba(23,43,53,.08);background:rgba(255,255,255,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.tab{flex:1;padding:9px 0 11px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:650;color:#5f7681;border:0;background:transparent;font-family:inherit;min-height:44px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px 12px}
+.ic{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;border:1px solid rgba(23,43,53,.1);background:rgba(255,255,255,.76);color:#415862;flex:0 0 44px}
+.card{padding:13px 14px;border-bottom:1px solid rgba(23,43,53,.06)}
+.card:last-child{border-bottom:0}
+.sh{background:rgba(255,255,255,.76);backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);border:1px solid rgba(255,255,255,.88);border-radius:22px 22px 0 0;box-shadow:0 -10px 34px rgba(22,56,70,.14),inset 0 1px 0 rgba(255,255,255,.96)}
+.mesh{background:radial-gradient(420px 320px at 6% -6%, #b6efdd 0%, rgba(182,239,221,0) 60%),radial-gradient(380px 300px at 100% 10%, #c4dbff 0%, rgba(196,219,255,0) 62%),radial-gradient(420px 380px at 80% 102%, #ded4ff 0%, rgba(222,212,255,0) 58%),linear-gradient(170deg,#f3f8f9,#ecf2f5)}
+
+</style>
+</head>
+<body>
+<div class="mesh" style="width:390px;height:844px;box-sizing:border-box;color:#10242e;display:flex;flex-direction:column;overflow:hidden">
+  <div class="top">
+    <span style="font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#5f7681;flex:1">Step 2 of 4</span>
+    <button class="btn" style="min-height:36px;padding:0 13px;font-size:12.5px">Skip</button>
+  </div>
+  <div style="padding:0 16px 14px"><div style="height:5px;border-radius:5px;background:rgba(23,43,53,.09);overflow:hidden"><span style="display:block;width:50%;height:100%;background:linear-gradient(90deg,#00a689,#00705e);box-shadow:0 0 12px rgba(0,145,122,.5)"></span></div></div>
+
+  <div style="flex:1;overflow:auto;padding:0 16px 16px;display:flex;flex-direction:column;gap:14px">
+    <div>
+      <h1 style="margin:0 0 5px;font-size:22px;letter-spacing:-.6px;font-weight:700">Name your workspace</h1>
+      <p style="margin:0;font-size:12.5px;color:#4d646d;line-height:1.55">A workspace holds projects, connections and the people who can see them.</p>
+    </div>
+
+    <div class="g" style="padding:16px;display:flex;flex-direction:column;gap:13px">
+      <div>
+        <label class="lbl" for="m-org" style="display:block">Organisation</label>
+        <input class="fld" id="m-org" type="text" value="Acme Ops" readonly>
+      </div>
+      <div>
+        <label class="lbl" for="m-ws" style="display:block">Workspace name</label>
+        <input class="fld" id="m-ws" type="text" value="Growth" readonly>
+        <span style="display:block;font-size:11px;color:#5f7681;margin-top:5px">You can rename it later; the URL will not change.</span>
+      </div>
+      <div>
+        <label class="lbl" for="m-reg" style="display:block">Where your data lives</label>
+        <select class="fld" id="m-reg"><option>Mumbai &#183; ap-south-1</option><option>Frankfurt &#183; eu-central-1</option><option>Virginia &#183; us-east-1</option></select>
+        <span style="display:block;font-size:11px;color:#86560f;margin-top:5px">This cannot be changed after the workspace is created.</span>
+      </div>
+    </div>
+
+    <div class="g" style="padding:15px 16px">
+      <p class="lbl">What happens next</p>
+      <div style="display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:#4d646d">
+        <div style="display:flex;gap:9px"><span style="color:#06695a;font-weight:700;flex:0 0 14px">1</span>A project called General is created for you</div>
+        <div style="display:flex;gap:9px"><span style="color:#06695a;font-weight:700;flex:0 0 14px">2</span>You connect the apps this workspace will use</div>
+        <div style="display:flex;gap:9px"><span style="color:#06695a;font-weight:700;flex:0 0 14px">3</span>You invite the people who need access</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:12px 16px 16px;border-top:1px solid rgba(23,43,53,.07);background:rgba(255,255,255,.6);display:flex;gap:10px">
+    <button class="btn" style="flex:0 0 96px">Back</button>
+    <a class="btn pri" href="Home.html" style="flex:1;display:grid;place-items:center;text-decoration:none">Continue</a>
+  </div>
+</div>
+</body>
+</html>
