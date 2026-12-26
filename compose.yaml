@@ -1,53 +1,216 @@
+# fnF local development stack.
+#
+# This is the development base. Staging and production layer overrides on top:
+#   docker compose -f compose.yaml -f compose.staging.yaml up -d
+#   docker compose -f compose.yaml -f compose.prod.yaml up -d
+#
+# What changed from the pilot and why (ARCHITECTURE_AND_ROADMAP.md, AD-2/AD-3):
+#   - Temporal is persisted, not `start-dev`. Ephemeral history makes the Stage A
+#     exit gate untestable, because a killed worker cannot be shown to recover if
+#     its history died with the process.
+#   - Workers are split: `orchestrator-worker` runs deterministic workflow code
+#     with no I/O, `activity-worker` does every network and database touch.
+#   - An egress proxy sits in front of all outbound traffic. Users control the
+#     URLs this platform calls, so SSRF is in scope by design.
+#   - A runner host exists but ships disabled, behind a compose profile.
+#
+# Every variable below comes from .env. Run `python scripts/check-env.py` before
+# the first start; it fails on anything missing or left at a placeholder.
+
 name: fnf-dev
+
+# ---------------------------------------------------------------------------
+# Shared backend configuration
+# ---------------------------------------------------------------------------
+x-backend-env: &backend-env
+  APP_ENV: development
+
+  # The application connects as the restricted fnf_app role, which has DML but
+  # cannot create objects and cannot bypass row-level security. Migrations use
+  # the owner role instead. See infra/postgres/02-roles.sh.
+  DATABASE_URL: postgresql+psycopg://fnf_app:${APP_DB_PASSWORD:?Copy .env.example to .env and set APP_DB_PASSWORD}@postgres:5432/fnf
+  MIGRATION_DATABASE_URL: postgresql+psycopg://fnf:${POSTGRES_PASSWORD:?Copy .env.example to .env and set POSTGRES_PASSWORD}@postgres:5432/fnf
+
+  REDIS_URL: redis://redis:6379/0
+
+  RUNTIME: temporal
+  TEMPORAL_ADDRESS: temporal:7233
+  TEMPORAL_NAMESPACE: default
+
+  # Development writes objects to a container-local directory. Staging and
+  # production point this at real S3-compatible storage so presigned-URL
+  # behaviour is exercised before it reaches customers.
+  STORAGE_BACKEND: filesystem
+  STORAGE_ROOT: /service/.storage
+
+  LOG_FORMAT: console
+  LOG_LEVEL: debug
+  SECURE_COOKIE: "false"
+
 x-backend: &backend
   build: ./backend
-  environment:
-    DATABASE_URL: postgresql+psycopg://fnf:${POSTGRES_PASSWORD:?Copy .env.example to .env and set POSTGRES_PASSWORD}@postgres:5432/fnf
-    REDIS_URL: redis://redis:6379/0
-    RUNTIME: temporal
-    TEMPORAL_ADDRESS: temporal:7233
+  environment: *backend-env
+  networks: [internal]
+
+# Activity workers reach providers only through the proxy. NO_PROXY keeps
+# internal service-to-service traffic off it; without that, the worker's own
+# database and Temporal connections would be denied by the proxy's rule set.
+x-egress-env: &egress-env
+  HTTP_PROXY: http://proxy:3128
+  HTTPS_PROXY: http://proxy:3128
+  NO_PROXY: localhost,127.0.0.1,postgres,redis,temporal,api,web,proxy,.internal
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
+  # -------------------------------------------------------------------------
+  # State of record
+  # -------------------------------------------------------------------------
   postgres:
     image: pgvector/pgvector:pg17
     environment:
       POSTGRES_USER: fnf
       POSTGRES_DB: fnf
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      # Read by infra/postgres/02-roles.sh on first initialization only.
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
     volumes:
       - pg:/var/lib/postgresql/data
-      - ./infra/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      # Whole directory, run in filename order: extensions, then the restricted
+      # application role. Temporal creates its own databases via auto-setup.
+      - ./infra/postgres:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD-SHELL","pg_isready -U fnf -d fnf"]
+      test: ["CMD-SHELL", "pg_isready -U fnf -d fnf"]
       interval: 3s
       timeout: 3s
       retries: 30
+    logging: *logging
+    networks: [internal]
+
   redis:
-    image: redis:7-alpine
+    image: redis:8.12-alpine
+    # Rate limits, run-status fan-out and locks. All of it is derived state that
+    # can be rebuilt, so there is no volume and no persistence by design.
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
     healthcheck:
-      test: ["CMD","redis-cli","ping"]
+      test: ["CMD", "redis-cli", "ping"]
       interval: 3s
       timeout: 3s
       retries: 20
+    logging: *logging
+    networks: [internal]
+
+  # -------------------------------------------------------------------------
+  # Durable execution
+  # -------------------------------------------------------------------------
   temporal:
-    image: temporalio/temporal:latest
-    entrypoint: ["temporal"]
-    command: ["server","start-dev","--ip","0.0.0.0","--ui-ip","0.0.0.0"]
-    ports: ["127.0.0.1:8233:8233"]
-  migrate:
-    <<: *backend
-    command: ["alembic","upgrade","head"]
+    image: temporalio/auto-setup:1.29.7
+    environment:
+      DB: postgres12
+      DB_PORT: 5432
+      POSTGRES_SEEDS: postgres
+      POSTGRES_USER: fnf
+      POSTGRES_PWD: ${POSTGRES_PASSWORD}
+      DBNAME: temporal
+      VISIBILITY_DBNAME: temporal_visibility
+      DYNAMIC_CONFIG_FILE_PATH: config/dynamicconfig/dynamicconfig.yaml
+      # Standard visibility against PostgreSQL. Elasticsearch is a Stage D
+      # concern, once run volume makes list queries slow.
+      ENABLE_ES: "false"
+    volumes:
+      - ./infra/temporal/dynamicconfig.yaml:/etc/temporal/config/dynamicconfig/dynamicconfig.yaml:ro
     depends_on:
       postgres:
         condition: service_healthy
-  worker:
+    healthcheck:
+      test: ["CMD", "temporal", "operator", "cluster", "health", "--address", "temporal:7233"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 40s
+    logging: *logging
+    networks: [internal]
+
+  temporal-ui:
+    image: temporalio/ui:2.61.0
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+      TEMPORAL_CORS_ORIGINS: http://127.0.0.1:3000
+      TEMPORAL_UI_PORT: "8080"
+    depends_on:
+      temporal:
+        condition: service_healthy
+    # Localhost only. Temporal's UI has no authentication of its own, so
+    # exposing it on a public interface hands over every workflow's history.
+    ports: ["127.0.0.1:8233:8080"]
+    logging: *logging
+    networks: [internal, frontend]
+
+  # -------------------------------------------------------------------------
+  # Egress control
+  # -------------------------------------------------------------------------
+  proxy:
+    image: ubuntu/squid:7.2-26.04_stable
+    volumes:
+      - ./infra/proxy/squid.conf:/etc/squid/squid.conf:ro
+      - ./infra/proxy/allowlist.txt:/etc/squid/allowlist.txt:ro
+    healthcheck:
+      test: ["CMD-SHELL", "squid -k check || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    logging: *logging
+    # Two networks: workers reach it on `internal`, and it alone holds an
+    # interface on `egress`, which is the only network with outbound access.
+    networks: [internal, egress]
+
+  # -------------------------------------------------------------------------
+  # Application
+  # -------------------------------------------------------------------------
+  migrate:
     <<: *backend
-    command: ["python","-m","app.worker"]
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    logging: *logging
+
+  orchestrator-worker:
+    <<: *backend
+    # Deterministic workflow code only. No provider calls, no database writes,
+    # so it needs no proxy and no credentials (AD-3's consequence).
+    command: ["python", "-m", "app.worker", "--role", "orchestrator"]
     restart: on-failure
     depends_on:
       temporal:
-        condition: service_started
+        condition: service_healthy
       migrate:
         condition: service_completed_successfully
+    logging: *logging
+
+  activity-worker:
+    <<: *backend
+    environment:
+      <<: [*backend-env, *egress-env]
+    command: ["python", "-m", "app.worker", "--role", "activity"]
+    restart: on-failure
+    depends_on:
+      temporal:
+        condition: service_healthy
+      proxy:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - storage:/service/.storage
+    logging: *logging
+
   api:
     <<: *backend
     depends_on:
@@ -55,19 +218,88 @@ services:
         condition: service_completed_successfully
       redis:
         condition: service_healthy
-      worker:
+      temporal:
+        condition: service_healthy
+      orchestrator-worker:
         condition: service_started
+      activity-worker:
+        condition: service_started
+    networks: [internal, frontend]
     ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - storage:/service/.storage
     healthcheck:
-      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import json, sys, urllib.request
+          body = json.load(urllib.request.urlopen("http://localhost:8000/health", timeout=4))
+          sys.exit(0 if body.get("ok") else 1)
       interval: 5s
-      timeout: 3s
+      timeout: 6s
       retries: 20
+      start_period: 15s
+    logging: *logging
+
   web:
     build: ./frontend
     depends_on:
       api:
         condition: service_healthy
     ports: ["127.0.0.1:3000:3000"]
+    logging: *logging
+    networks: [frontend]
+
+  # -------------------------------------------------------------------------
+  # Customer code sandbox — DISABLED
+  # -------------------------------------------------------------------------
+  # Not started by `docker compose up`. Start it only with:
+  #   docker compose --profile runner up -d runner
+  # It executes nothing (see infra/runner/Dockerfile). AD-8 requires isolation,
+  # network restriction, resource limits and cleanup to each pass independent
+  # tests before it carries real work.
+  runner:
+    profiles: ["runner"]
+    build: ./infra/runner
+    read_only: true
+    network_mode: none
+    cap_drop: ["ALL"]
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /sandbox:rw,noexec,nosuid,nodev,size=256m
+    mem_limit: 512m
+    pids_limit: 128
+    cpus: 0.5
+    restart: "no"
+    logging: *logging
+
+networks:
+  # Backend service-to-service traffic, with no route to the internet at all.
+  # This is the enforcement half of the egress policy: `internal: true` means an
+  # activity worker cannot reach a provider even if it ignores HTTPS_PROXY, so
+  # the allowlist in infra/proxy/allowlist.txt is a real boundary rather than a
+  # convention. Docker's embedded DNS still resolves service names, so postgres,
+  # redis and temporal are reachable as usual, and image pulls go through the
+  # daemon rather than this network.
+  #
+  # `activity-worker` is attached to this network and nothing else. It is the
+  # only process that acts on user-supplied URLs, so it is the one that must
+  # have no independent path out.
+  internal:
+    internal: true
+
+  # Carries the published ports. `api`, `web` and the Temporal UI sit here so
+  # the host can reach them; a normal bridge is required for that.
+  frontend:
+    driver: bridge
+
+  # Holds the proxy's outbound interface, and nothing else on it.
+  egress:
+    driver: bridge
+
 volumes:
   pg:
+  storage:

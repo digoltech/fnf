@@ -1,0 +1,138 @@
+# Staging overrides. Layered on the development base:
+#
+#   docker compose -f compose.yaml -f compose.staging.yaml up -d
+#
+# Staging exists to catch what development cannot. Two differences carry almost
+# all of its value:
+#
+#   1. Real S3-compatible object storage, so presigned-URL generation, expiry
+#      and CORS are exercised here rather than first in production. Development
+#      writes to a local directory and would never surface those.
+#   2. Real TLS from Let's Encrypt's staging directory, so certificate issuance
+#      and the Caddy configuration are proven without burning the production
+#      rate limit on a host that is redeployed several times a day.
+#
+# It deliberately keeps development's verbose logging and single worker
+# replicas, because staging is for correctness, not for load.
+
+# A distinct project name, so volumes, networks and containers never collide
+# with another stack on the same host.
+name: fnf-staging
+
+x-staging-env: &staging-env
+  APP_ENV: staging
+  LOG_FORMAT: json
+  LOG_LEVEL: debug
+  SECURE_COOKIE: "true"
+  PUBLIC_BASE_URL: https://${PUBLIC_HOSTNAME:?Set PUBLIC_HOSTNAME in .env}
+
+  DATABASE_URL: postgresql+psycopg://fnf_app:${APP_DB_PASSWORD:?}@postgres:5432/fnf
+  MIGRATION_DATABASE_URL: postgresql+psycopg://fnf:${POSTGRES_PASSWORD:?}@postgres:5432/fnf
+  REDIS_URL: redis://redis:6379/0
+  RUNTIME: temporal
+  TEMPORAL_ADDRESS: temporal:7233
+  TEMPORAL_NAMESPACE: default
+
+  STORAGE_BACKEND: s3
+  STORAGE_ENDPOINT: ${STORAGE_ENDPOINT:?Set STORAGE_ENDPOINT in .env}
+  STORAGE_BUCKET: ${STORAGE_BUCKET:?Set STORAGE_BUCKET in .env}
+  STORAGE_REGION: ${STORAGE_REGION:-auto}
+  STORAGE_ACCESS_KEY: ${STORAGE_ACCESS_KEY:?Set STORAGE_ACCESS_KEY in .env}
+  STORAGE_SECRET_KEY: ${STORAGE_SECRET_KEY:?Set STORAGE_SECRET_KEY in .env}
+
+  CREDENTIAL_MASTER_KEY: ${CREDENTIAL_MASTER_KEY:?Set CREDENTIAL_MASTER_KEY in .env}
+
+x-egress-env: &egress-env
+  HTTP_PROXY: http://proxy:3128
+  HTTPS_PROXY: http://proxy:3128
+  NO_PROXY: localhost,127.0.0.1,postgres,redis,temporal,api,web,proxy,.internal
+
+services:
+  postgres:
+    restart: unless-stopped
+
+  redis:
+    restart: unless-stopped
+
+  temporal:
+    restart: unless-stopped
+
+  temporal-ui:
+    restart: unless-stopped
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+      TEMPORAL_UI_PORT: "8080"
+      TEMPORAL_CORS_ORIGINS: https://${PUBLIC_HOSTNAME}
+    # Kept on localhost so an engineer can reach it over an SSH tunnel while
+    # reproducing a failed run:  ssh -L 8233:localhost:8233 <staging-host>
+    ports: ["127.0.0.1:8233:8080"]
+
+  proxy:
+    restart: unless-stopped
+
+  migrate:
+    environment:
+      <<: *staging-env
+
+  orchestrator-worker:
+    restart: unless-stopped
+    environment:
+      <<: *staging-env
+
+  activity-worker:
+    restart: unless-stopped
+    environment:
+      <<: [*staging-env, *egress-env]
+
+  api:
+    restart: unless-stopped
+    environment:
+      <<: *staging-env
+    ports: !override []
+    command:
+      - uvicorn
+      - app.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --proxy-headers
+      - --forwarded-allow-ips
+      - "*"
+
+  web:
+    restart: unless-stopped
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+      API_ORIGIN: http://api:8000
+    ports: !override []
+    networks: [frontend]
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    environment:
+      PUBLIC_HOSTNAME: ${PUBLIC_HOSTNAME}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in .env}
+      # Let's Encrypt's staging directory. Certificates it issues are not
+      # trusted by browsers, which is the point: issuance is proven without
+      # consuming the production rate limit.
+      ACME_CA: ${ACME_CA:-https://acme-staging-v02.api.letsencrypt.org/directory}
+    volumes:
+      - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_started
+    networks: [frontend]
+
+volumes:
+  caddy-data:
+  caddy-config:

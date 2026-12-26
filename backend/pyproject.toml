@@ -17,6 +17,10 @@ dependencies=[
  "pyjwt[crypto]>=2.10,<3",
  "structlog>=25,<27",
  "pwdlib[argon2]>=0.3",
+ # S3-compatible object storage. Used for presigning and object I/O against
+ # R2 or S3; the development backend writes to the filesystem and needs none
+ # of it. See app/storage.py.
+ "boto3>=1.35,<2",
 ]
 [dependency-groups]
 dev=["ruff>=0.14","pytest>=8","pytest-asyncio>=1","pyright>=1.1.405"]

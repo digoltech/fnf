@@ -28,8 +28,10 @@ export const NodeKind = {
   manual: 'manual',
   set: 'set',
   if: 'if',
+  filter: 'filter',
   notify: 'notify',
   stop: 'stop',
+  error: 'error',
 } as const;
 
 export interface Node {
@@ -92,6 +94,20 @@ export interface HTTPValidationError {
   detail?: ValidationError[];
 }
 
+export type InviteRole = typeof InviteRole[keyof typeof InviteRole];
+
+
+export const InviteRole = {
+  editor: 'editor',
+  viewer: 'viewer',
+} as const;
+
+export interface Invite {
+  /** @pattern ^[a-zA-Z0-9_-]{3,40}$ */
+  username: string;
+  role?: InviteRole;
+}
+
 export interface Login {
   /** @pattern ^[a-zA-Z0-9_-]{3,40}$ */
   username: string;
@@ -102,12 +118,39 @@ export interface Login {
   password: string;
 }
 
+export interface Name {
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  name: string;
+}
+
 export interface Prompt {
   /**
      * @minLength 1
      * @maxLength 1500
      */
   prompt: string;
+}
+
+export type RoleEditRole = typeof RoleEditRole[keyof typeof RoleEditRole];
+
+
+export const RoleEditRole = {
+  editor: 'editor',
+  viewer: 'viewer',
+} as const;
+
+export interface RoleEdit {
+  role: RoleEditRole;
+}
+
+export type SimulationInputs = {[key: string]: string | number | boolean | null};
+
+export interface Simulation {
+  graph: Graph;
+  inputs: SimulationInputs;
 }
 
 export type PublishFlowsFlowIdPublishPostParams = {
@@ -142,6 +185,693 @@ const jsonRequestOptions = <Method extends string>(method: Method, body: unknown
   body: JSON.stringify(body),
 });
 
+export type listWorkspacesV1WorkspacesGetResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type listWorkspacesV1WorkspacesGetResponseSuccess = (listWorkspacesV1WorkspacesGetResponse200) & {
+  headers: Headers;
+};
+;
+
+export type listWorkspacesV1WorkspacesGetResponse = (listWorkspacesV1WorkspacesGetResponseSuccess)
+
+export const getListWorkspacesV1WorkspacesGetUrl = () => {
+
+
+
+
+  return `/v1/workspaces`
+}
+
+/**
+ * @summary List Workspaces
+ */
+export const listWorkspacesV1WorkspacesGet = async ( options?: RequestInit): Promise<listWorkspacesV1WorkspacesGetResponse> => {
+
+  const res = await fetch(getListWorkspacesV1WorkspacesGetUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listWorkspacesV1WorkspacesGetResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listWorkspacesV1WorkspacesGetResponse
+}
+
+
+
+export type createWorkspaceV1WorkspacesPostResponse201 = {
+  data: unknown
+  status: 201
+}
+
+export type createWorkspaceV1WorkspacesPostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type createWorkspaceV1WorkspacesPostResponseSuccess = (createWorkspaceV1WorkspacesPostResponse201) & {
+  headers: Headers;
+};
+export type createWorkspaceV1WorkspacesPostResponseError = (createWorkspaceV1WorkspacesPostResponse422) & {
+  headers: Headers;
+};
+
+export type createWorkspaceV1WorkspacesPostResponse = (createWorkspaceV1WorkspacesPostResponseSuccess | createWorkspaceV1WorkspacesPostResponseError)
+
+export const getCreateWorkspaceV1WorkspacesPostUrl = () => {
+
+
+
+
+  return `/v1/workspaces`
+}
+
+/**
+ * @summary Create Workspace
+ */
+export const createWorkspaceV1WorkspacesPost = async (name: Name, options?: RequestInit): Promise<createWorkspaceV1WorkspacesPostResponse> => {
+
+  const res = await fetch(getCreateWorkspaceV1WorkspacesPostUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', name, options?.headers)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createWorkspaceV1WorkspacesPostResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createWorkspaceV1WorkspacesPostResponse
+}
+
+
+
+export type renameWorkspaceV1WorkspacesWorkspaceIdPatchResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type renameWorkspaceV1WorkspacesWorkspaceIdPatchResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type renameWorkspaceV1WorkspacesWorkspaceIdPatchResponseSuccess = (renameWorkspaceV1WorkspacesWorkspaceIdPatchResponse200) & {
+  headers: Headers;
+};
+export type renameWorkspaceV1WorkspacesWorkspaceIdPatchResponseError = (renameWorkspaceV1WorkspacesWorkspaceIdPatchResponse422) & {
+  headers: Headers;
+};
+
+export type renameWorkspaceV1WorkspacesWorkspaceIdPatchResponse = (renameWorkspaceV1WorkspacesWorkspaceIdPatchResponseSuccess | renameWorkspaceV1WorkspacesWorkspaceIdPatchResponseError)
+
+export const getRenameWorkspaceV1WorkspacesWorkspaceIdPatchUrl = (workspaceId: string,) => {
+
+
+
+
+  return `/v1/workspaces/${workspaceId}`
+}
+
+/**
+ * @summary Rename Workspace
+ */
+export const renameWorkspaceV1WorkspacesWorkspaceIdPatch = async (workspaceId: string,
+    name: Name, options?: RequestInit): Promise<renameWorkspaceV1WorkspacesWorkspaceIdPatchResponse> => {
+
+  const res = await fetch(getRenameWorkspaceV1WorkspacesWorkspaceIdPatchUrl(workspaceId),
+  {
+    ...options,
+    ...jsonRequestOptions('PATCH', name, options?.headers)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: renameWorkspaceV1WorkspacesWorkspaceIdPatchResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as renameWorkspaceV1WorkspacesWorkspaceIdPatchResponse
+}
+
+
+
+export type listProjectsV1WorkspacesWorkspaceIdProjectsGetResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type listProjectsV1WorkspacesWorkspaceIdProjectsGetResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type listProjectsV1WorkspacesWorkspaceIdProjectsGetResponseSuccess = (listProjectsV1WorkspacesWorkspaceIdProjectsGetResponse200) & {
+  headers: Headers;
+};
+export type listProjectsV1WorkspacesWorkspaceIdProjectsGetResponseError = (listProjectsV1WorkspacesWorkspaceIdProjectsGetResponse422) & {
+  headers: Headers;
+};
+
+export type listProjectsV1WorkspacesWorkspaceIdProjectsGetResponse = (listProjectsV1WorkspacesWorkspaceIdProjectsGetResponseSuccess | listProjectsV1WorkspacesWorkspaceIdProjectsGetResponseError)
+
+export const getListProjectsV1WorkspacesWorkspaceIdProjectsGetUrl = (workspaceId: string,) => {
+
+
+
+
+  return `/v1/workspaces/${workspaceId}/projects`
+}
+
+/**
+ * @summary List Projects
+ */
+export const listProjectsV1WorkspacesWorkspaceIdProjectsGet = async (workspaceId: string, options?: RequestInit): Promise<listProjectsV1WorkspacesWorkspaceIdProjectsGetResponse> => {
+
+  const res = await fetch(getListProjectsV1WorkspacesWorkspaceIdProjectsGetUrl(workspaceId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listProjectsV1WorkspacesWorkspaceIdProjectsGetResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listProjectsV1WorkspacesWorkspaceIdProjectsGetResponse
+}
+
+
+
+export type createProjectV1WorkspacesWorkspaceIdProjectsPostResponse201 = {
+  data: unknown
+  status: 201
+}
+
+export type createProjectV1WorkspacesWorkspaceIdProjectsPostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type createProjectV1WorkspacesWorkspaceIdProjectsPostResponseSuccess = (createProjectV1WorkspacesWorkspaceIdProjectsPostResponse201) & {
+  headers: Headers;
+};
+export type createProjectV1WorkspacesWorkspaceIdProjectsPostResponseError = (createProjectV1WorkspacesWorkspaceIdProjectsPostResponse422) & {
+  headers: Headers;
+};
+
+export type createProjectV1WorkspacesWorkspaceIdProjectsPostResponse = (createProjectV1WorkspacesWorkspaceIdProjectsPostResponseSuccess | createProjectV1WorkspacesWorkspaceIdProjectsPostResponseError)
+
+export const getCreateProjectV1WorkspacesWorkspaceIdProjectsPostUrl = (workspaceId: string,) => {
+
+
+
+
+  return `/v1/workspaces/${workspaceId}/projects`
+}
+
+/**
+ * @summary Create Project
+ */
+export const createProjectV1WorkspacesWorkspaceIdProjectsPost = async (workspaceId: string,
+    name: Name, options?: RequestInit): Promise<createProjectV1WorkspacesWorkspaceIdProjectsPostResponse> => {
+
+  const res = await fetch(getCreateProjectV1WorkspacesWorkspaceIdProjectsPostUrl(workspaceId),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', name, options?.headers)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createProjectV1WorkspacesWorkspaceIdProjectsPostResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createProjectV1WorkspacesWorkspaceIdProjectsPostResponse
+}
+
+
+
+export type renameProjectV1WorkspacesWorkspaceIdProjectsProjectIdPatchResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type renameProjectV1WorkspacesWorkspaceIdProjectsProjectIdPatchResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type renameProjectV1WorkspacesWorkspaceIdProjectsProjectIdPatchResponseSuccess = (renameProjectV1WorkspacesWorkspaceIdProjectsProjectIdPatchResponse200) & {
+  headers: Headers;
+};
+export type renameProjectV1WorkspacesWorkspaceIdProjectsProjectIdPatchResponseError = (renameProjectV1WorkspacesWorkspaceIdProjectsProjectIdPatchResponse422) & {
+  headers: Headers;
+};
+
+export type renameProjectV1WorkspacesWorkspaceIdProjectsProjectIdPatchResponse = (renameProjectV1WorkspacesWorkspaceIdProjectsProjectIdPatchResponseSuccess | renameProjectV1WorkspacesWorkspaceIdProjectsProjectIdPatchResponseError)
+
+export const getRenameProjectV1WorkspacesWorkspaceIdProjectsProjectIdPatchUrl = (workspaceId: string,
+    projectId: string,) => {
+
+
+
+
+  return `/v1/workspaces/${workspaceId}/projects/${projectId}`
+}
+
+/**
+ * @summary Rename Project
+ */
+export const renameProjectV1WorkspacesWorkspaceIdProjectsProjectIdPatch = async (workspaceId: string,
+    projectId: string,
+    name: Name, options?: RequestInit): Promise<renameProjectV1WorkspacesWorkspaceIdProjectsProjectIdPatchResponse> => {
+
+  const res = await fetch(getRenameProjectV1WorkspacesWorkspaceIdProjectsProjectIdPatchUrl(workspaceId,projectId),
+  {
+    ...options,
+    ...jsonRequestOptions('PATCH', name, options?.headers)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: renameProjectV1WorkspacesWorkspaceIdProjectsProjectIdPatchResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as renameProjectV1WorkspacesWorkspaceIdProjectsProjectIdPatchResponse
+}
+
+
+
+export type listMembersV1WorkspacesWorkspaceIdMembershipsGetResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type listMembersV1WorkspacesWorkspaceIdMembershipsGetResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type listMembersV1WorkspacesWorkspaceIdMembershipsGetResponseSuccess = (listMembersV1WorkspacesWorkspaceIdMembershipsGetResponse200) & {
+  headers: Headers;
+};
+export type listMembersV1WorkspacesWorkspaceIdMembershipsGetResponseError = (listMembersV1WorkspacesWorkspaceIdMembershipsGetResponse422) & {
+  headers: Headers;
+};
+
+export type listMembersV1WorkspacesWorkspaceIdMembershipsGetResponse = (listMembersV1WorkspacesWorkspaceIdMembershipsGetResponseSuccess | listMembersV1WorkspacesWorkspaceIdMembershipsGetResponseError)
+
+export const getListMembersV1WorkspacesWorkspaceIdMembershipsGetUrl = (workspaceId: string,) => {
+
+
+
+
+  return `/v1/workspaces/${workspaceId}/memberships`
+}
+
+/**
+ * @summary List Members
+ */
+export const listMembersV1WorkspacesWorkspaceIdMembershipsGet = async (workspaceId: string, options?: RequestInit): Promise<listMembersV1WorkspacesWorkspaceIdMembershipsGetResponse> => {
+
+  const res = await fetch(getListMembersV1WorkspacesWorkspaceIdMembershipsGetUrl(workspaceId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listMembersV1WorkspacesWorkspaceIdMembershipsGetResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listMembersV1WorkspacesWorkspaceIdMembershipsGetResponse
+}
+
+
+
+export type changeRoleV1WorkspacesWorkspaceIdMembershipsMembershipIdPatchResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type changeRoleV1WorkspacesWorkspaceIdMembershipsMembershipIdPatchResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type changeRoleV1WorkspacesWorkspaceIdMembershipsMembershipIdPatchResponseSuccess = (changeRoleV1WorkspacesWorkspaceIdMembershipsMembershipIdPatchResponse200) & {
+  headers: Headers;
+};
+export type changeRoleV1WorkspacesWorkspaceIdMembershipsMembershipIdPatchResponseError = (changeRoleV1WorkspacesWorkspaceIdMembershipsMembershipIdPatchResponse422) & {
+  headers: Headers;
+};
+
+export type changeRoleV1WorkspacesWorkspaceIdMembershipsMembershipIdPatchResponse = (changeRoleV1WorkspacesWorkspaceIdMembershipsMembershipIdPatchResponseSuccess | changeRoleV1WorkspacesWorkspaceIdMembershipsMembershipIdPatchResponseError)
+
+export const getChangeRoleV1WorkspacesWorkspaceIdMembershipsMembershipIdPatchUrl = (workspaceId: string,
+    membershipId: string,) => {
+
+
+
+
+  return `/v1/workspaces/${workspaceId}/memberships/${membershipId}`
+}
+
+/**
+ * @summary Change Role
+ */
+export const changeRoleV1WorkspacesWorkspaceIdMembershipsMembershipIdPatch = async (workspaceId: string,
+    membershipId: string,
+    roleEdit: RoleEdit, options?: RequestInit): Promise<changeRoleV1WorkspacesWorkspaceIdMembershipsMembershipIdPatchResponse> => {
+
+  const res = await fetch(getChangeRoleV1WorkspacesWorkspaceIdMembershipsMembershipIdPatchUrl(workspaceId,membershipId),
+  {
+    ...options,
+    ...jsonRequestOptions('PATCH', roleEdit, options?.headers)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: changeRoleV1WorkspacesWorkspaceIdMembershipsMembershipIdPatchResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as changeRoleV1WorkspacesWorkspaceIdMembershipsMembershipIdPatchResponse
+}
+
+
+
+export type revokeMemberV1WorkspacesWorkspaceIdMembershipsMembershipIdDeleteResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type revokeMemberV1WorkspacesWorkspaceIdMembershipsMembershipIdDeleteResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type revokeMemberV1WorkspacesWorkspaceIdMembershipsMembershipIdDeleteResponseSuccess = (revokeMemberV1WorkspacesWorkspaceIdMembershipsMembershipIdDeleteResponse200) & {
+  headers: Headers;
+};
+export type revokeMemberV1WorkspacesWorkspaceIdMembershipsMembershipIdDeleteResponseError = (revokeMemberV1WorkspacesWorkspaceIdMembershipsMembershipIdDeleteResponse422) & {
+  headers: Headers;
+};
+
+export type revokeMemberV1WorkspacesWorkspaceIdMembershipsMembershipIdDeleteResponse = (revokeMemberV1WorkspacesWorkspaceIdMembershipsMembershipIdDeleteResponseSuccess | revokeMemberV1WorkspacesWorkspaceIdMembershipsMembershipIdDeleteResponseError)
+
+export const getRevokeMemberV1WorkspacesWorkspaceIdMembershipsMembershipIdDeleteUrl = (workspaceId: string,
+    membershipId: string,) => {
+
+
+
+
+  return `/v1/workspaces/${workspaceId}/memberships/${membershipId}`
+}
+
+/**
+ * @summary Revoke Member
+ */
+export const revokeMemberV1WorkspacesWorkspaceIdMembershipsMembershipIdDelete = async (workspaceId: string,
+    membershipId: string, options?: RequestInit): Promise<revokeMemberV1WorkspacesWorkspaceIdMembershipsMembershipIdDeleteResponse> => {
+
+  const res = await fetch(getRevokeMemberV1WorkspacesWorkspaceIdMembershipsMembershipIdDeleteUrl(workspaceId,membershipId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: revokeMemberV1WorkspacesWorkspaceIdMembershipsMembershipIdDeleteResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as revokeMemberV1WorkspacesWorkspaceIdMembershipsMembershipIdDeleteResponse
+}
+
+
+
+export type listInvitationsV1WorkspacesWorkspaceIdInvitationsGetResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type listInvitationsV1WorkspacesWorkspaceIdInvitationsGetResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type listInvitationsV1WorkspacesWorkspaceIdInvitationsGetResponseSuccess = (listInvitationsV1WorkspacesWorkspaceIdInvitationsGetResponse200) & {
+  headers: Headers;
+};
+export type listInvitationsV1WorkspacesWorkspaceIdInvitationsGetResponseError = (listInvitationsV1WorkspacesWorkspaceIdInvitationsGetResponse422) & {
+  headers: Headers;
+};
+
+export type listInvitationsV1WorkspacesWorkspaceIdInvitationsGetResponse = (listInvitationsV1WorkspacesWorkspaceIdInvitationsGetResponseSuccess | listInvitationsV1WorkspacesWorkspaceIdInvitationsGetResponseError)
+
+export const getListInvitationsV1WorkspacesWorkspaceIdInvitationsGetUrl = (workspaceId: string,) => {
+
+
+
+
+  return `/v1/workspaces/${workspaceId}/invitations`
+}
+
+/**
+ * @summary List Invitations
+ */
+export const listInvitationsV1WorkspacesWorkspaceIdInvitationsGet = async (workspaceId: string, options?: RequestInit): Promise<listInvitationsV1WorkspacesWorkspaceIdInvitationsGetResponse> => {
+
+  const res = await fetch(getListInvitationsV1WorkspacesWorkspaceIdInvitationsGetUrl(workspaceId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listInvitationsV1WorkspacesWorkspaceIdInvitationsGetResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listInvitationsV1WorkspacesWorkspaceIdInvitationsGetResponse
+}
+
+
+
+export type inviteMemberV1WorkspacesWorkspaceIdInvitationsPostResponse201 = {
+  data: unknown
+  status: 201
+}
+
+export type inviteMemberV1WorkspacesWorkspaceIdInvitationsPostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type inviteMemberV1WorkspacesWorkspaceIdInvitationsPostResponseSuccess = (inviteMemberV1WorkspacesWorkspaceIdInvitationsPostResponse201) & {
+  headers: Headers;
+};
+export type inviteMemberV1WorkspacesWorkspaceIdInvitationsPostResponseError = (inviteMemberV1WorkspacesWorkspaceIdInvitationsPostResponse422) & {
+  headers: Headers;
+};
+
+export type inviteMemberV1WorkspacesWorkspaceIdInvitationsPostResponse = (inviteMemberV1WorkspacesWorkspaceIdInvitationsPostResponseSuccess | inviteMemberV1WorkspacesWorkspaceIdInvitationsPostResponseError)
+
+export const getInviteMemberV1WorkspacesWorkspaceIdInvitationsPostUrl = (workspaceId: string,) => {
+
+
+
+
+  return `/v1/workspaces/${workspaceId}/invitations`
+}
+
+/**
+ * @summary Invite Member
+ */
+export const inviteMemberV1WorkspacesWorkspaceIdInvitationsPost = async (workspaceId: string,
+    invite: Invite, options?: RequestInit): Promise<inviteMemberV1WorkspacesWorkspaceIdInvitationsPostResponse> => {
+
+  const res = await fetch(getInviteMemberV1WorkspacesWorkspaceIdInvitationsPostUrl(workspaceId),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', invite, options?.headers)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: inviteMemberV1WorkspacesWorkspaceIdInvitationsPostResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as inviteMemberV1WorkspacesWorkspaceIdInvitationsPostResponse
+}
+
+
+
+export type incomingInvitationsV1InvitationsGetResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type incomingInvitationsV1InvitationsGetResponseSuccess = (incomingInvitationsV1InvitationsGetResponse200) & {
+  headers: Headers;
+};
+;
+
+export type incomingInvitationsV1InvitationsGetResponse = (incomingInvitationsV1InvitationsGetResponseSuccess)
+
+export const getIncomingInvitationsV1InvitationsGetUrl = () => {
+
+
+
+
+  return `/v1/invitations`
+}
+
+/**
+ * @summary Incoming Invitations
+ */
+export const incomingInvitationsV1InvitationsGet = async ( options?: RequestInit): Promise<incomingInvitationsV1InvitationsGetResponse> => {
+
+  const res = await fetch(getIncomingInvitationsV1InvitationsGetUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: incomingInvitationsV1InvitationsGetResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as incomingInvitationsV1InvitationsGetResponse
+}
+
+
+
+export type acceptInviteV1InvitationsInvitationIdAcceptPostResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type acceptInviteV1InvitationsInvitationIdAcceptPostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type acceptInviteV1InvitationsInvitationIdAcceptPostResponseSuccess = (acceptInviteV1InvitationsInvitationIdAcceptPostResponse200) & {
+  headers: Headers;
+};
+export type acceptInviteV1InvitationsInvitationIdAcceptPostResponseError = (acceptInviteV1InvitationsInvitationIdAcceptPostResponse422) & {
+  headers: Headers;
+};
+
+export type acceptInviteV1InvitationsInvitationIdAcceptPostResponse = (acceptInviteV1InvitationsInvitationIdAcceptPostResponseSuccess | acceptInviteV1InvitationsInvitationIdAcceptPostResponseError)
+
+export const getAcceptInviteV1InvitationsInvitationIdAcceptPostUrl = (invitationId: string,) => {
+
+
+
+
+  return `/v1/invitations/${invitationId}/accept`
+}
+
+/**
+ * @summary Accept Invite
+ */
+export const acceptInviteV1InvitationsInvitationIdAcceptPost = async (invitationId: string, options?: RequestInit): Promise<acceptInviteV1InvitationsInvitationIdAcceptPostResponse> => {
+
+  const res = await fetch(getAcceptInviteV1InvitationsInvitationIdAcceptPostUrl(invitationId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: acceptInviteV1InvitationsInvitationIdAcceptPostResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as acceptInviteV1InvitationsInvitationIdAcceptPostResponse
+}
+
+
+
+export type revokeInviteV1WorkspacesWorkspaceIdInvitationsInvitationIdDeleteResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type revokeInviteV1WorkspacesWorkspaceIdInvitationsInvitationIdDeleteResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type revokeInviteV1WorkspacesWorkspaceIdInvitationsInvitationIdDeleteResponseSuccess = (revokeInviteV1WorkspacesWorkspaceIdInvitationsInvitationIdDeleteResponse200) & {
+  headers: Headers;
+};
+export type revokeInviteV1WorkspacesWorkspaceIdInvitationsInvitationIdDeleteResponseError = (revokeInviteV1WorkspacesWorkspaceIdInvitationsInvitationIdDeleteResponse422) & {
+  headers: Headers;
+};
+
+export type revokeInviteV1WorkspacesWorkspaceIdInvitationsInvitationIdDeleteResponse = (revokeInviteV1WorkspacesWorkspaceIdInvitationsInvitationIdDeleteResponseSuccess | revokeInviteV1WorkspacesWorkspaceIdInvitationsInvitationIdDeleteResponseError)
+
+export const getRevokeInviteV1WorkspacesWorkspaceIdInvitationsInvitationIdDeleteUrl = (workspaceId: string,
+    invitationId: string,) => {
+
+
+
+
+  return `/v1/workspaces/${workspaceId}/invitations/${invitationId}`
+}
+
+/**
+ * @summary Revoke Invite
+ */
+export const revokeInviteV1WorkspacesWorkspaceIdInvitationsInvitationIdDelete = async (workspaceId: string,
+    invitationId: string, options?: RequestInit): Promise<revokeInviteV1WorkspacesWorkspaceIdInvitationsInvitationIdDeleteResponse> => {
+
+  const res = await fetch(getRevokeInviteV1WorkspacesWorkspaceIdInvitationsInvitationIdDeleteUrl(workspaceId,invitationId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: revokeInviteV1WorkspacesWorkspaceIdInvitationsInvitationIdDeleteResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as revokeInviteV1WorkspacesWorkspaceIdInvitationsInvitationIdDeleteResponse
+}
+
+
+
 export type healthHealthGetResponse200 = {
   data: unknown
   status: 200
@@ -163,6 +893,14 @@ export const getHealthHealthGetUrl = () => {
 }
 
 /**
+ * Report each dependency separately.
+ *
+ * The pilot's version raised on the first failure, so a Redis outage and a
+ * database outage were indistinguishable from the outside, and a deploy script
+ * had nothing to gate on but a 500. Each component is now probed
+ * independently and named in the response. The overall `ok` covers only the
+ * components this process cannot work without, so a degraded optional
+ * dependency is visible without failing the container's healthcheck.
  * @summary Health
  */
 export const healthHealthGet = async ( options?: RequestInit): Promise<healthHealthGetResponse> => {
@@ -363,6 +1101,49 @@ export const exampleSampleGet = async ( options?: RequestInit): Promise<exampleS
 
 
 
+export type nodeTypesNodeTypesGetResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type nodeTypesNodeTypesGetResponseSuccess = (nodeTypesNodeTypesGetResponse200) & {
+  headers: Headers;
+};
+;
+
+export type nodeTypesNodeTypesGetResponse = (nodeTypesNodeTypesGetResponseSuccess)
+
+export const getNodeTypesNodeTypesGetUrl = () => {
+
+
+
+
+  return `/node-types`
+}
+
+/**
+ * @summary Node Types
+ */
+export const nodeTypesNodeTypesGet = async ( options?: RequestInit): Promise<nodeTypesNodeTypesGetResponse> => {
+
+  const res = await fetch(getNodeTypesNodeTypesGetUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: nodeTypesNodeTypesGetResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as nodeTypesNodeTypesGetResponse
+}
+
+
+
 export type proposeDraftPostResponse200 = {
   data: Graph
   status: 200
@@ -547,6 +1328,302 @@ export const editFlowsFlowIdPut = async (flowId: string,
 
   const data: editFlowsFlowIdPutResponse['data'] = body ? JSON.parse(body) : {}
   return { data, status: res.status, headers: res.headers } as editFlowsFlowIdPutResponse
+}
+
+
+
+export type getFlowFlowsFlowIdGetResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type getFlowFlowsFlowIdGetResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type getFlowFlowsFlowIdGetResponseSuccess = (getFlowFlowsFlowIdGetResponse200) & {
+  headers: Headers;
+};
+export type getFlowFlowsFlowIdGetResponseError = (getFlowFlowsFlowIdGetResponse422) & {
+  headers: Headers;
+};
+
+export type getFlowFlowsFlowIdGetResponse = (getFlowFlowsFlowIdGetResponseSuccess | getFlowFlowsFlowIdGetResponseError)
+
+export const getGetFlowFlowsFlowIdGetUrl = (flowId: string,) => {
+
+
+
+
+  return `/flows/${flowId}`
+}
+
+/**
+ * @summary Get Flow
+ */
+export const getFlowFlowsFlowIdGet = async (flowId: string, options?: RequestInit): Promise<getFlowFlowsFlowIdGetResponse> => {
+
+  const res = await fetch(getGetFlowFlowsFlowIdGetUrl(flowId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getFlowFlowsFlowIdGetResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getFlowFlowsFlowIdGetResponse
+}
+
+
+
+export type archiveFlowFlowsFlowIdDeleteResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type archiveFlowFlowsFlowIdDeleteResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type archiveFlowFlowsFlowIdDeleteResponseSuccess = (archiveFlowFlowsFlowIdDeleteResponse200) & {
+  headers: Headers;
+};
+export type archiveFlowFlowsFlowIdDeleteResponseError = (archiveFlowFlowsFlowIdDeleteResponse422) & {
+  headers: Headers;
+};
+
+export type archiveFlowFlowsFlowIdDeleteResponse = (archiveFlowFlowsFlowIdDeleteResponseSuccess | archiveFlowFlowsFlowIdDeleteResponseError)
+
+export const getArchiveFlowFlowsFlowIdDeleteUrl = (flowId: string,) => {
+
+
+
+
+  return `/flows/${flowId}`
+}
+
+/**
+ * @summary Archive Flow
+ */
+export const archiveFlowFlowsFlowIdDelete = async (flowId: string, options?: RequestInit): Promise<archiveFlowFlowsFlowIdDeleteResponse> => {
+
+  const res = await fetch(getArchiveFlowFlowsFlowIdDeleteUrl(flowId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: archiveFlowFlowsFlowIdDeleteResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as archiveFlowFlowsFlowIdDeleteResponse
+}
+
+
+
+export type duplicateFlowFlowsFlowIdDuplicatePostResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type duplicateFlowFlowsFlowIdDuplicatePostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type duplicateFlowFlowsFlowIdDuplicatePostResponseSuccess = (duplicateFlowFlowsFlowIdDuplicatePostResponse200) & {
+  headers: Headers;
+};
+export type duplicateFlowFlowsFlowIdDuplicatePostResponseError = (duplicateFlowFlowsFlowIdDuplicatePostResponse422) & {
+  headers: Headers;
+};
+
+export type duplicateFlowFlowsFlowIdDuplicatePostResponse = (duplicateFlowFlowsFlowIdDuplicatePostResponseSuccess | duplicateFlowFlowsFlowIdDuplicatePostResponseError)
+
+export const getDuplicateFlowFlowsFlowIdDuplicatePostUrl = (flowId: string,) => {
+
+
+
+
+  return `/flows/${flowId}/duplicate`
+}
+
+/**
+ * @summary Duplicate Flow
+ */
+export const duplicateFlowFlowsFlowIdDuplicatePost = async (flowId: string, options?: RequestInit): Promise<duplicateFlowFlowsFlowIdDuplicatePostResponse> => {
+
+  const res = await fetch(getDuplicateFlowFlowsFlowIdDuplicatePostUrl(flowId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: duplicateFlowFlowsFlowIdDuplicatePostResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as duplicateFlowFlowsFlowIdDuplicatePostResponse
+}
+
+
+
+export type workflowVersionsFlowsFlowIdVersionsGetResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type workflowVersionsFlowsFlowIdVersionsGetResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type workflowVersionsFlowsFlowIdVersionsGetResponseSuccess = (workflowVersionsFlowsFlowIdVersionsGetResponse200) & {
+  headers: Headers;
+};
+export type workflowVersionsFlowsFlowIdVersionsGetResponseError = (workflowVersionsFlowsFlowIdVersionsGetResponse422) & {
+  headers: Headers;
+};
+
+export type workflowVersionsFlowsFlowIdVersionsGetResponse = (workflowVersionsFlowsFlowIdVersionsGetResponseSuccess | workflowVersionsFlowsFlowIdVersionsGetResponseError)
+
+export const getWorkflowVersionsFlowsFlowIdVersionsGetUrl = (flowId: string,) => {
+
+
+
+
+  return `/flows/${flowId}/versions`
+}
+
+/**
+ * @summary Workflow Versions
+ */
+export const workflowVersionsFlowsFlowIdVersionsGet = async (flowId: string, options?: RequestInit): Promise<workflowVersionsFlowsFlowIdVersionsGetResponse> => {
+
+  const res = await fetch(getWorkflowVersionsFlowsFlowIdVersionsGetUrl(flowId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: workflowVersionsFlowsFlowIdVersionsGetResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as workflowVersionsFlowsFlowIdVersionsGetResponse
+}
+
+
+
+export type validateWorkflowValidatePostResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type validateWorkflowValidatePostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type validateWorkflowValidatePostResponseSuccess = (validateWorkflowValidatePostResponse200) & {
+  headers: Headers;
+};
+export type validateWorkflowValidatePostResponseError = (validateWorkflowValidatePostResponse422) & {
+  headers: Headers;
+};
+
+export type validateWorkflowValidatePostResponse = (validateWorkflowValidatePostResponseSuccess | validateWorkflowValidatePostResponseError)
+
+export const getValidateWorkflowValidatePostUrl = () => {
+
+
+
+
+  return `/validate`
+}
+
+/**
+ * @summary Validate Workflow
+ */
+export const validateWorkflowValidatePost = async (graph: Graph, options?: RequestInit): Promise<validateWorkflowValidatePostResponse> => {
+
+  const res = await fetch(getValidateWorkflowValidatePostUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', graph, options?.headers)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: validateWorkflowValidatePostResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as validateWorkflowValidatePostResponse
+}
+
+
+
+export type simulateWorkflowSimulatePostResponse200 = {
+  data: unknown
+  status: 200
+}
+
+export type simulateWorkflowSimulatePostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type simulateWorkflowSimulatePostResponseSuccess = (simulateWorkflowSimulatePostResponse200) & {
+  headers: Headers;
+};
+export type simulateWorkflowSimulatePostResponseError = (simulateWorkflowSimulatePostResponse422) & {
+  headers: Headers;
+};
+
+export type simulateWorkflowSimulatePostResponse = (simulateWorkflowSimulatePostResponseSuccess | simulateWorkflowSimulatePostResponseError)
+
+export const getSimulateWorkflowSimulatePostUrl = () => {
+
+
+
+
+  return `/simulate`
+}
+
+/**
+ * @summary Simulate Workflow
+ */
+export const simulateWorkflowSimulatePost = async (simulation: Simulation, options?: RequestInit): Promise<simulateWorkflowSimulatePostResponse> => {
+
+  const res = await fetch(getSimulateWorkflowSimulatePostUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', simulation, options?.headers)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: simulateWorkflowSimulatePostResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as simulateWorkflowSimulatePostResponse
 }
 
 

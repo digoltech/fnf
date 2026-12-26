@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "name": "Lead triage",
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "manual",
+      "label": "New lead",
+      "x": 0.0,
+      "y": 118.0,
+      "field": "status",
+      "value": "new"
+    },
+    {
+      "id": "tag",
+      "kind": "set",
+      "label": "Tag source",
+      "x": 226.0,
+      "y": 118.0,
+      "field": "source",
+      "value": "Website"
+    },
+    {
+      "id": "check",
+      "kind": "if",
+      "label": "Check priority",
+      "x": 452.0,
+      "y": 118.0,
+      "field": "priority",
+      "value": "high"
+    },
+    {
+      "id": "alert",
+      "kind": "notify",
+      "label": "Alert sales",
+      "x": 690.0,
+      "y": 30.0,
+      "field": "status",
+      "value": "A lead needs attention"
+    },
+    {
+      "id": "later",
+      "kind": "set",
+      "label": "Queue follow-up",
+      "x": 690.0,
+      "y": 206.0,
+      "field": "status",
+      "value": "follow-up"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "tag",
+      "port": "next"
+    },
+    {
+      "source": "tag",
+      "target": "check",
+      "port": "next"
+    },
+    {
+      "source": "check",
+      "target": "alert",
+      "port": "yes"
+    },
+    {
+      "source": "check",
+      "target": "later",
+      "port": "no"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20 · Marketplace + embedded SDK</title>
+<style>
+
+body{margin:0;font-family:ui-sans-serif,system-ui,Arial,sans-serif}
+a{color:#00705e}a:hover{color:#004f42}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5f7681}
+.btn{font-size:13px;font-weight:650;padding:9px 14px;border-radius:12px;border:1px solid rgba(23,43,53,.11);background:rgba(255,255,255,.78);color:#415862;font-family:inherit;white-space:nowrap}
+.pri{background:linear-gradient(180deg,#00917a,#00705e);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:0 7px 20px rgba(0,117,97,.34),inset 0 1px 0 rgba(255,255,255,.36)}
+.pill{font-size:11.5px;font-weight:650;padding:5px 11px;border-radius:20px;display:inline-block;white-space:nowrap}
+.g{background:rgba(255,255,255,.60);backdrop-filter:blur(24px) saturate(168%);-webkit-backdrop-filter:blur(24px) saturate(168%);border:1px solid rgba(255,255,255,.82);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 14px 36px rgba(22,56,70,.09);overflow:hidden}
+.tc{padding:16px;border-radius:18px;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.9);display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(22,56,70,.07)}
+.ti{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;margin-bottom:11px}
+.code{font-family:ui-monospace,monospace;font-size:11.5px;line-height:1.75;color:#cfe3dd;background:#102b31;border-radius:14px;padding:15px 17px;overflow:auto;margin:0;white-space:pre}
+
+</style>
+</head>
+<body>
+<div style="width:1280px;height:900px;box-sizing:border-box;padding:26px 28px;color:#10242e;display:flex;flex-direction:column;gap:18px;background:radial-gradient(860px 600px at 3% -8%, #b6efdd 0%, rgba(182,239,221,0) 58%), radial-gradient(740px 540px at 99% 6%, #c4dbff 0%, rgba(196,219,255,0) 60%), radial-gradient(820px 680px at 76% 106%, #ded4ff 0%, rgba(222,212,255,0) 56%), linear-gradient(170deg,#f3f8f9,#ecf2f5)">
+
+  <div>
+    <h1 style="margin:0 0 6px;font-size:28px;letter-spacing:-1px;font-weight:700">Templates and embedding</h1>
+    <p style="margin:0;font-size:13.5px;color:#4d646d;max-width:740px;line-height:1.55">Start from somebody else's work, or put fnF inside your own product so your customers never see ours.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;flex:1;min-height:0">
+
+    <div class="g" style="display:flex;flex-direction:column;min-height:0">
+      <div style="padding:15px 18px;border-bottom:1px solid rgba(23,43,53,.07);display:flex;align-items:center;gap:11px;flex-wrap:wrap">
+        <h2 style="margin:0;font-size:15px;font-weight:650">Marketplace</h2>
+        <div style="display:flex;border:1px solid rgba(23,43,53,.1);border-radius:13px;overflow:hidden;background:rgba(255,255,255,.6);margin-left:auto">
+          <button class="btn" style="border:0;border-radius:0;background:rgba(0,117,97,.14);color:#00594b;font-size:12px">All</button>
+          <button class="btn" style="border:0;border-radius:0;background:transparent;font-size:12px">Sales</button>
+          <button class="btn" style="border:0;border-radius:0;background:transparent;font-size:12px">Finance</button>
+          <button class="btn" style="border:0;border-radius:0;background:transparent;font-size:12px">Mine</button>
+        </div>
+      </div>
+
+      <div style="padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px;overflow:auto;flex:1;min-height:0;align-content:start">
+        <div class="tc">
+          <span class="ti" style="background:rgba(0,117,97,.13);color:#06695a"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></span>
+          <strong style="font-size:13.5px;font-weight:650">Inbound lead to CRM</strong>
+          <p style="margin:5px 0 11px;font-size:12px;color:#4d646d;line-height:1.5;flex:1">Form or webhook in, dedupe, enrich, score, route to an owner.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:11px;color:#5f7681">fnF · 8 steps</span><span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24)">4.2k uses</span></div>
+        </div>
+        <div class="tc">
+          <span class="ti" style="background:rgba(98,73,190,.14);color:#5a44a8"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 8l8 5 8-5"/></svg></span>
+          <strong style="font-size:13.5px;font-weight:650">Invoice inbox to ledger</strong>
+          <p style="margin:5px 0 11px;font-size:12px;color:#4d646d;line-height:1.5">Read attachments, extract fields with AI, post to accounting, flag the odd ones.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:11px;color:#5f7681">fnF · 12 steps</span><span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24)">2.8k uses</span></div>
+        </div>
+        <div class="tc">
+          <span class="ti" style="background:rgba(154,100,22,.15);color:#86560f"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l2.5 2.5L20 5"/><path d="M20 12v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1h10"/></svg></span>
+          <strong style="font-size:13.5px;font-weight:650">Refund with sign-off</strong>
+          <p style="margin:5px 0 11px;font-size:12px;color:#4d646d;line-height:1.5">A request form, a policy check, a human approval, then the payment provider.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:11px;color:#5f7681">fnF · 6 steps</span><span class="pill" style="background:rgba(154,100,22,.15);color:#86560f;border:1px solid rgba(154,100,22,.26)">Live money</span></div>
+        </div>
+        <div class="tc">
+          <span class="ti" style="background:rgba(49,98,159,.14);color:#2a568e"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <strong style="font-size:13.5px;font-weight:650">Weekly churn digest</strong>
+          <p style="margin:5px 0 11px;font-size:12px;color:#4d646d;line-height:1.5">Pull usage, rank accounts at risk, write the summary, post it Monday morning.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:11px;color:#5f7681">Northwind · 9 steps</span><span class="pill" style="background:rgba(60,80,90,.11);color:#4d646d;border:1px solid rgba(60,80,90,.2)">Shared by a partner</span></div>
+        </div>
+        <div class="tc" style="grid-column:span 2;background:linear-gradient(140deg,rgba(0,145,122,.12),rgba(99,120,230,.09));border-color:rgba(0,117,97,.2)">
+          <strong style="font-size:13.5px;font-weight:650">Publishing your own template shares the shape, never the data</strong>
+          <p style="margin:5px 0 0;font-size:12px;color:#4d646d;line-height:1.55">Connections become placeholders, fixtures are stripped, and the importing workspace has to connect its own accounts before a single step can run.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:18px;min-height:0">
+
+      <div class="g" style="flex:1;min-height:0;display:flex;flex-direction:column">
+        <div style="padding:15px 18px;border-bottom:1px solid rgba(23,43,53,.07);display:flex;align-items:center;justify-content:space-between">
+          <h2 style="margin:0;font-size:15px;font-weight:650">Embed in your product</h2>
+          <span class="pill" style="background:rgba(98,73,190,.13);color:#5a44a8;border:1px solid rgba(98,73,190,.24)">Scale plan</span>
+        </div>
+        <div style="padding:18px;display:flex;flex-direction:column;gap:14px;overflow:auto;flex:1;min-height:0">
+          <p style="margin:0;font-size:12.5px;color:#4d646d;line-height:1.6">Mount the editor inside your own app. Your customers build automations under your brand, on a tenant you scope with a short-lived token.</p>
+          <pre class="code">import { fnf } from "@fnf/embed";
+
+const session = await fnf.session({
+  tenant: "customer_8831",
+  token: serverIssuedToken,   // 10 min, scoped
+  theme: { accent: "#6249BE", radius: 18 },
+  allow: ["workflows", "runs"],
+  hide:  ["billing", "marketplace"]
+});
+
+session.mount("#automation-studio");</pre>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:#4d646d"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06695a" stroke-width="2.5" style="margin-top:3px;flex:0 0 14px" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>The token is minted on your server, never in the browser</span></div>
+            <div style="display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:#4d646d"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06695a" stroke-width="2.5" style="margin-top:3px;flex:0 0 14px" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>A tenant cannot read another tenant's runs, at any layer</span></div>
+            <div style="display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:#4d646d"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06695a" stroke-width="2.5" style="margin-top:3px;flex:0 0 14px" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Accent and radius come from the same tokens as board 01</span></div>
+          </div>
+        </div>
+        <div style="padding:14px 18px;border-top:1px solid rgba(23,43,53,.07);display:flex;gap:10px">
+          <button class="btn pri" style="flex:1">Create an embed key</button>
+          <button class="btn">Read the docs</button>
+        </div>
+      </div>
+
+      <div class="g" style="padding:18px">
+        <p class="lbl" style="margin:0 0 12px">Themed preview</p>
+        <div style="padding:14px;border-radius:16px;background:radial-gradient(400px 260px at 10% 0%, #ddd4ff 0%, rgba(221,212,255,0) 70%), linear-gradient(165deg,#f6f5fb,#f0eef8);border:1px solid rgba(98,73,190,.18)">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+            <span style="display:grid;place-items:center;width:30px;height:30px;border-radius:11px;background:linear-gradient(145deg,#7a60d6,#4b36a0);color:#fff;font-weight:700;font-size:13px;box-shadow:0 6px 16px rgba(98,73,190,.36)">N</span>
+            <strong style="font-size:13px;font-weight:650">Northwind Automations</strong>
+          </div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap">
+            <button class="btn" style="background:linear-gradient(180deg,#7a60d6,#5340ab);border-color:rgba(255,255,255,.3);color:#fff;padding:8px 13px;font-size:12px;border-radius:14px;box-shadow:0 6px 16px rgba(98,73,190,.34)">New workflow</button>
+            <button class="btn" style="padding:8px 13px;font-size:12px;border-radius:14px">Runs</button>
+            <span class="pill" style="background:rgba(98,73,190,.14);color:#4b36a0;border:1px solid rgba(98,73,190,.26);align-self:center">Same components, their brand</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>08 · Canvas editor + node inspector</title>
+<style>
+
+body{margin:0;font-family:ui-sans-serif,system-ui,Arial,sans-serif}
+a{color:#00705e}a:hover{color:#004f42}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5f7681}
+.btn{font-size:13px;font-weight:650;padding:9px 14px;border-radius:12px;border:1px solid rgba(23,43,53,.11);background:rgba(255,255,255,.78);color:#415862;font-family:inherit;white-space:nowrap}
+.pri{background:linear-gradient(180deg,#00917a,#00705e);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:0 7px 20px rgba(0,117,97,.34),inset 0 1px 0 rgba(255,255,255,.36)}
+.pill{font-size:11.5px;font-weight:650;padding:5px 11px;border-radius:20px;display:inline-block;white-space:nowrap}
+.nd{position:absolute;width:212px;box-sizing:border-box;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.80);backdrop-filter:blur(18px) saturate(165%);-webkit-backdrop-filter:blur(18px) saturate(165%);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 26px rgba(22,56,70,.12)}
+.nd b{display:block;font-size:13px;font-weight:650;color:#10242e}
+.nd s{display:block;font-size:11px;color:#5f7681;text-decoration:none;margin-top:2px}
+.ni{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;flex:0 0 30px}
+.port{position:absolute;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #00917a;box-shadow:0 0 0 3px rgba(0,145,122,.16)}
+.pal{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);font-size:12.5px;color:#2f4650;cursor:grab}
+.fld{border:1px solid rgba(23,43,53,.12);border-radius:11px;padding:9px 12px;font-size:13px;font-family:inherit;color:#10242e;background:rgba(255,255,255,.84);width:100%;box-sizing:border-box}
+
+</style>
+</head>
+<body>
+<div style="width:1440px;height:980px;box-sizing:border-box;color:#10242e;display:flex;flex-direction:column;background:radial-gradient(900px 620px at 4% -8%, #b6efdd 0%, rgba(182,239,221,0) 58%), radial-gradient(780px 560px at 99% 6%, #c4dbff 0%, rgba(196,219,255,0) 60%), radial-gradient(860px 700px at 80% 104%, #ded4ff 0%, rgba(222,212,255,0) 56%), linear-gradient(170deg,#f3f8f9,#ecf2f5)">
+
+  <div style="display:flex;align-items:center;gap:14px;padding:13px 24px;background:rgba(255,255,255,.52);backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);border-bottom:1px solid rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)">
+    <button class="btn" style="padding:9px 11px" aria-label="Back to workflows"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div>
+      <strong style="font-size:15px;font-weight:650;display:block">Lead triage</strong>
+      <span style="font-size:11.5px;color:#5f7681">Draft · revision 14 · saved 12 s ago</span>
+    </div>
+    <span class="pill" style="background:rgba(154,100,22,.15);color:#86560f;border:1px solid rgba(154,100,22,.26)">2 problems</span>
+    <div style="display:flex;gap:9px;margin-left:auto;align-items:center">
+      <button class="btn">Versions</button>
+      <button class="btn">Test run</button>
+      <button class="btn pri">Publish v8</button>
+    </div>
+  </div>
+
+  <div style="flex:1;display:grid;grid-template-columns:214px minmax(0,1fr) 330px;min-height:0">
+
+    <div style="padding:20px 14px;overflow:auto;background:rgba(255,255,255,.4);backdrop-filter:blur(22px) saturate(162%);-webkit-backdrop-filter:blur(22px) saturate(162%);border-right:1px solid rgba(255,255,255,.7)">
+      <div style="display:flex;gap:8px;align-items:center;border:1px solid rgba(23,43,53,.12);border-radius:12px;padding:0 11px;background:rgba(255,255,255,.82);margin-bottom:16px">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5f7681" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input style="border:0;outline:0;padding:9px 0;font-size:12.5px;font-family:inherit;width:100%;background:transparent;color:#10242e" placeholder="Find a node" aria-label="Find a node">
+      </div>
+      <p class="lbl" style="margin:0 0 9px 2px">Triggers</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:18px">
+        <div class="pal"><span class="ni" style="background:rgba(49,98,159,.14);color:#2a568e;width:26px;height:26px;flex:0 0 26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h6l2-5 2 10 2-5h4"/></svg></span>Webhook</div>
+        <div class="pal"><span class="ni" style="background:rgba(49,98,159,.14);color:#2a568e;width:26px;height:26px;flex:0 0 26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Schedule</div>
+        <div class="pal"><span class="ni" style="background:rgba(49,98,159,.14);color:#2a568e;width:26px;height:26px;flex:0 0 26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg></span>Form submit</div>
+      </div>
+      <p class="lbl" style="margin:0 0 9px 2px">Logic</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:18px">
+        <div class="pal"><span class="ni" style="background:rgba(98,73,190,.14);color:#5a44a8;width:26px;height:26px;flex:0 0 26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3v6a3 3 0 003 3h9M18 8l3 4-3 4"/></svg></span>If / branch</div>
+        <div class="pal"><span class="ni" style="background:rgba(98,73,190,.14);color:#5a44a8;width:26px;height:26px;flex:0 0 26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 019-9v4"/><path d="M21 12a9 9 0 01-9 9v-4"/></svg></span>Loop over items</div>
+        <div class="pal"><span class="ni" style="background:rgba(98,73,190,.14);color:#5a44a8;width:26px;height:26px;flex:0 0 26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span>Filter items</div>
+        <div class="pal"><span class="ni" style="background:rgba(154,100,22,.15);color:#86560f;width:26px;height:26px;flex:0 0 26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l2.5 2.5L20 5"/><path d="M20 12v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1h10"/></svg></span>Wait for approval</div>
+      </div>
+      <p class="lbl" style="margin:0 0 9px 2px">Apps · 148</p>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div class="pal"><span class="ni" style="background:rgba(0,117,97,.13);color:#06695a;width:26px;height:26px;flex:0 0 26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 8l8 5 8-5"/></svg></span>Gmail</div>
+        <div class="pal"><span class="ni" style="background:rgba(0,117,97,.13);color:#06695a;width:26px;height:26px;flex:0 0 26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg></span>Google Sheets</div>
+        <div class="pal"><span class="ni" style="background:rgba(0,117,97,.13);color:#06695a;width:26px;height:26px;flex:0 0 26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5h6v6H5zM13 13h6v6h-6z"/><path d="M11 8h2a2 2 0 012 2v3"/></svg></span>Slack</div>
+        <div class="pal"><span class="ni" style="background:rgba(0,117,97,.13);color:#06695a;width:26px;height:26px;flex:0 0 26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></span>HubSpot</div>
+      </div>
+    </div>
+
+    <div style="position:relative;overflow:hidden;background-image:radial-gradient(rgba(23,43,53,.13) 1.1px, transparent 1.1px);background-size:22px 22px">
+
+      <svg width="60" height="30" viewBox="0 0 60 30" style="position:absolute;left:252px;top:112px" aria-hidden="true"><path d="M0 15h44" stroke="#8bb8ae" stroke-width="2" fill="none"/><path d="M44 10l8 5-8 5z" fill="#8bb8ae"/></svg>
+      <svg width="80" height="120" viewBox="0 0 80 120" style="position:absolute;left:556px;top:60px" aria-hidden="true"><path d="M0 68C30 68 34 18 62 18" stroke="#8bb8ae" stroke-width="2" fill="none"/><path d="M62 13l8 5-8 5z" fill="#8bb8ae"/></svg>
+      <svg width="80" height="150" viewBox="0 0 80 150" style="position:absolute;left:556px;top:128px" aria-hidden="true"><path d="M0 0C30 0 34 104 62 104" stroke="#8bb8ae" stroke-width="2" fill="none"/><path d="M62 99l8 5-8 5z" fill="#8bb8ae"/></svg>
+      <svg width="60" height="30" viewBox="0 0 60 30" style="position:absolute;left:860px;top:62px" aria-hidden="true"><path d="M0 15h44" stroke="#8bb8ae" stroke-width="2" fill="none"/><path d="M44 10l8 5-8 5z" fill="#8bb8ae"/></svg>
+
+      <div class="nd" style="left:40px;top:92px">
+        <div style="display:flex;gap:11px;align-items:center"><span class="ni" style="background:rgba(49,98,159,.15);color:#2a568e"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h6l2-5 2 10 2-5h4"/></svg></span>
+        <div><b>New lead webhook</b><s>HubSpot · 1 item in</s></div></div>
+        <span class="port" style="right:-6px;top:50%;margin-top:-5.5px"></span>
+      </div>
+
+      <div class="nd" style="left:344px;top:92px;border-color:rgba(0,145,122,.55);box-shadow:0 0 0 3px rgba(0,145,122,.18),inset 0 1px 0 rgba(255,255,255,.95),0 12px 30px rgba(0,117,97,.18)">
+        <div style="display:flex;gap:11px;align-items:center"><span class="ni" style="background:rgba(98,73,190,.15);color:#5a44a8"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3v6a3 3 0 003 3h9M18 8l3 4-3 4"/></svg></span>
+        <div><b>Tier is gold?</b><s>2 branches · selected</s></div></div>
+        <div style="margin-top:10px;display:flex;justify-content:space-between;font-size:10.5px;color:#5f7681;font-weight:650"><span>TRUE</span><span>FALSE</span></div>
+        <span class="port" style="left:-6px;top:30px"></span>
+        <span class="port" style="right:-6px;top:26px"></span>
+        <span class="port" style="right:-6px;bottom:14px"></span>
+      </div>
+
+      <div class="nd" style="left:648px;top:42px">
+        <div style="display:flex;gap:11px;align-items:center"><span class="ni" style="background:rgba(0,117,97,.14);color:#06695a"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5h6v6H5zM13 13h6v6h-6z"/><path d="M11 8h2a2 2 0 012 2v3"/></svg></span>
+        <div><b>Alert #sales-gold</b><s>Slack · post message</s></div></div>
+        <span class="port" style="left:-6px;top:50%;margin-top:-5.5px"></span>
+        <span class="port" style="right:-6px;top:50%;margin-top:-5.5px"></span>
+      </div>
+
+      <div class="nd" style="left:648px;top:228px;border-color:rgba(180,56,42,.5);box-shadow:0 0 0 3px rgba(180,56,42,.14),inset 0 1px 0 rgba(255,255,255,.95),0 12px 30px rgba(180,56,42,.16)">
+        <div style="display:flex;gap:11px;align-items:center"><span class="ni" style="background:rgba(180,56,42,.14);color:#9d3022"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg></span>
+        <div><b>Append to sheet</b><s>Google Sheets</s></div></div>
+        <p style="margin:10px 0 0;font-size:11px;color:#9d3022;line-height:1.45;font-weight:500">Column "Score" is not mapped. The run would write an empty cell.</p>
+        <span class="port" style="left:-6px;top:30px"></span>
+      </div>
+
+      <div class="nd" style="left:952px;top:42px">
+        <div style="display:flex;gap:11px;align-items:center"><span class="ni" style="background:rgba(154,100,22,.15);color:#86560f"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l2.5 2.5L20 5"/><path d="M20 12v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1h10"/></svg></span>
+        <div><b>Owner sign-off</b><s>Waits up to 24 h</s></div></div>
+        <span class="port" style="left:-6px;top:50%;margin-top:-5.5px"></span>
+      </div>
+
+      <div style="position:absolute;left:24px;bottom:22px;display:flex;gap:8px;padding:8px;border-radius:15px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(165%);-webkit-backdrop-filter:blur(18px) saturate(165%);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 26px rgba(22,56,70,.12)">
+        <button class="btn" style="padding:8px 10px;border:0;background:transparent" aria-label="Zoom out"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <span style="font-size:12px;color:#4d646d;align-self:center;font-weight:600">92%</span>
+        <button class="btn" style="padding:8px 10px;border:0;background:transparent" aria-label="Zoom in"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <span style="width:1px;background:rgba(23,43,53,.1);margin:2px 2px"></span>
+        <button class="btn" style="padding:8px 12px;border:0;background:transparent;font-size:12px">Fit</button>
+        <button class="btn" style="padding:8px 12px;border:0;background:transparent;font-size:12px">Tidy</button>
+      </div>
+    </div>
+
+    <div style="overflow:auto;background:rgba(255,255,255,.46);backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);border-left:1px solid rgba(255,255,255,.72)">
+      <div style="padding:18px 20px;border-bottom:1px solid rgba(23,43,53,.07)">
+        <div style="display:flex;gap:11px;align-items:center;margin-bottom:14px">
+          <span class="ni" style="background:rgba(98,73,190,.15);color:#5a44a8"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3v6a3 3 0 003 3h9M18 8l3 4-3 4"/></svg></span>
+          <div><strong style="font-size:14px;font-weight:650;display:block">Tier is gold?</strong><span style="font-size:11px;color:#5f7681">If / branch · step 2</span></div>
+        </div>
+        <div style="display:flex;gap:4px">
+          <button class="btn" style="border:0;background:none;border-bottom:2px solid #00705e;color:#00705e;border-radius:0;padding:9px 11px;font-size:12.5px">Settings</button>
+          <button class="btn" style="border:0;background:none;border-radius:0;padding:9px 11px;color:#5f7681;font-size:12.5px">Input</button>
+          <button class="btn" style="border:0;background:none;border-radius:0;padding:9px 11px;color:#5f7681;font-size:12.5px">Output</button>
+        </div>
+      </div>
+
+      <div style="padding:20px;display:flex;flex-direction:column;gap:17px">
+        <div>
+          <label class="lbl" for="e-left" style="display:block;margin-bottom:7px">Left side</label>
+          <div style="display:flex;gap:8px;align-items:center;border:1px solid rgba(0,117,97,.3);border-radius:11px;padding:9px 11px;background:rgba(0,117,97,.07)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#06695a" stroke-width="2.2" style="flex:0 0 13px" aria-hidden="true"><path d="M8 4l-4 8 4 8M16 4l4 8-4 8"/></svg>
+            <input id="e-left" style="border:0;outline:0;font-size:12.5px;font-family:ui-monospace,monospace;width:100%;background:transparent;color:#004f42" value="{{ item.properties.tier }}">
+          </div>
+          <p style="margin:6px 0 0;font-size:11px;color:#5f7681">Resolves to <strong style="color:#10242e">"gold"</strong> for the sample item.</p>
+        </div>
+        <div>
+          <label class="lbl" for="e-op" style="display:block;margin-bottom:7px">Comparison</label>
+          <select id="e-op" class="fld"><option>equals</option><option>does not equal</option><option>contains</option><option>is empty</option></select>
+        </div>
+        <div>
+          <label class="lbl" for="e-right" style="display:block;margin-bottom:7px">Right side</label>
+          <input id="e-right" class="fld" value="gold">
+        </div>
+        <div>
+          <label class="lbl" for="e-mode" style="display:block;margin-bottom:7px">When several items arrive</label>
+          <select id="e-mode" class="fld"><option>Evaluate each item separately</option><option>All items must match</option><option>Any item may match</option></select>
+          <p style="margin:6px 0 0;font-size:11px;color:#5f7681;line-height:1.5">24 items came in from step 1. Each is routed on its own value.</p>
+        </div>
+
+        <div style="padding:14px;border-radius:15px;background:linear-gradient(135deg,rgba(0,145,122,.11),rgba(99,120,230,.08));border:1px solid rgba(0,117,97,.18)">
+          <p class="lbl" style="margin:0 0 9px">Preview on sample data</p>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;color:#2f4650;padding:5px 0"><span>TRUE branch</span><strong style="font-weight:650">6 items</strong></div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;color:#2f4650;padding:5px 0;border-top:1px solid rgba(23,43,53,.07)"><span>FALSE branch</span><strong style="font-weight:650">18 items</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -24,3 +24,16 @@ out/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# brainstorming visual companion
+.superpowers/
+
+# Database backups written by scripts/backup.sh
+backups/
+
+# Object storage, filesystem backend (development)
+.storage/
+backend/.storage/
+
+# ui-design bundle (regenerable from the html/ and pdf/ files beside it)
+ui-design/fnF-UI-design.zip

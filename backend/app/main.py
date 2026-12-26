@@ -8,8 +8,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pwdlib import PasswordHash
 from pydantic import Field, SecretStr
-from redis import Redis
-from sqlalchemy import delete, insert, select, text, update
+from sqlalchemy import delete, insert, select, update
 from sqlalchemy.exc import IntegrityError
 
 from app.ai.drafts import draft, sample
@@ -18,11 +17,18 @@ from app.config import settings
 from app.db import engine, flows, runs, sessions, users, versions
 from app.engine.run import execute
 from app.engine.schema import Graph, Model, Value
+from app.health import check_components
 from app.integrations.registry import NODE_CATALOG
+from app.observability import RequestContextMiddleware, configure_logging
 from app.workspaces import EditableProject, Project, provision
 from app.workspaces import router as workspace_router
 
+# Before the application object, so that anything logged during startup is
+# already rendered in the configured format.
+configure_logging()
+
 app = FastAPI(title="fnF developer API", version="0.1.0")
+app.add_middleware(RequestContextMiddleware)
 app.include_router(workspace_router)
 hasher = PasswordHash.recommended()
 
@@ -62,12 +68,20 @@ async def invalid(request: Request, exc: RequestValidationError):
 
 
 @app.get("/health")
-def health():
-    with engine.connect() as db:
-        db.execute(text("SELECT 1"))
-    if settings.redis_url:
-        Redis.from_url(settings.redis_url, socket_connect_timeout=2).ping()
-    return {"ok": True, "runtime": settings.runtime}
+async def health(response: Response):
+    """Report each dependency separately.
+
+    The pilot's version raised on the first failure, so a Redis outage and a
+    database outage were indistinguishable from the outside, and a deploy script
+    had nothing to gate on but a 500. Each component is now probed
+    independently and named in the response. The overall `ok` covers only the
+    components this process cannot work without, so a degraded optional
+    dependency is visible without failing the container's healthcheck.
+    """
+    report = await check_components()
+    if not report["ok"]:
+        response.status_code = 503
+    return report
 
 
 @app.post("/auth/{action}")
@@ -340,8 +354,11 @@ def history(project: Project):
     with engine.connect() as db:
         rows = db.execute(
             select(runs, versions.c.revision, versions.c.flow)
-            .select_from(runs.join(versions, runs.c.version == versions.c.id)
-                         .join(flows, flows.c.id == versions.c.flow))
+            .select_from(
+                runs.join(versions, runs.c.version == versions.c.id).join(
+                    flows, flows.c.id == versions.c.flow
+                )
+            )
             .where(flows.c.project_id == project["id"])
             .order_by(runs.c.created.desc())
             .limit(25)

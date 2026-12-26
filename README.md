@@ -99,7 +99,8 @@ Playwright starts both services, uses backend/e2e.db and exercises both branches
 | backend/migrations, tests | Alembic schema and Python regression tests |
 | contracts, examples | Generated OpenAPI, graph schema, lead graph and sample input |
 | docs, scripts | Engineering guides, backlog and hour checker |
-| infra, compose.yaml | PostgreSQL with pgvector, Redis and Temporal development stack |
+| infra, compose.yaml | Local, staging and production stacks: PostgreSQL with pgvector, Redis, persisted Temporal, egress proxy, Caddy ingress and the disabled code runner. See [infra/README.md](infra/README.md) |
+| scripts | Deploy, backup and environment-contract checks |
 | .github | CI, issue templates and PR checklist |
 
 ## Common setup problems
