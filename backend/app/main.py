@@ -35,6 +35,7 @@ hasher = PasswordHash.recommended()
 
 class Login(Model):
     username: str = Field(pattern=r"^[a-zA-Z0-9_-]{3,40}$")
+    email: str | None = None
     password: SecretStr = Field(min_length=10, max_length=128)
 
 
@@ -93,7 +94,12 @@ def login(action: str, body: Login, response: Response):
             uid = str(uuid4())
             try:
                 db.execute(
-                    insert(users).values(id=uid, username=username, password=hasher.hash(password))
+                    insert(users).values(
+                        id=uid,
+                        username=username,
+                        email=body.email,
+                        password=hasher.hash(password),
+                    )
                 )
             except IntegrityError:
                 raise HTTPException(409, "Username already in use")

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09 · Mapping, expressions, validation</title>
+<style>
+
+body{margin:0;font-family:ui-sans-serif,system-ui,Arial,sans-serif}
+a{color:#00705e}a:hover{color:#004f42}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5f7681}
+.btn{font-size:13px;font-weight:650;padding:9px 14px;border-radius:12px;border:1px solid rgba(23,43,53,.11);background:rgba(255,255,255,.78);color:#415862;font-family:inherit;white-space:nowrap}
+.pri{background:linear-gradient(180deg,#00917a,#00705e);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:0 7px 20px rgba(0,117,97,.34),inset 0 1px 0 rgba(255,255,255,.36)}
+.g{background:rgba(255,255,255,.60);backdrop-filter:blur(24px) saturate(168%);-webkit-backdrop-filter:blur(24px) saturate(168%);border:1px solid rgba(255,255,255,.82);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 14px 36px rgba(22,56,70,.09);overflow:hidden}
+.mono{font-family:ui-monospace,monospace;font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:9px;background:rgba(0,117,97,.11);border:1px solid rgba(0,117,97,.22);color:#04594a;font-family:ui-monospace,monospace;font-size:11.5px}
+.src{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:10px;font-size:12.5px;color:#2f4650;cursor:grab}
+.src:nth-child(odd){background:rgba(255,255,255,.46)}
+.mr{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid rgba(23,43,53,.06)}
+.vi{display:flex;gap:11px;padding:13px 16px;border-bottom:1px solid rgba(23,43,53,.06);align-items:flex-start}
+
+</style>
+</head>
+<body>
+<div style="width:1280px;height:900px;box-sizing:border-box;padding:26px 28px;color:#10242e;display:flex;flex-direction:column;gap:18px;background:radial-gradient(860px 600px at 3% -8%, #b6efdd 0%, rgba(182,239,221,0) 58%), radial-gradient(740px 540px at 99% 6%, #c4dbff 0%, rgba(196,219,255,0) 60%), radial-gradient(820px 680px at 76% 106%, #ded4ff 0%, rgba(222,212,255,0) 56%), linear-gradient(170deg,#f3f8f9,#ecf2f5)">
+
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <div>
+      <h1 style="margin:0 0 6px;font-size:28px;letter-spacing:-1px;font-weight:700">Map the fields</h1>
+      <p style="margin:0;font-size:13.5px;color:#4d646d">Append to sheet · step 4 · 24 items waiting from "Tier is gold?"</p>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn">Re-run step</button>
+      <button class="btn pri">Apply mapping</button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;flex:1;min-height:0">
+
+    <div class="g" style="display:flex;flex-direction:column">
+      <div style="padding:15px 16px;border-bottom:1px solid rgba(23,43,53,.07)">
+        <p class="lbl" style="margin:0 0 4px">Available from earlier steps</p>
+        <p style="margin:0;font-size:11.5px;color:#5f7681">Drag a field onto a column</p>
+      </div>
+      <div style="padding:10px;overflow:auto;flex:1;min-height:0">
+        <p class="lbl" style="margin:4px 0 7px 6px;font-size:10px">1 · New lead webhook</p>
+        <div class="src"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5f7681" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>email</div>
+        <div class="src"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5f7681" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>full_name</div>
+        <div class="src"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5f7681" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>company</div>
+        <div class="src"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5f7681" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>properties.tier</div>
+        <div class="src"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5f7681" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>properties.source</div>
+        <div class="src"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5f7681" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>created_at</div>
+        <p class="lbl" style="margin:14px 0 7px 6px;font-size:10px">3 · Score lead with AI</p>
+        <div class="src"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5f7681" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>score</div>
+        <div class="src"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5f7681" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>reasoning</div>
+        <p class="lbl" style="margin:14px 0 7px 6px;font-size:10px">Run context</p>
+        <div class="src"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5f7681" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>run.started_at</div>
+        <div class="src"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5f7681" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>run.id</div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:18px;min-height:0">
+
+      <div class="g" style="flex:1;min-height:0;display:flex;flex-direction:column">
+        <div style="padding:15px 18px;border-bottom:1px solid rgba(23,43,53,.07);display:flex;align-items:center;justify-content:space-between">
+          <h2 style="margin:0;font-size:15px;font-weight:650">Sheet columns</h2>
+          <span style="font-size:11.5px;color:#5f7681">4 of 5 mapped</span>
+        </div>
+        <div style="overflow:auto;flex:1;min-height:0">
+          <div class="mr"><span class="mono" style="color:#4d646d">Email</span>
+            <div style="display:flex;align-items:center;gap:9px"><span class="chip">{{ item.email }}</span><span style="font-size:11.5px;color:#5f7681">&#8594; priya@northwind.example</span></div></div>
+          <div class="mr"><span class="mono" style="color:#4d646d">Name</span>
+            <div style="display:flex;align-items:center;gap:9px"><span class="chip">{{ item.full_name }}</span><span style="font-size:11.5px;color:#5f7681">&#8594; Priya Shah</span></div></div>
+          <div class="mr"><span class="mono" style="color:#4d646d">Company</span>
+            <div style="display:flex;align-items:center;gap:9px"><span class="chip">{{ item.company }}</span><span style="font-size:11.5px;color:#5f7681">&#8594; Northwind Ltd</span></div></div>
+          <div class="mr" style="background:rgba(180,56,42,.055)"><span class="mono" style="color:#9d3022;font-weight:650">Score</span>
+            <div><div style="display:flex;align-items:center;gap:9px"><span style="padding:5px 10px;border-radius:9px;border:1px dashed rgba(180,56,42,.45);color:#9d3022;font-size:11.5px;background:rgba(180,56,42,.07)">Not mapped</span><button class="btn" style="padding:6px 11px;font-size:11.5px">Use step 3 · score</button></div>
+            <p style="margin:7px 0 0;font-size:11px;color:#9d3022">An unmapped column writes an empty cell on every one of the 24 items.</p></div></div>
+          <div class="mr" style="border-bottom:0"><span class="mono" style="color:#4d646d">Logged at</span>
+            <div style="display:flex;align-items:center;gap:9px"><span class="chip">{{ date(run.started_at) }}</span><span style="font-size:11.5px;color:#5f7681">&#8594; 25 Dec 2026 18:04</span></div></div>
+        </div>
+        <div style="padding:14px 18px;border-top:1px solid rgba(23,43,53,.07);background:rgba(23,43,53,.03)">
+          <p class="lbl" style="margin:0 0 8px">Expression editor · Logged at</p>
+          <div style="display:flex;gap:9px;align-items:center;border:1px solid rgba(0,117,97,.3);border-radius:12px;padding:10px 12px;background:rgba(0,117,97,.06)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06695a" stroke-width="2.2" style="flex:0 0 14px" aria-hidden="true"><path d="M8 4l-4 8 4 8M16 4l4 8-4 8"/></svg>
+            <input class="mono" style="border:0;outline:0;width:100%;background:transparent;color:#04594a" value="{{ date(run.started_at).format("DD MMM YYYY HH:mm") }}" aria-label="Expression for Logged at">
+          </div>
+          <p style="margin:8px 0 0;font-size:11.5px;color:#5f7681">Evaluates to <strong style="color:#10242e">25 Dec 2026 18:04</strong> on the sample item. Functions available: date, string, number, json, run.</p>
+        </div>
+      </div>
+
+      <div class="g" style="flex:0 0 auto">
+        <div style="padding:15px 18px;border-bottom:1px solid rgba(23,43,53,.07);display:flex;align-items:center;justify-content:space-between">
+          <h2 style="margin:0;font-size:15px;font-weight:650">Validation</h2>
+          <span style="font-size:11.5px;color:#5f7681">Runs on every save · blocks publishing</span>
+        </div>
+        <div class="vi">
+          <span style="display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:rgba(180,56,42,.14);color:#9d3022;flex:0 0 26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <div style="flex:1"><strong style="font-size:13px;font-weight:650">Step 4 · column "Score" is not mapped</strong>
+          <p style="margin:3px 0 0;font-size:11.5px;color:#4d646d">Map it, or remove the column from the sheet target.</p></div>
+          <button class="btn" style="padding:6px 11px;font-size:11.5px">Go to step</button>
+        </div>
+        <div class="vi">
+          <span style="display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:rgba(180,56,42,.14);color:#9d3022;flex:0 0 26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <div style="flex:1"><strong style="font-size:13px;font-weight:650">Step 6 · no connection selected</strong>
+          <p style="margin:3px 0 0;font-size:11.5px;color:#4d646d">"Owner sign-off" needs a Slack connection to notify the approver.</p></div>
+          <button class="btn" style="padding:6px 11px;font-size:11.5px">Go to step</button>
+        </div>
+        <div class="vi" style="border-bottom:0">
+          <span style="display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:rgba(154,100,22,.15);color:#86560f;flex:0 0 26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 4.9L2.4 19a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 4.9a2 2 0 00-3.4 0z"/></svg></span>
+          <div style="flex:1"><strong style="font-size:13px;font-weight:650">Step 5 · loop has no bound</strong>
+          <p style="margin:3px 0 0;font-size:11.5px;color:#4d646d">A warning, not a blocker. Without a maximum, a long input list can run for hours.</p></div>
+          <button class="btn" style="padding:6px 11px;font-size:11.5px">Set a bound</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

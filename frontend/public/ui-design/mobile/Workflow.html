@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M07 · Workflow (read-only) + sheet</title>
+<style>
+
+body{margin:0;font-family:ui-sans-serif,system-ui,Arial,sans-serif}
+a{color:#00705e}a:hover{color:#004f42}
+.lbl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#5f7681;margin:0 0 9px}
+.g{background:rgba(255,255,255,.62);backdrop-filter:blur(22px) saturate(168%);-webkit-backdrop-filter:blur(22px) saturate(168%);border:1px solid rgba(255,255,255,.84);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 10px 26px rgba(22,56,70,.08);overflow:hidden}
+.btn{font-size:14px;font-weight:650;min-height:44px;padding:0 16px;border-radius:13px;border:1px solid rgba(23,43,53,.11);background:rgba(255,255,255,.8);color:#415862;font-family:inherit;white-space:nowrap}
+.pri{background:linear-gradient(180deg,#00917a,#00705e);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:0 7px 20px rgba(0,117,97,.34),inset 0 1px 0 rgba(255,255,255,.36)}
+.pill{font-size:11px;font-weight:650;padding:5px 10px;border-radius:20px;display:inline-block;white-space:nowrap}
+.fld{border:1px solid rgba(23,43,53,.12);border-radius:13px;padding:0 13px;min-height:46px;font-size:14px;font-family:inherit;color:#10242e;background:rgba(255,255,255,.86);width:100%;box-sizing:border-box}
+.bar{display:flex;border-top:1px solid rgba(23,43,53,.08);background:rgba(255,255,255,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.tab{flex:1;padding:9px 0 11px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:650;color:#5f7681;border:0;background:transparent;font-family:inherit;min-height:44px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px 12px}
+.ic{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;border:1px solid rgba(23,43,53,.1);background:rgba(255,255,255,.76);color:#415862;flex:0 0 44px}
+.card{padding:13px 14px;border-bottom:1px solid rgba(23,43,53,.06)}
+.card:last-child{border-bottom:0}
+.sh{background:rgba(255,255,255,.76);backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);border:1px solid rgba(255,255,255,.88);border-radius:22px 22px 0 0;box-shadow:0 -10px 34px rgba(22,56,70,.14),inset 0 1px 0 rgba(255,255,255,.96)}
+.mesh{background:radial-gradient(420px 320px at 6% -6%, #b6efdd 0%, rgba(182,239,221,0) 60%),radial-gradient(380px 300px at 100% 10%, #c4dbff 0%, rgba(196,219,255,0) 62%),radial-gradient(420px 380px at 80% 102%, #ded4ff 0%, rgba(222,212,255,0) 58%),linear-gradient(170deg,#f3f8f9,#ecf2f5)}
+
+</style>
+</head>
+<body>
+<div class="mesh" style="width:390px;height:844px;box-sizing:border-box;color:#10242e;display:flex;flex-direction:column;overflow:hidden">
+  <div class="top">
+    <a class="ic" href="Library.html" aria-label="Back" style="text-decoration:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg></a>
+    <div style="flex:1;min-width:0"><strong style="font-size:15px;font-weight:650;display:block">Lead triage</strong><span style="font-size:11px;color:#5f7681">v7 live &#183; read-only here</span></div>
+    <button class="ic" aria-label="More"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button>
+  </div>
+
+  <div style="margin:0 16px 11px;padding:10px 12px;border-radius:14px;background:rgba(49,98,159,.1);border:1px solid rgba(49,98,159,.22);display:flex;gap:9px;align-items:flex-start">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2a568e" stroke-width="2" style="margin-top:1px;flex:0 0 15px" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+    <p style="margin:0;font-size:11.5px;color:#415862;line-height:1.5">You can read the graph and open a step. Rewiring needs a wider screen.</p>
+  </div>
+
+  <div style="flex:1;position:relative;margin:0 16px;border-radius:18px;border:1px solid rgba(255,255,255,.84);overflow:hidden;background-color:rgba(255,255,255,.4);background-image:radial-gradient(rgba(23,43,53,.13) 1px, transparent 1px);background-size:15px 15px">
+    <div style="position:absolute;left:50%;top:18px;transform:translateX(-50%);width:200px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.9);border:1px solid rgba(0,117,97,.3);box-shadow:0 8px 20px rgba(22,56,70,.12)">
+      <span style="display:block;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#06695a;margin-bottom:3px">Trigger</span>
+      <strong style="font-size:12.5px;font-weight:650">Webhook &#183; HubSpot</strong>
+    </div>
+    <svg width="2" height="30" viewBox="0 0 2 30" style="position:absolute;left:50%;top:86px;transform:translateX(-50%)" aria-hidden="true"><path d="M1 0 L1 30" stroke="rgba(23,43,53,.26)" stroke-width="2"/></svg>
+    <div style="position:absolute;left:50%;top:116px;transform:translateX(-50%);width:200px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 20px rgba(22,56,70,.1)">
+      <span style="display:block;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5f7681;margin-bottom:3px">Logic</span>
+      <strong style="font-size:12.5px;font-weight:650">Deduplicate by email</strong>
+    </div>
+    <svg width="2" height="30" viewBox="0 0 2 30" style="position:absolute;left:50%;top:184px;transform:translateX(-50%)" aria-hidden="true"><path d="M1 0 L1 30" stroke="rgba(23,43,53,.26)" stroke-width="2"/></svg>
+    <div style="position:absolute;left:50%;top:214px;transform:translateX(-50%);width:210px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.94);border:2px solid #00917a;box-shadow:0 10px 26px rgba(0,117,97,.22)">
+      <span style="display:block;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5a44a8;margin-bottom:3px">AI</span>
+      <strong style="font-size:12.5px;font-weight:650">Score the lead</strong>
+      <span style="display:block;font-size:10.5px;color:#5f7681;margin-top:2px">Selected &#183; tap for details</span>
+    </div>
+    <svg width="2" height="28" viewBox="0 0 2 28" style="position:absolute;left:50%;top:296px;transform:translateX(-50%)" aria-hidden="true"><path d="M1 0 L1 28" stroke="rgba(23,43,53,.26)" stroke-width="2"/></svg>
+    <div style="position:absolute;left:50%;top:324px;transform:translateX(-50%);width:200px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 20px rgba(22,56,70,.1);opacity:.78">
+      <span style="display:block;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5f7681;margin-bottom:3px">Branch</span>
+      <strong style="font-size:12.5px;font-weight:650">Score &#8805; 70?</strong>
+    </div>
+    <div style="position:absolute;right:11px;bottom:11px;display:flex;flex-direction:column;gap:7px">
+      <button class="ic" aria-label="Zoom in" style="width:40px;height:40px;flex:0 0 40px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+      <button class="ic" aria-label="Zoom out" style="width:40px;height:40px;flex:0 0 40px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+    </div>
+  </div>
+
+  <div class="sh" style="margin-top:12px;padding:0 16px 16px">
+    <div style="display:grid;place-items:center;padding:9px 0 7px"><span style="display:block;width:38px;height:4px;border-radius:4px;background:rgba(23,43,53,.2)"></span></div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+      <strong style="font-size:14.5px;font-weight:650;flex:1">Score the lead</strong>
+      <span class="pill" style="background:rgba(98,73,190,.13);color:#5a44a8;border:1px solid rgba(98,73,190,.24)">AI step</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:7px;font-size:12.5px">
+      <div style="display:flex;justify-content:space-between"><span style="color:#5f7681">Model</span><span style="font-family:ui-monospace,monospace;font-size:11.5px">claude-sonnet</span></div>
+      <div style="display:flex;justify-content:space-between"><span style="color:#5f7681">Timeout</span><span>30 s</span></div>
+      <div style="display:flex;justify-content:space-between"><span style="color:#5f7681">On failure</span><span>Retry 3&#215;, then park</span></div>
+      <div style="display:flex;justify-content:space-between"><span style="color:#5f7681">Last 24 h</span><span style="color:#04594a">412 runs, 0 errors</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
