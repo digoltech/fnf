@@ -111,6 +111,7 @@ export interface Invite {
 export interface Login {
   /** @pattern ^[a-zA-Z0-9_-]{3,40}$ */
   username: string;
+  email?: string | null;
   /**
      * @minLength 10
      * @maxLength 128
