@@ -1,15 +1,14 @@
 "use client";
 
-import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ReactFlowProvider } from "@xyflow/react";
 import {
-  Activity, AlertCircle, ArrowRight, BarChart3, Bell, CheckCircle2, ChevronDown, Copy,
-  Database, FileJson, Home, ListChecks, LogOut, Plus, Plug, RefreshCw, Search,
-  Settings, Sparkles, Workflow, Archive, Mail, PanelLeft, Zap, Clock,
+  Activity, AlertCircle, BarChart3, Bell, CheckCircle2, ChevronDown,
+  Database, Home, ListChecks, LogOut, Plug, RefreshCw, Search,
+  Settings, Sparkles, Workflow, Mail, PanelLeft, Zap, Clock,
 } from "lucide-react";
 import type { User } from "@/app/page";
-import type { Graph } from "@/lib/api";
 import { api, type Run, type Saved } from "@/lib/studio";
 import { Button } from "./ui/button";
 import { ThemeToggle } from "./theme-toggle";
@@ -31,7 +30,7 @@ type EditorSource = { source: "blank" | "sample" | "saved"; flowId?: string };
 
 const navigation = [
   { id: "home", label: "Home", icon: Home },
-  { id: "workflows", label: "Workflows", icon: Workflow },
+  { id: "workflows", label: "Workflow", icon: Workflow },
   { id: "runs", label: "Runs", icon: Activity },
   { id: "tasks", label: "Tasks", icon: ListChecks, badge: "3" },
   { id: "integrations", label: "Integrations", icon: Plug },
@@ -59,8 +58,23 @@ export default function WorkspaceApp({ user }: { user: User }) {
   const inviteQuery = useQuery({ queryKey: ["incoming-invitations"], queryFn: () => api<Invitation[]>("/v1/invitations") });
   const [workspaceId, setWorkspaceId] = useState("");
   const [projectId, setProjectId] = useState("");
-  const [section, setSection] = useState<Section>("home");
-  const [editor, setEditor] = useState<EditorSource>({ source: "blank" });
+  const [section, setSection] = useState<Section>(() => {
+    if (typeof window === "undefined") return "home";
+    return (sessionStorage.getItem("fnf:section") as Section) || "home";
+  });
+  const [editor, setEditor] = useState<EditorSource>(() => {
+    if (typeof window === "undefined") return { source: "blank" };
+    try {
+      const raw = sessionStorage.getItem("fnf:editor");
+      return raw ? (JSON.parse(raw) as EditorSource) : { source: "blank" };
+    } catch {
+      return { source: "blank" };
+    }
+  });
+  useEffect(() => {
+    sessionStorage.setItem("fnf:section", section);
+    sessionStorage.setItem("fnf:editor", JSON.stringify(editor));
+  }, [section, editor]);
   const [sidebar, setSidebar] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -72,7 +86,18 @@ export default function WorkspaceApp({ user }: { user: User }) {
   const flows = useQuery({ queryKey: ["flows", activeId], enabled: !!activeId, queryFn: () => api<Saved[]>("/flows", undefined, "GET", activeId) });
   const runs = useQuery({ queryKey: ["runs", activeId], enabled: !!activeId, queryFn: () => api<Run[]>("/runs", undefined, "GET", activeId) });
 
-  function navigate(next: Section) { setSection(next); setSidebar(false); setError(""); }
+  function navigate(next: Section) {
+    if (next === "workflows") {
+      setEditor({ source: "blank" });
+      setSection("editor");
+      setSidebar(false);
+      setError("");
+      return;
+    }
+    setSection(next);
+    setSidebar(false);
+    setError("");
+  }
   function selectWorkspace(id: string) { setWorkspaceId(id); setProjectId(""); navigate("home"); }
   function openEditor(source: EditorSource) { setEditor(source); navigate("editor"); }
   async function action(fn: () => Promise<void>) {
@@ -128,9 +153,9 @@ export default function WorkspaceApp({ user }: { user: User }) {
       </div>
     </div>
     <div className="product-content">
-      <div className="product-topbar"><button className="mobile-menu" aria-label="Toggle navigation" onClick={() => setSidebar(!sidebar)}><PanelLeft size={21} /></button><div className="breadcrumbs"><span>{workspace.name}</span><span>/</span><strong>{project.name}</strong><span className="breadcrumb-divider">/</span><span>{section === "editor" ? "Editor" : navigation.find((item) => item.id === section)?.label ?? "Settings"}</span></div><div className="top-actions"><div className="topbar-search"><Search size={14} /><input aria-label="Quick search" placeholder="Search" onKeyDown={(e) => { if (e.key === "Enter") navigate("workflows"); }} /></div><button type="button" className="icon-btn" aria-label="Notifications" onClick={() => navigate("tasks")}><Bell size={16} /></button>{(inviteQuery.data?.length ?? 0) > 0 && <Button onClick={() => navigate("settings")}><Mail size={16} />{inviteQuery.data?.length} invitation{inviteQuery.data?.length === 1 ? "" : "s"}</Button>}<ThemeToggle /><span className="role-pill">{workspace.role}</span></div></div>
+      <div className="product-topbar"><button className="mobile-menu" aria-label="Toggle navigation" onClick={() => setSidebar(!sidebar)}><PanelLeft size={21} /></button><div className="breadcrumbs"><span>{workspace.name}</span><span>/</span><strong>{project.name}</strong><span className="breadcrumb-divider">/</span><span>{section === "editor" ? "Workflow" : navigation.find((item) => item.id === section)?.label ?? "Settings"}</span></div><div className="top-actions"><div className="topbar-search"><Search size={14} /><input aria-label="Quick search" placeholder="Search" onKeyDown={(e) => { if (e.key === "Enter") navigate("workflows"); }} /></div><button type="button" className="icon-btn" aria-label="Notifications" onClick={() => navigate("tasks")}><Bell size={16} /></button>{(inviteQuery.data?.length ?? 0) > 0 && <Button onClick={() => navigate("settings")}><Mail size={16} />{inviteQuery.data?.length} invitation{inviteQuery.data?.length === 1 ? "" : "s"}</Button>}<ThemeToggle /><span className="role-pill">{workspace.role}</span></div></div>
       {error && <p className="global-error" role="alert">{error}</p>}
-      {section === "editor" ? <div className="editor-wrapper"><ReactFlowProvider key={`${project.id}-${editor.source}-${editor.flowId ?? "new"}`}><Studio user={user} projectId={project.id} readOnly={!canEdit} source={editor.source} flowId={editor.flowId} onClose={() => { navigate("workflows"); void refresh(); }} onOpenTriggers={() => navigate("triggers")} /></ReactFlowProvider></div> : <div className="page-content">
+      {section === "editor" ? <div className="editor-wrapper"><ReactFlowProvider key={`${project.id}-${editor.source}-${editor.flowId ?? "new"}`}><Studio user={user} projectId={project.id} readOnly={!canEdit} source={editor.source} flowId={editor.flowId} onClose={() => { navigate("home"); void refresh(); }} onOpenTriggers={() => navigate("triggers")} onOpenAi={() => navigate("ai")} /></ReactFlowProvider></div> : <div className="page-content">
         {section === "home" && <>
           <SectionTitle title={`Good morning, ${user.username}`} description={`${project.name} · ${flows.data?.length ?? 0} workflows · ${runs.data?.length ?? 0} recorded runs`} action={canEdit && <div className="button-group"><Button onClick={() => navigate("ai")}>Import from n8n</Button><Button className="primary" onClick={() => openEditor({ source: "blank" })}>New workflow</Button></div>} />
           <div className="overview-grid overview-grid-4 home-metrics">
@@ -168,7 +193,6 @@ export default function WorkspaceApp({ user }: { user: User }) {
             </div>
           </div>
         </>}
-        {section === "workflows" && <WorkflowLibrary items={flows.data ?? []} loading={flows.isPending} error={flows.error?.message} canEdit={canEdit} projectId={project.id} open={openEditor} refresh={refresh} />}
         {section === "triggers" && <TriggersScreen />}
         {section === "runs" && <RunHistory items={runs.data ?? []} loading={runs.isPending} error={runs.error?.message} workflows={flows.data ?? []} />}
         {section === "tasks" && <TasksScreen onOpenRuns={() => navigate("runs")} />}
@@ -182,18 +206,6 @@ export default function WorkspaceApp({ user }: { user: User }) {
     </div>
     {dialog && <div className="modal-overlay" onClick={() => !busy && setDialog(null)}><div className="app-modal" role="dialog" aria-modal="true" aria-labelledby="dialog-title" onClick={(event) => event.stopPropagation()}><form onSubmit={createResource}><h2 id="dialog-title">Create {dialog}</h2><p>{dialog === "workspace" ? "A workspace has its own members and projects." : "Add a project in this workspace."}</p><label>Name<input autoFocus required maxLength={100} value={name} onChange={(event) => setName(event.target.value)} /></label>{error && <p role="alert">{error}</p>}<div className="modal-actions"><Button type="button" onClick={() => setDialog(null)}>Cancel</Button><Button className="primary" disabled={busy}>{busy ? "Creating…" : "Create"}</Button></div></form></div></div>}
   </div>;
-}
-
-function WorkflowLibrary({ items, loading, error, canEdit, projectId, open, refresh }: { items: Saved[]; loading: boolean; error?: string; canEdit: boolean; projectId: string; open: (source: EditorSource) => void; refresh: () => Promise<unknown> }) {
-  const [search, setSearch] = useState("");
-  const [failure, setFailure] = useState("");
-  const [busy, setBusy] = useState(false);
-  const file = useRef<HTMLInputElement>(null);
-  const visible = items.filter((item) => item.graph.name.toLowerCase().includes(search.toLowerCase()));
-  async function mutate(fn: () => Promise<void>) { setBusy(true); setFailure(""); try { await fn(); await refresh(); } catch (err) { setFailure((err as Error).message); } finally { setBusy(false); } }
-  return <><SectionTitle title="Workflows" description="Create and manage drafts in this project." action={canEdit && <div className="button-group"><Button disabled={busy} onClick={() => file.current?.click()}><FileJson size={16} /> Import JSON</Button><Button className="primary" onClick={() => open({ source: "blank" })}><Plus size={17} /> New workflow</Button></div>} />
-    <input ref={file} type="file" accept="application/json,.json" hidden onChange={(event) => { const selected = event.target.files?.[0]; if (selected) void mutate(async () => { const graph = JSON.parse(await selected.text()) as Graph; const created = await api<Saved>("/flows", graph, "POST", projectId); await refresh(); open({ source: "saved", flowId: created.id }); }); event.target.value = ""; }} />
-    <div className="content-card"><div className="list-toolbar"><div className="search-field"><Search size={17} /><input aria-label="Search workflows" placeholder="Search workflows" value={search} onChange={(e) => setSearch(e.target.value)} /></div><span>{visible.length} workflow{visible.length === 1 ? "" : "s"}</span></div>{(error || failure) && <p role="alert">{error || failure}</p>}{loading ? <p className="p-5">Loading…</p> : visible.length ? <div className="table-scroll"><table className="app-table"><thead><tr><th>Workflow name</th><th>Steps</th><th>Revision</th><th>Actions</th></tr></thead><tbody>{visible.map((item) => <tr key={item.id}><td><button className="table-name" onClick={() => open({ source: "saved", flowId: item.id })}><span className="row-icon"><Workflow size={18} /></span>{item.graph.name}</button></td><td>{item.graph.nodes.length}</td><td>v{item.revision}</td><td><div className="button-group"><Button size="sm" onClick={() => open({ source: "saved", flowId: item.id })}>Open</Button>{canEdit && <><Button size="sm" disabled={busy} aria-label={`Duplicate ${item.graph.name}`} onClick={() => mutate(async () => { await api(`/flows/${item.id}/duplicate`, {}, "POST", projectId); })}><Copy size={15} /></Button><Button size="sm" disabled={busy} aria-label={`Archive ${item.graph.name}`} onClick={() => { if (confirm(`Archive "${item.graph.name}"? Its execution history will remain available.`)) void mutate(async () => { await api(`/flows/${item.id}`, undefined, "DELETE", projectId); }); }}><Archive size={15} /></Button></>}</div></td></tr>)}</tbody></table></div> : <Empty title={search ? "No matching workflows" : "No workflows yet"} detail={search ? "Try a different name." : "Create a workflow, import JSON or start with a sample."} action={canEdit && !search && <Button onClick={() => open({ source: "sample" })}>Open lead example</Button>} />}</div></>;
 }
 
 function TriggersScreen() {
