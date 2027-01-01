@@ -1348,6 +1348,17 @@
             "pattern": "^[a-zA-Z0-9_-]{3,40}$",
             "title": "Username"
           },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
           "password": {
             "type": "string",
             "maxLength": 128,
