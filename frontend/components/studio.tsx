@@ -466,7 +466,7 @@ function Editor({
                   Try “high” or “low” for priority. Publishing saves a version.
                   Notifications are simulated.
                 </p>
-                {result && panel === "Input" && (
+                {result && (panel === "Input" || panel === "Test") && (
                   <>
                     <h2>{simulation ? "Simulation snapshot" : "Run snapshot"}</h2>
                     {result.steps.map((s) => (
