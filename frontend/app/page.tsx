@@ -25,7 +25,9 @@ function Workspace() {
     [onboarding, setOnboarding] = useState(false),
     [organisation, setOrganisation] = useState("Acme Ops"),
     [workspaceName, setWorkspaceName] = useState("Growth"),
-    [region, setRegion] = useState("Asia Pacific (Mumbai)");
+    [region, setRegion] = useState("Asia Pacific (Mumbai)"),
+    [projectName, setProjectName] = useState("Lead operations"),
+    [onboardingStep, setOnboardingStep] = useState<2 | 3>(2);
   if (user.isPending) return <main>Opening workspace…</main>;
   if (user.data)
     return <WorkspaceApp user={user.data} />;
@@ -33,21 +35,23 @@ function Workspace() {
     return (
       <main className="onboarding">
         <div className="onboarding-progress">
-          <div className="product-brand"><span className="brand-mark">f</span><span>fnF</span></div>
+          <div className="product-brand"><img className="brand-mark brand-image" src="/fnf-workflow-mark.png" alt="" /><span>fnF</span></div>
           <div className="onboarding-step complete"><span><Check size={13} /></span>Account</div>
           <i />
-          <div className="onboarding-step active"><span>2</span>Organisation</div>
+          <div className={`onboarding-step ${onboardingStep === 2 ? "active" : "complete"}`}><span>{onboardingStep === 2 ? "2" : <Check size={13} />}</span>Organisation</div>
           <i />
-          <div className="onboarding-step"><span>3</span>First project</div>
+          <div className={`onboarding-step ${onboardingStep === 3 ? "active" : ""}`}><span>3</span>First project</div>
           <i />
           <div className="onboarding-step"><span>4</span>Invite the team</div>
-          <span className="onboarding-count">Step 2 of 4</span>
+          <span className="onboarding-count">Step {onboardingStep} of 4</span>
         </div>
         <div className="onboarding-layout">
           <section className="onboarding-main">
-            <h1>Name your organisation</h1>
-            <p>An organisation holds your workspaces. Each workspace is a hard boundary — members, connections and run history never cross between them.</p>
-            <div className="onboarding-card">
+            <h1>{onboardingStep === 2 ? "Name your organisation" : "Create your first project"}</h1>
+            <p>{onboardingStep === 2
+              ? "An organisation holds your workspaces. Each workspace is a hard boundary — members, connections and run history never cross between them."
+              : "A project keeps related workflows, connections and deployments together inside your workspace."}</p>
+            {onboardingStep === 2 ? <div className="onboarding-card">
               <label>Organisation name<input value={organisation} onChange={(e) => setOrganisation(e.target.value)} /></label>
               <label>Workspace<input value={workspaceName} onChange={(e) => setWorkspaceName(e.target.value)} /></label>
               <p className="field-hint">You can add more workspaces later. Most teams start with one.</p>
@@ -58,21 +62,45 @@ function Workspace() {
                   try {
                     const workspaces = await api<Array<{ id: string }>>("/v1/workspaces");
                     if (workspaces[0]) await api(`/v1/workspaces/${workspaces[0].id}`, { name: workspaceName }, "PATCH");
-                    await user.refetch();
-                    setOnboarding(false);
+                    setOnboardingStep(3);
                   } catch (err) { setError((err as Error).message); }
                 }}>Continue</Button>
                 <Button onClick={() => setOnboarding(false)}>Back</Button>
               </div>
               {error && <p role="alert">{error}</p>}
-            </div>
+            </div> : <div className="onboarding-card">
+              <label>Project name<input value={projectName} onChange={(e) => setProjectName(e.target.value)} maxLength={100} /></label>
+              <p className="field-hint">You can add more projects to this workspace at any time.</p>
+              <div className="onboarding-actions">
+                <Button className="primary" disabled={!projectName.trim()} onClick={async () => {
+                  try {
+                    const workspaces = await api<Array<{ id: string; projects?: Array<{ id: string; name: string }> }>>("/v1/workspaces");
+                    if (!workspaces[0]) throw new Error("No workspace is available for this project.");
+                    const firstProject = workspaces[0].projects?.[0];
+                    if (firstProject) {
+                      await api(`/v1/workspaces/${workspaces[0].id}/projects/${firstProject.id}`, { name: projectName.trim() }, "PATCH");
+                    } else {
+                      await api(`/v1/workspaces/${workspaces[0].id}/projects`, { name: projectName.trim() });
+                    }
+                    await user.refetch();
+                    setOnboarding(false);
+                  } catch (err) { setError((err as Error).message); }
+                }}>Create project</Button>
+                <Button onClick={() => { setError(""); setOnboardingStep(2); }}>Back</Button>
+              </div>
+              {error && <p role="alert">{error}</p>}
+            </div>}
             <div className="onboarding-next">
               <p className="onboarding-label">What happens next</p>
-              {[
+              {(onboardingStep === 2 ? [
                 ["Create your first project", "A project scopes workflows, connections and deployments."],
                 ["Invite the people who will build", "Owner, admin, editor, operator and viewer roles."],
                 ["Build your first automation", "From a template, the assistant, or an n8n import."],
-              ].map(([title, detail], index) => <div className="onboarding-next-row" key={title}><span>{index + 1}</span><div><strong>{title}</strong><p>{detail}</p></div></div>)}
+              ] : [
+                ["Invite the people who will build", "Choose the right roles for your teammates."],
+                ["Connect your apps", "Add the services your workflows need."],
+                ["Build your first automation", "Start from a template, the assistant, or an import."],
+              ]).map(([title, detail], index) => <div className="onboarding-next-row" key={title}><span>{index + 1}</span><div><strong>{title}</strong><p>{detail}</p></div></div>)}
             </div>
           </section>
           <aside className="onboarding-aside">
@@ -80,7 +108,7 @@ function Workspace() {
             <div className="onboarding-preview">
               <div><span>ORGANISATION</span><strong>{organisation || "Acme Ops"}</strong></div>
               <div><span>WORKSPACE</span><strong>{workspaceName || "Growth"}</strong></div>
-              <div><span>PROJECT</span><em>next step</em></div>
+              <div><span>PROJECT</span><em>{onboardingStep === 3 ? projectName || "Lead operations" : "next step"}</em></div>
             </div>
             <div className="onboarding-isolated"><ShieldCheck size={18} /><div><strong>Workspaces are isolated</strong><p>A member of one workspace cannot read another's workflows, use its connections, or see its run history.</p></div></div>
             <p className="onboarding-label">Need help?</p>
