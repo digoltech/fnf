@@ -29,6 +29,25 @@ type Invitation = { id: string; username: string; role: Role; workspace_name?: s
 type Section = "home" | "workflows" | "editor" | "triggers" | "runs" | "tasks" | "integrations" | "ai" | "data" | "business" | "admin" | "billing" | "settings";
 type EditorSource = { source: "blank" | "sample" | "saved"; flowId?: string };
 
+function SidebarPicker({ label, value, items, onChange }: { label: string; value: string; items: { id: string; name: string }[]; onChange: (id: string) => void }) {
+  const selected = items.find((item) => item.id === value) ?? items[0];
+  return <details className="sidebar-picker">
+    <summary aria-label={`${label}: ${selected?.name ?? "Select"}`}>
+      <span>{selected?.name ?? "Select"}</span><ChevronDown size={15} />
+    </summary>
+    <div className="sidebar-picker-menu" role="listbox" aria-label={label}>
+      {items.map((item) => <button
+        key={item.id}
+        type="button"
+        role="option"
+        aria-selected={item.id === selected?.id}
+        className={item.id === selected?.id ? "selected" : ""}
+        onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); onChange(item.id); }}
+      >{item.name}{item.id === selected?.id && <span aria-hidden="true">✓</span>}</button>)}
+    </div>
+  </details>;
+}
+
 const navigation = [
   { id: "home", label: "Home", icon: Home },
   { id: "workflows", label: "Workflows", icon: Workflow },
@@ -108,12 +127,12 @@ export default function WorkspaceApp({ user }: { user: User }) {
   const owner = workspace.role === "owner";
   return <div className="product-shell">
     <div className={`product-sidebar ${sidebar ? "sidebar-open" : ""}`}>
-      <button className="product-brand" onClick={() => navigate("home")}><span className="brand-mark" style={{ fontWeight: 700, fontSize: 18 }}>f</span><span>fnF<span className="brand-subtitle">Workflow automation</span></span></button>
+      <button className="product-brand" onClick={() => navigate("home")}><img className="brand-mark brand-image" src="/fnf-workflow-mark.png" alt="" /><span>fnF<span className="brand-subtitle">Workflow automation</span></span></button>
       <div className="workspace-controls">
         <label htmlFor="active-workspace">Workspace</label>
-        <div className="select-wrap"><select id="active-workspace" value={workspace.id} onChange={(e) => selectWorkspace(e.target.value)}>{workspaceQuery.data?.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select><ChevronDown size={15} /></div>
+        <SidebarPicker label="Workspace" value={workspace.id} items={workspaceQuery.data ?? []} onChange={selectWorkspace} />
         <label htmlFor="active-project">Project</label>
-        <div className="select-wrap"><select id="active-project" value={project.id} onChange={(e) => { setProjectId(e.target.value); navigate("home"); }}>{workspace.projects.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select><ChevronDown size={15} /></div>
+        <SidebarPicker label="Project" value={project.id} items={workspace.projects} onChange={(id) => { setProjectId(id); navigate("home"); }} />
       </div>
       <div className="side-navigation" aria-label="Application navigation">
         {navigation.map((item) => {

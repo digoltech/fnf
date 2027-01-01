@@ -16,17 +16,34 @@ const n8nNodes = [
   { label: "Execute Command", sub: "No equivalent. Arbitrary shell is not available in fnF.", kind: "err", action: "Skip" },
 ];
 
+type ChatMessage = { role: "user" | "assistant"; text: string };
+
 export function AiScreen({ onOpenSample }: { onOpenSample: () => void }) {
-  const [prompt, setPrompt] = useState(defaultPrompt);
   const [followUp, setFollowUp] = useState("");
-  const [drafted, setDrafted] = useState(false);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [isReplying, setIsReplying] = useState(false);
+  const hasSentMessage = messages.length > 0;
+
+  function sendMessage(rawMessage: string) {
+    const message = rawMessage.trim();
+    if (!message || isReplying) return;
+    const isGreeting = /^(hi+|hello+|hey+|good morning|good afternoon|good evening)[!.?\s]*$/i.test(message);
+    const reply = isGreeting
+      ? "Hi! Tell me what workflow you’d like to build, and I’ll help you shape it."
+      : "Got it. I’ve noted your request. Tell me the trigger and actions you need, and I’ll help shape the workflow draft.";
+    setMessages((current) => [...current, { role: "user", text: message }]);
+    setIsReplying(true);
+    window.setTimeout(() => {
+      setMessages((current) => [...current, { role: "assistant", text: reply }]);
+      setIsReplying(false);
+    }, 850);
+  }
 
   function ask(e: React.FormEvent) {
     e.preventDefault();
     if (!followUp.trim()) return;
-    setPrompt(followUp.trim());
+    sendMessage(followUp);
     setFollowUp("");
-    setDrafted(true);
   }
 
   return (
@@ -41,8 +58,8 @@ export function AiScreen({ onOpenSample }: { onOpenSample: () => void }) {
         </div>
       </div>
 
-      <div className="split-2">
-        <div className="content-card">
+      <div className="split-2 ai-assistant-layout">
+        <div className={`content-card ai-assistant-card ${hasSentMessage ? "has-chat-message" : ""}`}>
           <div className="card-heading">
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <span className="brand-mark" style={{ width: 34, height: 34, fontSize: 15 }}>
@@ -56,16 +73,24 @@ export function AiScreen({ onOpenSample }: { onOpenSample: () => void }) {
           </div>
 
           <div className="panel-body">
-            <div className="chat-user">{prompt}</div>
-            <div className="chat-ai">
-              <p>
-                Here is a five-step draft. It uses your existing Typeform, Slack and Sheets
-                connections. The email step is behind an approval gate, as you asked.
-              </p>
-              {drafted && <p style={{ marginTop: 6 }}>Updated the draft with your latest instruction.</p>}
+            <div className="ai-chat-messages" aria-live="polite">
+              {hasSentMessage ? messages.map((message, index) => (
+                <div key={`${message.role}-${index}`} className={message.role === "user" ? "chat-user" : "chat-ai"}>
+                  {message.role === "assistant" ? <p>{message.text}</p> : message.text}
+                </div>
+              )) : <>
+                <div className="chat-user">{defaultPrompt}</div>
+                <div className="chat-ai">
+                <p>
+                  Here is a five-step draft. It uses your existing Typeform, Slack and Sheets
+                  connections. The email step is behind an approval gate, as you asked.
+                </p>
+                </div>
+              </>}
+              {isReplying && <div className="chat-ai typing-indicator" aria-label="AI is typing"><span /><span /><span /></div>}
             </div>
 
-            <div className="draft-steps">
+            {!hasSentMessage && <><div className="draft-steps">
               {[
                 ["1", "Typeform submission", "Webhook trigger · connection found"],
                 ["2", "Score the lead", "AI step · workspace default model"],
@@ -87,8 +112,9 @@ export function AiScreen({ onOpenSample }: { onOpenSample: () => void }) {
               <Button className="primary" onClick={onOpenSample}>
                 Open as a draft <ArrowRight size={15} />
               </Button>
-              <Button onClick={() => setDrafted(true)}>Change the scoring</Button>
+              <Button onClick={() => sendMessage("Change the scoring in this workflow.")}>Change the scoring</Button>
             </div>
+            </>}
 
             <form className="chat-input-form" onSubmit={ask}>
               <input
@@ -96,7 +122,7 @@ export function AiScreen({ onOpenSample }: { onOpenSample: () => void }) {
                 value={followUp}
                 onChange={(e) => setFollowUp(e.target.value)}
               />
-              <Button className="primary" type="submit" aria-label="Send">
+              <Button className="primary" type="submit" aria-label="Send" disabled={isReplying}>
                 <Send size={15} />
               </Button>
             </form>
@@ -113,7 +139,7 @@ export function AiScreen({ onOpenSample }: { onOpenSample: () => void }) {
               <span className="pill-warn">3 need attention</span>
             </div>
 
-            <div className="panel-body">
+            <div className="panel-body ai-import-panel-body">
               <div className="import-stats">
                 <div className="stat-box ok-box"><span>Mapped directly</span><strong>8</strong></div>
                 <div className="stat-box warn-box"><span>Needs a choice</span><strong>2</strong></div>
