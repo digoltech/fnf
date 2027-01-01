@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14 · Triggers</title>
+<style>
+
+body{margin:0;font-family:ui-sans-serif,system-ui,Arial,sans-serif}
+a{color:#00705e}a:hover{color:#004f42}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5f7681}
+.btn{font-size:13px;font-weight:650;padding:9px 14px;border-radius:12px;border:1px solid rgba(23,43,53,.11);background:rgba(255,255,255,.78);color:#415862;font-family:inherit;white-space:nowrap}
+.pri{background:linear-gradient(180deg,#00917a,#00705e);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:0 7px 20px rgba(0,117,97,.34),inset 0 1px 0 rgba(255,255,255,.36)}
+.pill{font-size:11.5px;font-weight:650;padding:5px 11px;border-radius:20px;display:inline-block;white-space:nowrap}
+.g{background:rgba(255,255,255,.60);backdrop-filter:blur(24px) saturate(168%);-webkit-backdrop-filter:blur(24px) saturate(168%);border:1px solid rgba(255,255,255,.82);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 14px 36px rgba(22,56,70,.09);overflow:hidden}
+.fld{border:1px solid rgba(23,43,53,.12);border-radius:12px;padding:10px 12px;font-size:13px;font-family:inherit;color:#10242e;background:rgba(255,255,255,.84);width:100%;box-sizing:border-box}
+.tr{display:flex;gap:13px;padding:14px 18px;border-bottom:1px solid rgba(23,43,53,.06);align-items:center}
+.ti{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;flex:0 0 34px}
+.mono{font-family:ui-monospace,monospace;font-size:11.5px}
+
+</style>
+</head>
+<body>
+<div style="width:1280px;height:900px;box-sizing:border-box;padding:26px 28px;color:#10242e;display:flex;flex-direction:column;gap:18px;background:radial-gradient(860px 600px at 3% -8%, #b6efdd 0%, rgba(182,239,221,0) 58%), radial-gradient(740px 540px at 99% 6%, #c4dbff 0%, rgba(196,219,255,0) 60%), radial-gradient(820px 680px at 76% 106%, #ded4ff 0%, rgba(222,212,255,0) 56%), linear-gradient(170deg,#f3f8f9,#ecf2f5)">
+
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <div>
+      <h1 style="margin:0 0 6px;font-size:28px;letter-spacing:-1px;font-weight:700">Triggers</h1>
+      <p style="margin:0;font-size:13.5px;color:#4d646d">How a run starts. Every trigger carries a stable key, so the same event never starts two runs.</p>
+    </div>
+    <button class="btn pri">Add a trigger</button>
+  </div>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:18px;flex:1;min-height:0">
+
+    <div style="display:flex;flex-direction:column;gap:18px;min-height:0">
+
+      <div class="g">
+        <div style="padding:15px 18px;border-bottom:1px solid rgba(23,43,53,.07);display:flex;align-items:center;justify-content:space-between">
+          <h2 style="margin:0;font-size:15px;font-weight:650">Active in this project</h2>
+          <span style="font-size:11.5px;color:#5f7681">4 of 5 enabled</span>
+        </div>
+        <div class="tr"><span class="ti" style="background:rgba(49,98,159,.14);color:#2a568e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h6l2-5 2 10 2-5h4"/></svg></span>
+          <div style="flex:1"><strong style="font-size:13.5px;font-weight:650">New lead webhook</strong><span class="mono" style="display:block;color:#5f7681;margin-top:3px">POST /hook/ac3f91…/lead-triage</span></div>
+          <div style="text-align:right"><span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24)">Enabled</span><span style="display:block;font-size:11px;color:#5f7681;margin-top:4px">1,284 events today</span></div></div>
+        <div class="tr"><span class="ti" style="background:rgba(49,98,159,.14);color:#2a568e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div style="flex:1"><strong style="font-size:13.5px;font-weight:650">Invoice sweep</strong><span class="mono" style="display:block;color:#5f7681;margin-top:3px">0 9 * * 1-5 · Asia/Kolkata</span></div>
+          <div style="text-align:right"><span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24)">Enabled</span><span style="display:block;font-size:11px;color:#5f7681;margin-top:4px">Next 26 Dec 09:00</span></div></div>
+        <div class="tr"><span class="ti" style="background:rgba(0,117,97,.13);color:#06695a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg></span>
+          <div style="flex:1"><strong style="font-size:13.5px;font-weight:650">Refund request form</strong><span class="mono" style="display:block;color:#5f7681;margin-top:3px">fnf.app/f/acme-refund</span></div>
+          <div style="text-align:right"><span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24)">Enabled</span><span style="display:block;font-size:11px;color:#5f7681;margin-top:4px">9 submissions today</span></div></div>
+        <div class="tr"><span class="ti" style="background:rgba(98,73,190,.14);color:#5a44a8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span>
+          <div style="flex:1"><strong style="font-size:13.5px;font-weight:650">Manual · Welcome sequence</strong><span class="mono" style="display:block;color:#5f7681;margin-top:3px">Run button, operators and above</span></div>
+          <div style="text-align:right"><span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24)">Enabled</span><span style="display:block;font-size:11px;color:#5f7681;margin-top:4px">3 manual runs today</span></div></div>
+        <div class="tr" style="border-bottom:0;background:rgba(60,80,90,.04)"><span class="ti" style="background:rgba(60,80,90,.1);color:#8ba0a8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div style="flex:1"><strong style="font-size:13.5px;font-weight:650;color:#5f7681">Churn digest · weekly</strong><span class="mono" style="display:block;color:#8ba0a8;margin-top:3px">0 8 * * 1 · Asia/Kolkata</span></div>
+          <div style="text-align:right"><span class="pill" style="background:rgba(60,80,90,.11);color:#4d646d;border:1px solid rgba(60,80,90,.2)">Paused</span><span style="display:block;font-size:11px;color:#8ba0a8;margin-top:4px">Workflow never published</span></div></div>
+      </div>
+
+      <div class="g" style="flex:1;min-height:0;display:flex;flex-direction:column">
+        <div style="padding:15px 18px;border-bottom:1px solid rgba(23,43,53,.07);display:flex;align-items:center;justify-content:space-between">
+          <h2 style="margin:0;font-size:15px;font-weight:650">Recent deliveries</h2>
+          <button class="btn" style="padding:6px 11px;font-size:11.5px">Replay selected</button>
+        </div>
+        <div style="overflow:auto;flex:1;min-height:0">
+          <div class="tr" style="padding:11px 18px"><span style="display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:rgba(8,122,98,.14);color:#06695a;flex:0 0 24px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <div style="flex:1"><span class="mono" style="color:#10242e">evt_9a71c2 · 200</span><span style="display:block;font-size:11px;color:#5f7681;margin-top:2px">priya@northwind.example &#8594; run_8f2c41ab</span></div>
+            <span style="font-size:11.5px;color:#5f7681">18:04:11</span></div>
+          <div class="tr" style="padding:11px 18px"><span style="display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:rgba(154,100,22,.16);color:#86560f;flex:0 0 24px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></span>
+            <div style="flex:1"><span class="mono" style="color:#10242e">evt_9a71c2 · duplicate</span><span style="display:block;font-size:11px;color:#4d646d;margin-top:2px">Same key arrived twice. No second run was started.</span></div>
+            <span style="font-size:11.5px;color:#5f7681">18:04:12</span></div>
+          <div class="tr" style="padding:11px 18px"><span style="display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:rgba(8,122,98,.14);color:#06695a;flex:0 0 24px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <div style="flex:1"><span class="mono" style="color:#10242e">evt_88b04f · 200</span><span style="display:block;font-size:11px;color:#5f7681;margin-top:2px">arun@vertex.example &#8594; run_2b77e508</span></div>
+            <span style="font-size:11.5px;color:#5f7681">18:02:55</span></div>
+          <div class="tr" style="padding:11px 18px;border-bottom:0"><span style="display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:rgba(180,56,42,.15);color:#9d3022;flex:0 0 24px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div style="flex:1"><span class="mono" style="color:#10242e">evt_71cc0d · 400</span><span style="display:block;font-size:11px;color:#4d646d;margin-top:2px">Body failed the schema: "email" was absent. Kept for replay.</span></div>
+            <span style="font-size:11.5px;color:#5f7681">17:41:09</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="g" style="display:flex;flex-direction:column;min-height:0">
+      <div style="padding:16px 18px;border-bottom:1px solid rgba(23,43,53,.07)">
+        <h2 style="margin:0 0 3px;font-size:15px;font-weight:650">New lead webhook</h2>
+        <p style="margin:0;font-size:11.5px;color:#5f7681">Editing changes the trigger, not the published version</p>
+      </div>
+      <div style="padding:18px;display:flex;flex-direction:column;gap:15px;overflow:auto;flex:1;min-height:0">
+        <div>
+          <label class="lbl" for="tg-url" style="display:block;margin-bottom:7px">Endpoint</label>
+          <div style="display:flex;gap:8px"><input id="tg-url" class="mono fld" style="padding:10px 12px" value="/hook/ac3f91a0/lead-triage" readonly><button class="btn" style="padding:10px 12px" aria-label="Copy endpoint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></button></div>
+        </div>
+        <div>
+          <label class="lbl" for="tg-key" style="display:block;margin-bottom:7px">Deduplication key</label>
+          <input id="tg-key" class="mono fld" value="body.email + body.created_at">
+          <p style="margin:6px 0 0;font-size:11px;color:#5f7681;line-height:1.5">Two events with the same key inside the window start one run. This is what makes a redelivery safe.</p>
+        </div>
+        <div>
+          <label class="lbl" for="tg-win" style="display:block;margin-bottom:7px">Deduplication window</label>
+          <select id="tg-win" class="fld"><option>24 hours</option><option>1 hour</option><option>7 days</option></select>
+        </div>
+        <div>
+          <label class="lbl" for="tg-auth" style="display:block;margin-bottom:7px">Authentication</label>
+          <select id="tg-auth" class="fld"><option>HMAC signature header</option><option>Bearer token</option><option>None — open endpoint</option></select>
+        </div>
+        <div>
+          <label class="lbl" for="tg-rate" style="display:block;margin-bottom:7px">Rate limit</label>
+          <input id="tg-rate" class="fld" value="200 requests per minute">
+          <p style="margin:6px 0 0;font-size:11px;color:#5f7681">Above this, fnF answers 429 and the sender retries. No event is dropped.</p>
+        </div>
+        <div style="padding:13px 15px;border-radius:14px;background:linear-gradient(135deg,rgba(0,145,122,.11),rgba(99,120,230,.08));border:1px solid rgba(0,117,97,.18);display:flex;gap:11px;align-items:flex-start">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#06695a" stroke-width="2" style="margin-top:1px;flex:0 0 16px" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 9.2-8 10-4.6-.8-8-5-8-10V6l8-4z"/></svg>
+          <p style="margin:0;font-size:12px;line-height:1.55;color:#4d646d">fnF answers 202 the moment the event and the run are committed together. Nothing is acknowledged before it is durable.</p>
+        </div>
+      </div>
+      <div style="padding:14px 18px;border-top:1px solid rgba(23,43,53,.07);display:flex;gap:10px">
+        <button class="btn pri" style="flex:1">Save trigger</button>
+        <button class="btn">Pause</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

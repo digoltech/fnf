@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17 · Analytics & reporting</title>
+<style>
+
+body{margin:0;font-family:ui-sans-serif,system-ui,Arial,sans-serif}
+a{color:#00705e}a:hover{color:#004f42}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5f7681}
+.btn{font-size:13px;font-weight:650;padding:9px 14px;border-radius:12px;border:1px solid rgba(23,43,53,.11);background:rgba(255,255,255,.78);color:#415862;font-family:inherit;white-space:nowrap}
+.pri{background:linear-gradient(180deg,#00917a,#00705e);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:0 7px 20px rgba(0,117,97,.34),inset 0 1px 0 rgba(255,255,255,.36)}
+.pill{font-size:11.5px;font-weight:650;padding:5px 11px;border-radius:20px;display:inline-block;white-space:nowrap}
+.g{background:rgba(255,255,255,.60);backdrop-filter:blur(24px) saturate(168%);-webkit-backdrop-filter:blur(24px) saturate(168%);border:1px solid rgba(255,255,255,.82);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 14px 36px rgba(22,56,70,.09);overflow:hidden}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
+.t th{font-size:11.5px;font-weight:650;color:#4d646d;background:rgba(23,43,53,.035);text-align:left;padding:11px 18px;border-bottom:1px solid rgba(23,43,53,.08)}
+.t td{padding:11px 18px;border-bottom:1px solid rgba(23,43,53,.06);vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.rh{padding:11px 18px;border-bottom:1px solid rgba(23,43,53,.06);text-align:left;font-weight:400}
+.bar{display:flex;gap:5px;align-items:flex-end;height:150px}
+.bar i{flex:1;border-radius:4px 4px 0 0;display:block;background:linear-gradient(180deg,#19a98a,#00705e);box-shadow:0 0 10px rgba(0,145,122,.3)}
+
+</style>
+</head>
+<body>
+<div style="width:1440px;height:900px;box-sizing:border-box;padding:26px 30px;color:#10242e;display:flex;flex-direction:column;gap:18px;background:radial-gradient(900px 620px at 4% -8%, #b6efdd 0%, rgba(182,239,221,0) 58%), radial-gradient(780px 560px at 99% 6%, #c4dbff 0%, rgba(196,219,255,0) 60%), radial-gradient(860px 700px at 80% 104%, #ded4ff 0%, rgba(222,212,255,0) 56%), linear-gradient(170deg,#f3f8f9,#ecf2f5)">
+
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <div>
+      <h1 style="margin:0 0 6px;font-size:28px;letter-spacing:-1px;font-weight:700">Analytics</h1>
+      <p style="margin:0;font-size:13.5px;color:#4d646d">Growth workspace · 30 days to 25 December 2026</p>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn">Last 30 days</button>
+      <button class="btn">Schedule a report</button>
+      <button class="btn pri">Export</button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+    <div class="g" style="padding:18px"><span style="display:block;font-size:12px;color:#4d646d">Runs completed</span><strong style="display:block;font-size:28px;font-weight:700;letter-spacing:-1.1px;margin-top:3px">38,412</strong><span style="display:block;font-size:11.5px;color:#055f4b;margin-top:4px;font-weight:600">&#9650; 18% on the previous 30 days</span></div>
+    <div class="g" style="padding:18px"><span style="display:block;font-size:12px;color:#4d646d">Success rate</span><strong style="display:block;font-size:28px;font-weight:700;letter-spacing:-1.1px;margin-top:3px">99.1%</strong><span style="display:block;font-size:11.5px;color:#055f4b;margin-top:4px;font-weight:600">&#9650; 0.4 points</span></div>
+    <div class="g" style="padding:18px"><span style="display:block;font-size:12px;color:#4d646d">Hours saved</span><strong style="display:block;font-size:28px;font-weight:700;letter-spacing:-1.1px;margin-top:3px">1,640</strong><span style="display:block;font-size:11.5px;color:#5f7681;margin-top:4px">At 2.6 min per manual run</span></div>
+    <div class="g" style="padding:18px"><span style="display:block;font-size:12px;color:#4d646d">p95 duration</span><strong style="display:block;font-size:28px;font-weight:700;letter-spacing:-1.1px;margin-top:3px">4.8s</strong><span style="display:block;font-size:11.5px;color:#8e2c1f;margin-top:4px;font-weight:600">&#9660; 1.1s slower</span></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;flex:1;min-height:0">
+
+    <div class="g" style="display:flex;flex-direction:column">
+      <div style="padding:16px 20px;border-bottom:1px solid rgba(23,43,53,.07);display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <h2 style="margin:0;font-size:15px;font-weight:650">Runs per day</h2>
+        <div style="display:flex;gap:14px;font-size:11.5px;color:#4d646d">
+          <span style="display:flex;gap:6px;align-items:center"><span style="width:9px;height:9px;border-radius:3px;background:linear-gradient(180deg,#19a98a,#00705e)"></span>Succeeded</span>
+          <span style="display:flex;gap:6px;align-items:center"><span style="width:9px;height:9px;border-radius:3px;background:linear-gradient(180deg,#d6695a,#b4382a)"></span>Failed</span>
+        </div>
+      </div>
+      <div style="padding:22px 20px 16px;flex:1;display:flex;flex-direction:column;justify-content:flex-end">
+        <div class="bar">
+          <i style="height:58%"></i><i style="height:64%"></i><i style="height:49%"></i><i style="height:72%"></i><i style="height:77%"></i><i style="height:31%"></i><i style="height:22%"></i>
+          <i style="height:68%"></i><i style="height:74%"></i><i style="height:70%"></i><i style="height:81%"></i><i style="height:86%"></i><i style="height:34%"></i><i style="height:25%"></i>
+          <i style="height:79%"></i><i style="height:84%"></i><i style="height:45%;background:linear-gradient(180deg,#d6695a,#b4382a);box-shadow:0 0 10px rgba(180,56,42,.3)"></i><i style="height:88%"></i><i style="height:91%"></i><i style="height:38%"></i><i style="height:29%"></i>
+          <i style="height:86%"></i><i style="height:94%"></i><i style="height:90%"></i><i style="height:97%"></i><i style="height:100%"></i><i style="height:41%"></i><i style="height:33%"></i>
+          <i style="height:92%"></i><i style="height:88%"></i>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#5f7681;margin-top:10px">
+          <span>26 Nov</span><span>3 Dec</span><span>10 Dec</span><span>17 Dec</span><span>25 Dec</span>
+        </div>
+        <p style="margin:14px 0 0;font-size:12px;color:#4d646d;line-height:1.55">The dip on 12 December is the Google Sheets outage. Weekends are consistently a third of weekday volume.</p>
+      </div>
+    </div>
+
+    <div class="g" style="display:flex;flex-direction:column">
+      <div style="padding:16px 20px;border-bottom:1px solid rgba(23,43,53,.07)"><h2 style="margin:0;font-size:15px;font-weight:650">By workflow</h2></div>
+      <table class="t">
+        <thead>
+          <tr>
+            <th scope="col" style="width:40%">Workflow</th>
+            <th scope="col" style="width:20%">Runs</th>
+            <th scope="col" style="width:20%">Success</th>
+            <th scope="col" style="width:20%">p95</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" class="rh" style="font-weight:650;font-size:12.5px">Lead triage</th><td style="color:#4d646d">24,108</td><td style="color:#055f4b;font-weight:600">99.6%</td><td style="color:#4d646d">1.9s</td></tr>
+          <tr><th scope="row" class="rh" style="font-weight:650;font-size:12.5px">Welcome sequence</th><td style="color:#4d646d">8,440</td><td style="color:#055f4b;font-weight:600">99.9%</td><td style="color:#4d646d">2.4s</td></tr>
+          <tr><th scope="row" class="rh" style="font-weight:650;font-size:12.5px">Invoice extract</th><td style="color:#4d646d">4,961</td><td style="color:#8e2c1f;font-weight:600">94.2%</td><td style="color:#8e2c1f;font-weight:600">21.7s</td></tr>
+          <tr><th scope="row" class="rh" style="font-weight:650;font-size:12.5px">Refund approval</th><td style="color:#4d646d">612</td><td style="color:#055f4b;font-weight:600">99.0%</td><td style="color:#4d646d">6h 11m</td></tr>
+          <tr><th scope="row" class="rh" style="font-weight:650;font-size:12.5px">Other · 10 workflows</th><td style="color:#4d646d">291</td><td style="color:#055f4b;font-weight:600">98.6%</td><td style="color:#4d646d">3.3s</td></tr>
+        </tbody>
+      </table>
+      <div style="padding:16px 20px;border-top:1px solid rgba(23,43,53,.07);margin-top:auto">
+        <p class="lbl" style="margin:0 0 10px">Where the failures are</p>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:#4d646d">External API refused</span><strong style="font-weight:650">214</strong></div><div style="height:7px;border-radius:4px;background:rgba(23,43,53,.07);overflow:hidden"><div style="width:62%;height:100%;background:linear-gradient(90deg,#d6695a,#b4382a);border-radius:4px"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:#4d646d">Credential expired</span><strong style="font-weight:650">81</strong></div><div style="height:7px;border-radius:4px;background:rgba(23,43,53,.07);overflow:hidden"><div style="width:24%;height:100%;background:linear-gradient(90deg,#d8a24a,#9a6416);border-radius:4px"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:#4d646d">Timed out</span><strong style="font-weight:650">48</strong></div><div style="height:7px;border-radius:4px;background:rgba(23,43,53,.07);overflow:hidden"><div style="width:14%;height:100%;background:linear-gradient(90deg,#6f8fc4,#31629f);border-radius:4px"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

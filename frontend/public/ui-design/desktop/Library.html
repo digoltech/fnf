@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07 · Workflow library</title>
+<style>
+
+body{margin:0;font-family:ui-sans-serif,system-ui,Arial,sans-serif}
+a{color:#00705e}a:hover{color:#004f42}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5f7681}
+.btn{font-size:13px;font-weight:650;padding:10px 15px;border-radius:12px;border:1px solid rgba(23,43,53,.11);background:rgba(255,255,255,.78);color:#415862;font-family:inherit;white-space:nowrap}
+.pri{background:linear-gradient(180deg,#00917a,#00705e);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:0 7px 20px rgba(0,117,97,.34),inset 0 1px 0 rgba(255,255,255,.36)}
+.pill{font-size:11.5px;font-weight:650;padding:5px 11px;border-radius:20px;display:inline-block;white-space:nowrap}
+.g{background:rgba(255,255,255,.60);backdrop-filter:blur(24px) saturate(168%);-webkit-backdrop-filter:blur(24px) saturate(168%);border:1px solid rgba(255,255,255,.82);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 14px 36px rgba(22,56,70,.09);overflow:hidden}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13.5px}
+.t th{font-size:11.5px;font-weight:650;color:#4d646d;background:rgba(23,43,53,.035);text-align:left;padding:12px 20px;border-bottom:1px solid rgba(23,43,53,.08)}
+.t td{padding:13px 20px;border-bottom:1px solid rgba(23,43,53,.06);vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.rh{padding:13px 20px;border-bottom:1px solid rgba(23,43,53,.06);text-align:left;font-weight:400}
+.wi{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:rgba(0,117,97,.12);color:#06695a;flex:0 0 34px}
+.spark{display:flex;gap:2px;align-items:flex-end;height:22px}
+.spark i{width:4px;border-radius:2px;background:linear-gradient(180deg,#19a98a,#00705e);display:block}
+
+</style>
+</head>
+<body>
+<div style="width:1440px;height:900px;box-sizing:border-box;color:#10242e;display:flex;flex-direction:column;background:radial-gradient(900px 620px at 4% -8%, #b6efdd 0%, rgba(182,239,221,0) 58%), radial-gradient(780px 560px at 99% 6%, #c4dbff 0%, rgba(196,219,255,0) 60%), radial-gradient(860px 700px at 80% 104%, #ded4ff 0%, rgba(222,212,255,0) 56%), linear-gradient(170deg,#f3f8f9,#ecf2f5)">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 30px;background:rgba(255,255,255,.5);backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);border-bottom:1px solid rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)">
+    <div style="display:flex;align-items:center;gap:9px;font-size:13.5px;color:#4d646d">
+      <span>Acme Ops</span><span style="color:#aebec4">/</span><span>Growth</span><span style="color:#aebec4">/</span><span>Lead operations</span><span style="color:#aebec4">/</span><strong style="color:#10242e;font-weight:650">Workflows</strong>
+    </div>
+    <span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24)">Owner</span>
+  </div>
+
+  <div style="padding:26px 30px;display:flex;flex-direction:column;gap:18px;flex:1;min-height:0">
+
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap">
+      <div>
+        <h1 style="margin:0 0 6px;font-size:28px;letter-spacing:-1px;font-weight:700">Workflows</h1>
+        <p style="margin:0;font-size:13.5px;color:#4d646d">14 in this project · 9 published · 3 drafts ahead of production</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn">Import from n8n</button>
+        <button class="btn">From template</button>
+        <button class="btn pri">New workflow</button>
+      </div>
+    </div>
+
+    <div class="g" style="flex:1;min-height:0;display:flex;flex-direction:column">
+      <div style="padding:14px 20px;border-bottom:1px solid rgba(23,43,53,.07);display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <div style="display:flex;gap:9px;align-items:center;border:1px solid rgba(23,43,53,.12);border-radius:13px;padding:0 13px;background:rgba(255,255,255,.8);width:280px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5f7681" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input style="border:0;outline:0;padding:10px 0;font-size:13px;font-family:inherit;width:100%;background:transparent;color:#10242e" placeholder="Search workflows and tags" aria-label="Search workflows">
+        </div>
+        <div style="display:flex;border:1px solid rgba(23,43,53,.1);border-radius:13px;overflow:hidden;background:rgba(255,255,255,.6)">
+          <button class="btn" style="border:0;border-radius:0;background:rgba(0,117,97,.14);color:#00594b;font-size:12px">All</button>
+          <button class="btn" style="border:0;border-radius:0;background:transparent;font-size:12px">Published</button>
+          <button class="btn" style="border:0;border-radius:0;background:transparent;font-size:12px">Drafts</button>
+          <button class="btn" style="border:0;border-radius:0;background:transparent;font-size:12px">Archived</button>
+        </div>
+        <button class="btn" style="font-size:12px;margin-left:auto">Trigger: any</button>
+        <button class="btn" style="font-size:12px">Owner: anyone</button>
+      </div>
+
+      <table class="t">
+        <thead>
+          <tr>
+            <th scope="col" style="width:30%">Workflow</th>
+            <th scope="col" style="width:13%">Trigger</th>
+            <th scope="col" style="width:11%">Version</th>
+            <th scope="col" style="width:14%">Last run</th>
+            <th scope="col" style="width:16%">7-day volume</th>
+            <th scope="col" style="width:16%">Health</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="rh">
+              <div style="display:flex;align-items:center;gap:12px"><span class="wi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 013 3v4"/></svg></span>
+              <div><strong style="font-weight:650;font-size:13.5px">Lead triage</strong><span style="display:block;font-size:11.5px;color:#5f7681;margin-top:2px">8 steps · HubSpot, Slack · Sima</span></div></div>
+            </th>
+            <td style="color:#4d646d;font-size:12.5px">Webhook</td>
+            <td><span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24)">v7 live</span></td>
+            <td style="color:#5f7681;font-size:12.5px">2 min ago</td>
+            <td><div class="spark"><i style="height:9px"></i><i style="height:14px"></i><i style="height:11px"></i><i style="height:19px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:18px"></i></div></td>
+            <td style="color:#055f4b;font-size:12.5px;font-weight:600">99.4% succeeded</td>
+          </tr>
+          <tr>
+            <th scope="row" class="rh">
+              <div style="display:flex;align-items:center;gap:12px"><span class="wi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 013 3v4"/></svg></span>
+              <div><strong style="font-weight:650;font-size:13.5px">Invoice extract</strong><span style="display:block;font-size:11.5px;color:#5f7681;margin-top:2px">12 steps · Gmail, Sheets, AI · Tahir</span></div></div>
+            </th>
+            <td style="color:#4d646d;font-size:12.5px">Schedule</td>
+            <td><span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24)">v12 live</span></td>
+            <td style="color:#5f7681;font-size:12.5px">11 min ago</td>
+            <td><div class="spark"><i style="height:20px"></i><i style="height:18px"></i><i style="height:21px"></i><i style="height:7px;background:linear-gradient(180deg,#d05b49,#b4382a)"></i><i style="height:19px"></i><i style="height:20px"></i><i style="height:6px;background:linear-gradient(180deg,#d05b49,#b4382a)"></i></div></td>
+            <td style="color:#9d3022;font-size:12.5px;font-weight:600">3 failures today</td>
+          </tr>
+          <tr>
+            <th scope="row" class="rh">
+              <div style="display:flex;align-items:center;gap:12px"><span class="wi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 013 3v4"/></svg></span>
+              <div><strong style="font-weight:650;font-size:13.5px">Refund approval</strong><span style="display:block;font-size:11.5px;color:#5f7681;margin-top:2px">6 steps · Stripe, approval gate · Sima</span></div></div>
+            </th>
+            <td style="color:#4d646d;font-size:12.5px">Manual</td>
+            <td><span class="pill" style="background:rgba(154,100,22,.15);color:#86560f;border:1px solid rgba(154,100,22,.26)">v3 · v4 draft</span></td>
+            <td style="color:#5f7681;font-size:12.5px">4 hours ago</td>
+            <td><div class="spark"><i style="height:6px"></i><i style="height:8px"></i><i style="height:5px"></i><i style="height:9px"></i><i style="height:7px"></i><i style="height:11px"></i><i style="height:8px"></i></div></td>
+            <td style="color:#86560f;font-size:12.5px;font-weight:600">7 awaiting a person</td>
+          </tr>
+          <tr>
+            <th scope="row" class="rh">
+              <div style="display:flex;align-items:center;gap:12px"><span class="wi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 013 3v4"/></svg></span>
+              <div><strong style="font-weight:650;font-size:13.5px">Welcome sequence</strong><span style="display:block;font-size:11.5px;color:#5f7681;margin-top:2px">5 steps · Typeform, Resend · Tanvir</span></div></div>
+            </th>
+            <td style="color:#4d646d;font-size:12.5px">Webhook</td>
+            <td><span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24)">v2 live</span></td>
+            <td style="color:#5f7681;font-size:12.5px">Running now</td>
+            <td><div class="spark"><i style="height:12px"></i><i style="height:15px"></i><i style="height:13px"></i><i style="height:17px"></i><i style="height:14px"></i><i style="height:16px"></i><i style="height:20px"></i></div></td>
+            <td style="color:#055f4b;font-size:12.5px;font-weight:600">100% succeeded</td>
+          </tr>
+          <tr>
+            <th scope="row" class="rh">
+              <div style="display:flex;align-items:center;gap:12px"><span class="wi" style="background:rgba(60,80,90,.1);color:#4d646d"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 013 3v4"/></svg></span>
+              <div><strong style="font-weight:650;font-size:13.5px">Churn signal digest</strong><span style="display:block;font-size:11.5px;color:#5f7681;margin-top:2px">9 steps · never published · Tahir</span></div></div>
+            </th>
+            <td style="color:#4d646d;font-size:12.5px">Schedule</td>
+            <td><span class="pill" style="background:rgba(60,80,90,.11);color:#4d646d;border:1px solid rgba(60,80,90,.2)">Draft only</span></td>
+            <td style="color:#5f7681;font-size:12.5px">&#8212;</td>
+            <td style="color:#8ba0a8;font-size:12.5px">No runs yet</td>
+            <td style="color:#4d646d;font-size:12.5px">2 validation errors</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="padding:13px 20px;border-top:1px solid rgba(23,43,53,.07);display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:#5f7681;margin-top:auto">
+        <span>Showing 5 of 14</span>
+        <div style="display:flex;gap:8px"><button class="btn" style="padding:7px 12px;font-size:12px">Previous</button><button class="btn" style="padding:7px 12px;font-size:12px">Next</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

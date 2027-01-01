@@ -22,6 +22,7 @@ users = Table(
     meta,
     Column("id", String, primary_key=True),
     Column("username", String, unique=True, nullable=False),
+    Column("email", String, nullable=True),
     Column("password", Text, nullable=False),
 )
 

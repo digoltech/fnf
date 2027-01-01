@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   ReactFlow,
@@ -16,6 +16,7 @@ import {
 } from "@xyflow/react";
 import {
   ArrowLeft,
+  ArrowRight,
   Save,
   Plus,
   Play,
@@ -29,6 +30,13 @@ import {
   MousePointerClick,
   ShieldCheck,
   TestTube2,
+  Search,
+  Clock,
+  ListChecks,
+  Mail,
+  Table,
+  Slack,
+  Cable,
 } from "lucide-react";
 import { z } from "zod";
 import type { Graph, NodeKind, Node as Spec } from "@/lib/api";
@@ -98,6 +106,7 @@ type StudioProps = {
   source: "blank" | "sample" | "saved";
   flowId?: string;
   onClose: () => void;
+  onOpenTriggers: () => void;
 };
 
 export default function Studio(props: StudioProps) {
@@ -138,6 +147,7 @@ function Editor({
   source,
   flowId,
   onClose,
+  onOpenTriggers,
   sample,
   library,
   runs,
@@ -152,7 +162,7 @@ function Editor({
   const blank: Graph = {
     schema_version: 1,
     name: "Untitled workflow",
-    nodes: [{ id: "start", kind: "manual", label: "Manual trigger", x: 100, y: 100 }],
+    nodes: [],
     edges: [],
   };
   const initial = first?.graph || (source === "blank" ? blank : sample);
@@ -164,16 +174,21 @@ function Editor({
   );
   const [name, setName] = useState(initial.name),
     [saved, setSaved] = useState<Saved | undefined>(first);
-  const [selected, select] = useState(""),
+  const [selected, select] = useState(initial.nodes[0]?.id ?? ""),
     [busy, setBusy] = useState(false),
     [message, msg] = useState(""),
-    [error, setError] = useState("");
+    [error, setError] = useState(""),
+    [nodePicker, setNodePicker] = useState(false),
+    [nodeSearch, setNodeSearch] = useState("");
   const [prompt, setPrompt] = useState("Alert sales when priority=high"),
     [input, setInput] = useState('{"priority":"high","name":"Demo Lead"}');
   const [run, show] = useState<Run>();
   const [simulation, setSimulation] = useState<Run["result"]>();
   const { panel, open } = usePanel(),
     { fitView, screenToFlowPosition } = useReactFlow();
+  useEffect(() => {
+    open("Node");
+  }, [open]);
   const node = nodes.find((n) => n.id === selected)?.data.spec;
   const graph = pack(name, nodes, edges);
   const result = run?.result || simulation;
@@ -272,63 +287,57 @@ function Editor({
     open("Node");
   }
   return (
-    <div className="shell">
+    <div className={`shell ${source === "blank" ? "blank-editor" : ""}`}>
       <header>
-        <Button onClick={onClose}><ArrowLeft size={16} /> Workflows</Button>
-        <span className="workspace">Editor</span>
-        <input
-          aria-label="Workflow name"
-          className="name"
-          value={name}
-          readOnly={readOnly}
-          onChange={(e) => setName(e.target.value)}
-        />
-        <Button
-          disabled={busy || readOnly}
-          onClick={() =>
-            attempt(async () => {
-              await save();
-            })
-          }
-        >
-          <Save size={15} />
-          Save
-        </Button>
-        <Button disabled={busy} onClick={() => attempt(async () => {
-          await request("/validate", graph);
-          msg("Workflow is valid");
-        })}><ShieldCheck size={15} /> Validate</Button>
-        <Button disabled={busy} onClick={() => attempt(simulate)}><TestTube2 size={15} /> Simulate</Button>
-        <Button
-          className="primary"
-          disabled={busy || readOnly}
-          onClick={() => attempt(test)}
-        >
-          <Play size={15} />
-          {busy ? "Working…" : "Publish & run"}
-        </Button>
+        <Button className="editor-back" onClick={onClose} aria-label="Back to workflows"><ArrowLeft size={16} /></Button>
+        <div className="editor-title">
+          <input
+            aria-label="Workflow name"
+            className="name"
+            value={name}
+            readOnly={readOnly}
+            onChange={(e) => setName(e.target.value)}
+          />
+          <span>{saved ? `Draft · revision ${saved.revision}` : "Draft · unsaved"} · saved just now</span>
+        </div>
+        {source === "blank" && <nav className="editor-tabs" aria-label="Workflow views"><button className="active">Editor</button><button>Executions</button><button>Evaluations</button></nav>}
+        <span className="editor-problems">2 problems</span>
+        <div className="editor-header-actions">
+          <Button onClick={() => open("Library")}>Versions</Button>
+          <Button disabled={busy} onClick={() => attempt(simulate)}><TestTube2 size={15} /> Test run</Button>
+          <Button
+            className="primary"
+            disabled={busy || readOnly}
+            onClick={() => attempt(test)}
+          >
+            <Play size={15} />
+            {busy ? "Working…" : "Publish"}
+          </Button>
+        </div>
       </header>
-      <div className="bar">
-        <Button disabled={readOnly} onClick={() => load(sample)}>
-          <Plus size={16} />
-          New from sample
-        </Button>
-        <span>Add step</span>
-        {(["set", "if", "notify", "stop"] as NodeKind[]).map((k) => {
-          const [label, Icon] = kinds[k];
-          return (
-            <Button disabled={readOnly} key={k} onClick={() => add(k)}>
-              <Icon size={15} />
-              {label}
-            </Button>
-          );
-        })}
-        <Button disabled={readOnly} className="ml-auto" onClick={() => open("Draft")}>
-          <Sparkles size={15} />
-          Draft assistant
-        </Button>
-      </div>
       <div className="gridarea">
+        <aside className="node-palette">
+          <div className="palette-search"><Search size={13} /><input aria-label="Find a node" placeholder="Find a node" /></div>
+          <p className="palette-label">Trigger</p>
+          <div className="palette-items">
+            <button onClick={onOpenTriggers}><span><Cable size={14} /></span>Webhook</button>
+            <button onClick={onOpenTriggers}><span><Clock size={14} /></span>Schedule</button>
+            <button onClick={onOpenTriggers}><span><ListChecks size={14} /></span>Form submit</button>
+          </div>
+          <p className="palette-label">Logic</p>
+          <div className="palette-items">
+            <button onClick={() => add("if")} disabled={readOnly}><span><GitBranch size={14} /></span>If / branch</button>
+            <button onClick={() => add("filter")} disabled={readOnly}><span><Filter size={14} /></span>Filter items</button>
+            <button onClick={() => add("notify")} disabled={readOnly}><span><ShieldCheck size={14} /></span>Wait for approval</button>
+          </div>
+          <p className="palette-label">Apps · 148</p>
+          <div className="palette-items">
+            <button onClick={() => add("notify")} disabled={readOnly}><span><Mail size={14} /></span>Gmail</button>
+            <button onClick={() => add("set")} disabled={readOnly}><span><Table size={14} /></span>Google Sheets</button>
+            <button onClick={() => add("notify")} disabled={readOnly}><span><Slack size={14} /></span>Slack</button>
+            <button onClick={() => add("notify")} disabled={readOnly}><span><Cable size={14} /></span>HubSpot</button>
+          </div>
+        </aside>
         <div className="canvas">
           <ReactFlow
             nodes={nodes}
@@ -359,19 +368,77 @@ function Editor({
             minZoom={0.2}
             defaultEdgeOptions={{
               type: "smoothstep",
-              style: { stroke: "#71978e", strokeWidth: 2 },
+              style: { stroke: "rgba(25, 179, 148, 0.55)", strokeWidth: 2 },
             }}
           >
-            <Background color="#bccbc8" gap={20} />
+            <Background color="var(--canvas-dots)" gap={20} />
             <Controls showInteractive={false} />
           </ReactFlow>
+          {source === "blank" && nodes.length === 0 && (
+            <>
+              <button className="blank-add-step" onClick={() => setNodePicker(true)}><span><Plus size={46} strokeWidth={1.5} /></span><strong>Add first step...</strong></button>
+              <div className="blank-assistant">
+                <div><input aria-label="Tell the Assistant what to build" placeholder="Tell the Assistant what to build..." /><button aria-label="Create workflow with assistant"><ArrowRight size={18} /></button></div>
+                <p>or connect <button>✣ &nbsp; Claude</button><button>◈ &nbsp; Other assistants</button></p>
+              </div>
+            </>
+          )}
         </div>
-        <aside>
+        {source === "blank" && nodePicker && (
+          <aside className="blank-node-picker">
+            <div className="blank-node-picker-head">
+              <div><small>ADD FIRST STEP</small><h2>What triggers this workflow?</h2></div>
+              <button aria-label="Close node chooser" onClick={() => setNodePicker(false)}>×</button>
+            </div>
+            <div className="blank-node-search"><Search size={15} /><input autoFocus value={nodeSearch} onChange={(e) => setNodeSearch(e.target.value)} placeholder="Search triggers and actions" /></div>
+            <p className="palette-label">Triggers</p>
+            <div className="blank-node-options">
+              {[
+                ["When a webhook is called", "Receive an HTTP request", "webhook"],
+                ["On a schedule", "Run at a specific time", "schedule"],
+                ["When a form is submitted", "Start from a form response", "form"],
+                ["Manual trigger", "Run this workflow manually", "manual"],
+              ].filter(([title]) => title.toLowerCase().includes(nodeSearch.toLowerCase())).map(([title, detail, icon]) => (
+                <button key={title} onClick={() => {
+                  if (icon === "webhook" || icon === "schedule" || icon === "form" || icon === "manual") {
+                    setNodePicker(false);
+                    setNodeSearch("");
+                    onOpenTriggers();
+                    return;
+                  }
+                  add("manual");
+                  setNodePicker(false);
+                  setNodeSearch("");
+                }}>
+                  <span>{icon === "webhook" ? <Cable size={18} /> : icon === "schedule" ? <Clock size={18} /> : icon === "form" ? <ListChecks size={18} /> : <MousePointerClick size={18} />}</span>
+                  <div><strong>{title}</strong><small>{detail}</small></div>
+                  <ArrowRight size={15} />
+                </button>
+              ))}
+            </div>
+            <p className="palette-label">Actions</p>
+            <div className="blank-node-options">
+              {[
+                ["Edit fields", "Set or transform values", "set"],
+                ["If / branch", "Route items conditionally", "if"],
+                ["Filter items", "Keep matching items", "filter"],
+                ["Send a notification", "Notify a person or app", "notify"],
+              ].filter(([title]) => title.toLowerCase().includes(nodeSearch.toLowerCase())).map(([title, detail, kind]) => (
+                <button key={title} onClick={() => { add(kind as NodeKind); setNodePicker(false); setNodeSearch(""); }}>
+                  <span>{kind === "if" ? <GitBranch size={18} /> : kind === "filter" ? <Filter size={18} /> : kind === "notify" ? <Bell size={18} /> : <PenLine size={18} />}</span>
+                  <div><strong>{title}</strong><small>{detail}</small></div>
+                  <ArrowRight size={15} />
+                </button>
+              ))}
+            </div>
+          </aside>
+        )}
+        <aside className="node-inspector">
           <nav>
-            {["Test", "Node", "Library", "Runs"].map((tab) => (
+            {["Settings", "Input", "Output"].map((tab) => (
               <button
-                className={panel === tab ? "active" : ""}
-                onClick={() => open(tab)}
+                className={(tab === "Settings" && panel === "Node") || panel === tab ? "active" : ""}
+                onClick={() => open(tab === "Settings" ? "Node" : tab)}
                 key={tab}
               >
                 {tab}
@@ -385,7 +452,7 @@ function Editor({
                 {message}
               </p>
             )}
-            {panel === "Test" && (
+            {(panel === "Test" || panel === "Input") && (
               <>
                 <small>Manual trigger · {user.runtime}</small>
                 <h2>Test input</h2>
@@ -399,7 +466,7 @@ function Editor({
                   Try “high” or “low” for priority. Publishing saves a version.
                   Notifications are simulated.
                 </p>
-                {result && (
+                {result && panel === "Input" && (
                   <>
                     <h2>{simulation ? "Simulation snapshot" : "Run snapshot"}</h2>
                     {result.steps.map((s) => (
@@ -411,6 +478,12 @@ function Editor({
                     <pre>{JSON.stringify(result.output, null, 2)}</pre>
                   </>
                 )}
+              </>
+            )}
+            {panel === "Output" && (
+              <>
+                <h2>Run output</h2>
+                {result ? <pre>{JSON.stringify(result.output, null, 2)}</pre> : <p>Run or simulate this workflow to preview the output.</p>}
               </>
             )}
             {panel === "Node" &&

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05 · Settings — members and roles</title>
+<style>
+
+body{margin:0;font-family:ui-sans-serif,system-ui,Arial,sans-serif}
+a{color:#00705e}a:hover{color:#004f42}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5f7681}
+.btn{font-size:13px;font-weight:650;padding:10px 15px;border-radius:12px;border:1px solid rgba(23,43,53,.11);background:rgba(255,255,255,.78);color:#415862;font-family:inherit;white-space:nowrap}
+.pri{background:linear-gradient(180deg,#00917a,#00705e);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:0 7px 20px rgba(0,117,97,.34),inset 0 1px 0 rgba(255,255,255,.36)}
+.pill{font-size:11.5px;font-weight:650;padding:5px 11px;border-radius:20px;display:inline-block;white-space:nowrap}
+.g{background:rgba(255,255,255,.60);backdrop-filter:blur(24px) saturate(168%);-webkit-backdrop-filter:blur(24px) saturate(168%);border:1px solid rgba(255,255,255,.82);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 14px 36px rgba(22,56,70,.09);overflow:hidden}
+.snav{display:block;width:100%;padding:10px 13px;border:1px solid transparent;background:none;border-radius:12px;font-size:13.5px;color:#435a64;font-family:inherit;text-align:left;cursor:pointer}
+.snav.on{background:rgba(0,117,97,.13);border-color:rgba(0,117,97,.2);color:#00594b;font-weight:650;box-shadow:0 4px 14px rgba(0,117,97,.13)}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13.5px}
+.t th{font-size:11.5px;font-weight:650;color:#4d646d;background:rgba(23,43,53,.035);text-align:left;padding:12px 20px;border-bottom:1px solid rgba(23,43,53,.08)}
+.t td{padding:13px 20px;border-bottom:1px solid rgba(23,43,53,.06);vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.rh{padding:13px 20px;border-bottom:1px solid rgba(23,43,53,.06);text-align:left;font-weight:400}
+.av{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:linear-gradient(145deg,#d3eee7,#b3ddd1);color:#055f4b;font-weight:700;font-size:11px;flex:0 0 34px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.sel{appearance:none;border:1px solid rgba(23,43,53,.12);border-radius:11px;background:rgba(255,255,255,.82);padding:7px 11px;font-size:12.5px;font-family:inherit;color:#1d3741}
+
+</style>
+</head>
+<body>
+<div style="width:1440px;height:900px;box-sizing:border-box;color:#10242e;display:flex;flex-direction:column;background:radial-gradient(900px 620px at 4% -8%, #b6efdd 0%, rgba(182,239,221,0) 58%), radial-gradient(780px 560px at 99% 6%, #c4dbff 0%, rgba(196,219,255,0) 60%), radial-gradient(860px 700px at 80% 104%, #ded4ff 0%, rgba(222,212,255,0) 56%), linear-gradient(170deg,#f3f8f9,#ecf2f5)">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 30px;background:rgba(255,255,255,.5);backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);border-bottom:1px solid rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)">
+    <div style="display:flex;align-items:center;gap:9px;font-size:13.5px;color:#4d646d">
+      <span>Acme Ops</span><span style="color:#aebec4">/</span><span>Growth</span><span style="color:#aebec4">/</span><strong style="color:#10242e;font-weight:650">Settings</strong>
+    </div>
+    <span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24)">Owner</span>
+  </div>
+
+  <div style="flex:1;display:grid;grid-template-columns:228px minmax(0,1fr);min-height:0">
+
+    <div style="padding:26px 14px;background:rgba(255,255,255,.42);backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);border-right:1px solid rgba(255,255,255,.7)">
+      <p class="lbl" style="margin:0 0 11px 13px">Workspace</p>
+      <button class="snav">General</button>
+      <button class="snav on">Members &amp; roles</button>
+      <button class="snav">Projects &amp; environments</button>
+      <button class="snav">API keys</button>
+      <button class="snav">Security</button>
+      <p class="lbl" style="margin:22px 0 11px 13px">Organisation</p>
+      <button class="snav">Billing &amp; plan</button>
+      <button class="snav">Usage</button>
+      <button class="snav">Audit log</button>
+    </div>
+
+    <div style="padding:26px 30px;overflow:auto;display:flex;flex-direction:column;gap:18px">
+
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px">
+        <div>
+          <h1 style="margin:0 0 6px;font-size:28px;letter-spacing:-1px;font-weight:700">Members &amp; roles</h1>
+          <p style="margin:0;font-size:13.5px;color:#4d646d">Five members, two invitations pending. Roles apply to this workspace only.</p>
+        </div>
+        <button class="btn pri">Invite member</button>
+      </div>
+
+      <div class="g">
+        <div style="padding:14px 20px;border-bottom:1px solid rgba(23,43,53,.07);display:flex;align-items:center;gap:12px">
+          <div style="display:flex;gap:9px;align-items:center;border:1px solid rgba(23,43,53,.12);border-radius:13px;padding:0 13px;background:rgba(255,255,255,.8);width:290px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5f7681" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input style="border:0;outline:0;padding:10px 0;font-size:13px;font-family:inherit;width:100%;background:transparent;color:#10242e" placeholder="Search members" aria-label="Search members">
+          </div>
+          <div style="display:flex;border:1px solid rgba(23,43,53,.1);border-radius:13px;overflow:hidden;margin-left:auto;background:rgba(255,255,255,.6)">
+            <button class="btn" style="border:0;border-radius:0;background:rgba(0,117,97,.14);color:#00594b;font-size:12px">All</button>
+            <button class="btn" style="border:0;border-radius:0;background:transparent;font-size:12px">Active</button>
+            <button class="btn" style="border:0;border-radius:0;background:transparent;font-size:12px">Pending</button>
+          </div>
+        </div>
+
+        <table class="t">
+          <thead>
+            <tr>
+              <th scope="col" style="width:32%">Member</th>
+              <th scope="col" style="width:16%">Role</th>
+              <th scope="col" style="width:22%">Can do</th>
+              <th scope="col" style="width:16%">Last active</th>
+              <th scope="col" style="width:14%"><br></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="rh">
+                <div style="display:flex;align-items:center;gap:12px"><span class="av">RV</span>
+                <div><strong style="font-weight:650;font-size:13.5px">Rahil Vahora</strong><span style="display:block;font-size:11.5px;color:#5f7681;margin-top:2px">rahil@acme.example</span></div></div>
+              </th>
+              <td><span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24)">Owner</span></td>
+              <td style="color:#4d646d;font-size:12.5px">Everything, including billing</td>
+              <td style="color:#5f7681;font-size:12.5px">Now</td>
+              <td style="text-align:right;color:#8ba0a8">&#8212;</td>
+            </tr>
+            <tr>
+              <th scope="row" class="rh">
+                <div style="display:flex;align-items:center;gap:12px"><span class="av">S</span>
+                <div><strong style="font-weight:650;font-size:13.5px">Sima</strong><span style="display:block;font-size:11.5px;color:#5f7681;margin-top:2px">sima@acme.example</span></div></div>
+              </th>
+              <td><select class="sel" aria-label="Role for Sima"><option>Admin</option><option>Editor</option><option>Operator</option><option>Viewer</option></select></td>
+              <td style="color:#4d646d;font-size:12.5px">Publish, connect, invite</td>
+              <td style="color:#5f7681;font-size:12.5px">12 min ago</td>
+              <td style="text-align:right"><button class="btn" style="padding:7px 11px;font-size:12px">Remove</button></td>
+            </tr>
+            <tr>
+              <th scope="row" class="rh">
+                <div style="display:flex;align-items:center;gap:12px"><span class="av">T</span>
+                <div><strong style="font-weight:650;font-size:13.5px">Tanvir</strong><span style="display:block;font-size:11.5px;color:#5f7681;margin-top:2px">tanvir@acme.example</span></div></div>
+              </th>
+              <td><select class="sel" aria-label="Role for Tanvir"><option>Editor</option><option>Admin</option><option>Operator</option><option>Viewer</option></select></td>
+              <td style="color:#4d646d;font-size:12.5px">Edit drafts, run tests</td>
+              <td style="color:#5f7681;font-size:12.5px">1 hour ago</td>
+              <td style="text-align:right"><button class="btn" style="padding:7px 11px;font-size:12px">Remove</button></td>
+            </tr>
+            <tr>
+              <th scope="row" class="rh">
+                <div style="display:flex;align-items:center;gap:12px"><span class="av">TH</span>
+                <div><strong style="font-weight:650;font-size:13.5px">Tahir</strong><span style="display:block;font-size:11.5px;color:#5f7681;margin-top:2px">tahir@acme.example</span></div></div>
+              </th>
+              <td><select class="sel" aria-label="Role for Tahir"><option>Editor</option><option>Admin</option><option>Operator</option><option>Viewer</option></select></td>
+              <td style="color:#4d646d;font-size:12.5px">Edit drafts, run tests</td>
+              <td style="color:#5f7681;font-size:12.5px">Yesterday</td>
+              <td style="text-align:right"><button class="btn" style="padding:7px 11px;font-size:12px">Remove</button></td>
+            </tr>
+            <tr>
+              <th scope="row" class="rh">
+                <div style="display:flex;align-items:center;gap:12px"><span class="av" style="background:rgba(60,80,90,.1);color:#4d646d">PS</span>
+                <div><strong style="font-weight:650;font-size:13.5px">priya@acme.example</strong><span style="display:block;font-size:11.5px;color:#5f7681;margin-top:2px">Invited 2 days ago · expires in 5</span></div></div>
+              </th>
+              <td><span class="pill" style="background:rgba(154,100,22,.15);color:#86560f;border:1px solid rgba(154,100,22,.26)">Pending</span></td>
+              <td style="color:#4d646d;font-size:12.5px">Operator when accepted</td>
+              <td style="color:#5f7681;font-size:12.5px">&#8212;</td>
+              <td style="text-align:right"><button class="btn" style="padding:7px 11px;font-size:12px">Revoke</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:18px;align-items:start">
+        <div class="g">
+          <div style="padding:16px 20px;border-bottom:1px solid rgba(23,43,53,.07)"><h2 style="margin:0;font-size:15px;font-weight:650">What each role can do</h2></div>
+          <table class="t">
+            <thead>
+              <tr>
+                <th scope="col" style="width:28%">Permission</th>
+                <th scope="col" style="width:14%">Admin</th>
+                <th scope="col" style="width:14%">Editor</th>
+                <th scope="col" style="width:16%">Operator</th>
+                <th scope="col" style="width:14%">Viewer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" class="rh" style="font-weight:500;font-size:12.5px;padding:12px 20px">Edit a draft</th>
+                <td style="color:#055f4b;font-weight:600">Yes</td><td style="color:#055f4b;font-weight:600">Yes</td><td style="color:#8ba0a8">No</td><td style="color:#8ba0a8">No</td></tr>
+              <tr><th scope="row" class="rh" style="font-weight:500;font-size:12.5px;padding:12px 20px">Publish a version</th>
+                <td style="color:#055f4b;font-weight:600">Yes</td><td style="color:#8ba0a8">No</td><td style="color:#8ba0a8">No</td><td style="color:#8ba0a8">No</td></tr>
+              <tr><th scope="row" class="rh" style="font-weight:500;font-size:12.5px;padding:12px 20px">Use a connection</th>
+                <td style="color:#055f4b;font-weight:600">Yes</td><td style="color:#055f4b;font-weight:600">Yes</td><td style="color:#055f4b;font-weight:600">Yes</td><td style="color:#8ba0a8">No</td></tr>
+              <tr><th scope="row" class="rh" style="font-weight:500;font-size:12.5px;padding:12px 20px">Read a secret</th>
+                <td style="color:#8ba0a8">No</td><td style="color:#8ba0a8">No</td><td style="color:#8ba0a8">No</td><td style="color:#8ba0a8">No</td></tr>
+              <tr><th scope="row" class="rh" style="font-weight:500;font-size:12.5px;padding:12px 20px">Retry or cancel a run</th>
+                <td style="color:#055f4b;font-weight:600">Yes</td><td style="color:#8ba0a8">No</td><td style="color:#055f4b;font-weight:600">Yes</td><td style="color:#8ba0a8">No</td></tr>
+              <tr><th scope="row" class="rh" style="font-weight:500;font-size:12.5px;padding:12px 20px">See run payloads</th>
+                <td style="color:#055f4b;font-weight:600">Yes</td><td style="color:#055f4b;font-weight:600">Yes</td><td style="color:#055f4b;font-weight:600">Yes</td><td style="color:#4d646d">Redacted</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;gap:13px;padding:16px;border:1px solid rgba(0,117,97,.2);background:linear-gradient(135deg,rgba(0,145,122,.12),rgba(99,120,230,.09));border-radius:18px;align-items:flex-start;box-shadow:0 8px 24px rgba(0,117,97,.12)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06695a" stroke-width="2" style="margin-top:1px;flex:0 0 18px" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 118 0v3"/></svg>
+            <div><strong style="font-size:13px;font-weight:650">No role can read a secret</strong>
+            <p style="margin:5px 0 0;font-size:12px;line-height:1.6;color:#4d646d">Not even the owner. A connection's token resolves inside the worker at the moment of use and never reaches a browser or an API response.</p></div>
+          </div>
+          <div style="display:flex;gap:13px;padding:16px;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.56);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-radius:18px;align-items:flex-start;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 24px rgba(22,56,70,.07)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4d646d" stroke-width="2" style="margin-top:1px;flex:0 0 18px" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            <div><strong style="font-size:13px;font-weight:650">Revoking takes effect immediately</strong>
+            <p style="margin:5px 0 0;font-size:12px;line-height:1.6;color:#4d646d">Open sessions are closed and any live run subscription is dropped within seconds.</p></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

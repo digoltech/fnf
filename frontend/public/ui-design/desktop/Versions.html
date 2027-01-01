@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10 · Version history + publish</title>
+<style>
+
+body{margin:0;font-family:ui-sans-serif,system-ui,Arial,sans-serif}
+a{color:#00705e}a:hover{color:#004f42}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5f7681}
+.btn{font-size:13px;font-weight:650;padding:9px 14px;border-radius:12px;border:1px solid rgba(23,43,53,.11);background:rgba(255,255,255,.78);color:#415862;font-family:inherit;white-space:nowrap}
+.pri{background:linear-gradient(180deg,#00917a,#00705e);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:0 7px 20px rgba(0,117,97,.34),inset 0 1px 0 rgba(255,255,255,.36)}
+.pill{font-size:11.5px;font-weight:650;padding:5px 11px;border-radius:20px;display:inline-block;white-space:nowrap}
+.g{background:rgba(255,255,255,.60);backdrop-filter:blur(24px) saturate(168%);-webkit-backdrop-filter:blur(24px) saturate(168%);border:1px solid rgba(255,255,255,.82);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 14px 36px rgba(22,56,70,.09);overflow:hidden}
+.vr{display:flex;gap:14px;padding:15px 18px;border-bottom:1px solid rgba(23,43,53,.06);align-items:flex-start}
+.dot{width:11px;height:11px;border-radius:50%;flex:0 0 11px;margin-top:5px}
+.df{display:flex;gap:10px;padding:8px 12px;border-radius:10px;font-family:ui-monospace,monospace;font-size:11.5px;align-items:flex-start}
+
+</style>
+</head>
+<body>
+<div style="width:1280px;height:900px;box-sizing:border-box;padding:26px 28px;color:#10242e;display:flex;flex-direction:column;gap:18px;background:radial-gradient(860px 600px at 3% -8%, #b6efdd 0%, rgba(182,239,221,0) 58%), radial-gradient(740px 540px at 99% 6%, #c4dbff 0%, rgba(196,219,255,0) 60%), radial-gradient(820px 680px at 76% 106%, #ded4ff 0%, rgba(222,212,255,0) 56%), linear-gradient(170deg,#f3f8f9,#ecf2f5)">
+
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <div>
+      <h1 style="margin:0 0 6px;font-size:28px;letter-spacing:-1px;font-weight:700">Version history</h1>
+      <p style="margin:0;font-size:13.5px;color:#4d646d">Lead triage · 7 published versions · v7 is serving production</p>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn">Compare v6 &#8596; v7</button>
+      <button class="btn pri">Publish v8</button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:18px;flex:1;min-height:0">
+
+    <div class="g" style="display:flex;flex-direction:column">
+      <div style="padding:15px 18px;border-bottom:1px solid rgba(23,43,53,.07);display:flex;align-items:center;justify-content:space-between">
+        <h2 style="margin:0;font-size:15px;font-weight:650">Timeline</h2>
+        <span style="font-size:11.5px;color:#5f7681">A published version is immutable</span>
+      </div>
+      <div style="overflow:auto;flex:1;min-height:0">
+        <div class="vr" style="background:rgba(154,100,22,.06)">
+          <span class="dot" style="background:#c08323;box-shadow:0 0 0 4px rgba(192,131,35,.18)"></span>
+          <div style="flex:1"><div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap"><strong style="font-size:13.5px;font-weight:650">Draft · revision 14</strong><span class="pill" style="background:rgba(154,100,22,.15);color:#86560f;border:1px solid rgba(154,100,22,.26)">2 problems</span></div>
+          <p style="margin:4px 0 0;font-size:12px;color:#4d646d;line-height:1.5">Sima, 12 seconds ago · added the AI scoring step and the owner sign-off gate</p></div>
+          <button class="btn" style="padding:6px 11px;font-size:11.5px">Open</button>
+        </div>
+        <div class="vr">
+          <span class="dot" style="background:#0b9077;box-shadow:0 0 0 4px rgba(11,144,119,.2)"></span>
+          <div style="flex:1"><div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap"><strong style="font-size:13.5px;font-weight:650">v7</strong><span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24)">Production</span><span class="pill" style="background:rgba(49,98,159,.13);color:#2a568e;border:1px solid rgba(49,98,159,.24)">31 runs in flight</span></div>
+          <p style="margin:4px 0 0;font-size:12px;color:#4d646d;line-height:1.5">Published by Rahil Vahora, 3 days ago · retry policy raised to 5 attempts</p></div>
+          <button class="btn" style="padding:6px 11px;font-size:11.5px">Open</button>
+        </div>
+        <div class="vr">
+          <span class="dot" style="background:#9fb3bb"></span>
+          <div style="flex:1"><div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap"><strong style="font-size:13.5px;font-weight:650">v6</strong><span class="pill" style="background:rgba(60,80,90,.11);color:#4d646d;border:1px solid rgba(60,80,90,.2)">Superseded</span></div>
+          <p style="margin:4px 0 0;font-size:12px;color:#4d646d;line-height:1.5">Published by Sima, 11 days ago · first Slack alert on the gold branch</p></div>
+          <button class="btn" style="padding:6px 11px;font-size:11.5px">Open</button>
+        </div>
+        <div class="vr">
+          <span class="dot" style="background:#9fb3bb"></span>
+          <div style="flex:1"><div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap"><strong style="font-size:13.5px;font-weight:650">v5</strong><span class="pill" style="background:rgba(180,56,42,.13);color:#9d3022;border:1px solid rgba(180,56,42,.24)">Rolled back</span></div>
+          <p style="margin:4px 0 0;font-size:12px;color:#4d646d;line-height:1.5">Published then reverted the same day · the sheet append wrote duplicate rows</p></div>
+          <button class="btn" style="padding:6px 11px;font-size:11.5px">Open</button>
+        </div>
+        <div class="vr">
+          <span class="dot" style="background:#9fb3bb"></span>
+          <div style="flex:1"><strong style="font-size:13.5px;font-weight:650">v4</strong>
+          <p style="margin:4px 0 0;font-size:12px;color:#4d646d;line-height:1.5">Published by Sima, 5 weeks ago</p></div>
+          <button class="btn" style="padding:6px 11px;font-size:11.5px">Open</button>
+        </div>
+        <div class="vr" style="border-bottom:0">
+          <span class="dot" style="background:#9fb3bb"></span>
+          <div style="flex:1"><strong style="font-size:13.5px;font-weight:650">v3</strong>
+          <p style="margin:4px 0 0;font-size:12px;color:#4d646d;line-height:1.5">Published by Tahir, 7 weeks ago</p></div>
+          <button class="btn" style="padding:6px 11px;font-size:11.5px">Open</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:18px;min-height:0">
+
+      <div class="g">
+        <div style="padding:16px 18px;border-bottom:1px solid rgba(23,43,53,.07)">
+          <h2 style="margin:0 0 3px;font-size:15px;font-weight:650">Publish v8</h2>
+          <p style="margin:0;font-size:11.5px;color:#5f7681">Revision 14 becomes an immutable version</p>
+        </div>
+        <div style="padding:18px;display:flex;flex-direction:column;gap:14px">
+          <div>
+            <label class="lbl" for="pv-note" style="display:block;margin-bottom:7px">What changed</label>
+            <textarea id="pv-note" style="border:1px solid rgba(23,43,53,.12);border-radius:12px;padding:10px 12px;font-size:13px;font-family:inherit;color:#10242e;background:rgba(255,255,255,.84);width:100%;box-sizing:border-box;resize:none" rows="2">Adds AI scoring and an owner sign-off before any refund is written.</textarea>
+          </div>
+          <div>
+            <label class="lbl" for="pv-env" style="display:block;margin-bottom:7px">Deploy to</label>
+            <select id="pv-env" style="border:1px solid rgba(23,43,53,.12);border-radius:12px;padding:10px 12px;font-size:13px;font-family:inherit;color:#10242e;background:rgba(255,255,255,.84);width:100%;box-sizing:border-box"><option>Staging first, then production</option><option>Production now</option><option>Staging only</option></select>
+          </div>
+          <div style="padding:13px 15px;border-radius:14px;background:rgba(49,98,159,.1);border:1px solid rgba(49,98,159,.22);display:flex;gap:11px;align-items:flex-start">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a568e" stroke-width="2.1" style="margin-top:1px;flex:0 0 16px" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+            <p style="margin:0;font-size:12px;line-height:1.55;color:#2d4a63"><strong>31 runs are still on v7.</strong> They finish on v7. Only events arriving after the publish use v8.</p>
+          </div>
+          <div style="padding:13px 15px;border-radius:14px;background:rgba(180,56,42,.1);border:1px solid rgba(180,56,42,.22);display:flex;gap:11px;align-items:flex-start">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9d3022" stroke-width="2.1" style="margin-top:1px;flex:0 0 16px" aria-hidden="true"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+            <p style="margin:0;font-size:12px;line-height:1.55;color:#8e2c1f">Publishing is blocked until the 2 validation errors are cleared.</p>
+          </div>
+          <div style="display:flex;gap:10px"><button class="btn pri" style="flex:1;opacity:.5">Publish</button><button class="btn">Cancel</button></div>
+        </div>
+      </div>
+
+      <div class="g" style="flex:1;min-height:0;display:flex;flex-direction:column">
+        <div style="padding:15px 18px;border-bottom:1px solid rgba(23,43,53,.07)"><h2 style="margin:0;font-size:15px;font-weight:650">v7 &#8594; draft</h2></div>
+        <div style="padding:14px 16px;display:flex;flex-direction:column;gap:7px;overflow:auto">
+          <div class="df" style="background:rgba(8,122,98,.1);color:#04594a;border:1px solid rgba(8,122,98,.2)"><strong style="flex:0 0 10px">+</strong><span>step 3 · Score lead with AI (claude-opus)</span></div>
+          <div class="df" style="background:rgba(8,122,98,.1);color:#04594a;border:1px solid rgba(8,122,98,.2)"><strong style="flex:0 0 10px">+</strong><span>step 6 · Owner sign-off, 24 h timeout</span></div>
+          <div class="df" style="background:rgba(154,100,22,.11);color:#7d5210;border:1px solid rgba(154,100,22,.22)"><strong style="flex:0 0 10px">~</strong><span>step 4 · sheet target changed to "Gold leads 2026"</span></div>
+          <div class="df" style="background:rgba(180,56,42,.1);color:#8e2c1f;border:1px solid rgba(180,56,42,.2)"><strong style="flex:0 0 10px">&#8722;</strong><span>step 5 · removed the duplicate email notification</span></div>
+          <div class="df" style="background:rgba(154,100,22,.11);color:#7d5210;border:1px solid rgba(154,100,22,.22)"><strong style="flex:0 0 10px">~</strong><span>retry policy · 5 attempts, exponential, 30 s base</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

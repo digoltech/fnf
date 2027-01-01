@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 · Runs console</title>
+<style>
+
+body{margin:0;font-family:ui-sans-serif,system-ui,Arial,sans-serif}
+a{color:#00705e}a:hover{color:#004f42}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5f7681}
+.btn{font-size:13px;font-weight:650;padding:9px 14px;border-radius:12px;border:1px solid rgba(23,43,53,.11);background:rgba(255,255,255,.78);color:#415862;font-family:inherit;white-space:nowrap}
+.pri{background:linear-gradient(180deg,#00917a,#00705e);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:0 7px 20px rgba(0,117,97,.34),inset 0 1px 0 rgba(255,255,255,.36)}
+.pill{font-size:11.5px;font-weight:650;padding:5px 11px;border-radius:20px;display:inline-block;white-space:nowrap}
+.g{background:rgba(255,255,255,.60);backdrop-filter:blur(24px) saturate(168%);-webkit-backdrop-filter:blur(24px) saturate(168%);border:1px solid rgba(255,255,255,.82);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 14px 36px rgba(22,56,70,.09);overflow:hidden}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
+.t th{font-size:11.5px;font-weight:650;color:#4d646d;background:rgba(23,43,53,.035);text-align:left;padding:11px 18px;border-bottom:1px solid rgba(23,43,53,.08)}
+.t td{padding:11px 18px;border-bottom:1px solid rgba(23,43,53,.06);vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.rh{padding:11px 18px;border-bottom:1px solid rgba(23,43,53,.06);text-align:left;font-weight:400}
+.mono{font-family:ui-monospace,monospace;font-size:11.5px;color:#5f7681}
+
+</style>
+</head>
+<body>
+<div style="width:1440px;height:920px;box-sizing:border-box;color:#10242e;display:flex;flex-direction:column;background:radial-gradient(900px 620px at 4% -8%, #b6efdd 0%, rgba(182,239,221,0) 58%), radial-gradient(780px 560px at 99% 6%, #c4dbff 0%, rgba(196,219,255,0) 60%), radial-gradient(860px 700px at 80% 104%, #ded4ff 0%, rgba(222,212,255,0) 56%), linear-gradient(170deg,#f3f8f9,#ecf2f5)">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 30px;background:rgba(255,255,255,.5);backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);border-bottom:1px solid rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)">
+    <div style="display:flex;align-items:center;gap:9px;font-size:13.5px;color:#4d646d">
+      <span>Growth</span><span style="color:#aebec4">/</span><span>Lead operations</span><span style="color:#aebec4">/</span><strong style="color:#10242e;font-weight:650">Runs</strong>
+    </div>
+    <div style="display:flex;align-items:center;gap:9px;font-size:12.5px;color:#4d646d">
+      <span style="width:8px;height:8px;border-radius:50%;background:#15a585;box-shadow:0 0 0 4px rgba(21,165,133,.2),0 0 10px rgba(21,165,133,.6)"></span>Live · updating
+    </div>
+  </div>
+
+  <div style="padding:24px 30px;display:flex;flex-direction:column;gap:16px;flex:1;min-height:0">
+
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap">
+      <div>
+        <h1 style="margin:0 0 6px;font-size:28px;letter-spacing:-1px;font-weight:700">Runs</h1>
+        <p style="margin:0;font-size:13.5px;color:#4d646d">1,328 in the last 24 hours · 3 failed · 7 waiting on a person</p>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn">Export CSV</button>
+        <button class="btn">Retry all failed</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px">
+      <div class="g" style="padding:16px"><span style="display:block;font-size:11.5px;color:#4d646d">Succeeded</span><strong style="display:block;font-size:26px;font-weight:700;letter-spacing:-1.1px;margin-top:3px;color:#04594a">1,284</strong></div>
+      <div class="g" style="padding:16px"><span style="display:block;font-size:11.5px;color:#4d646d">Running</span><strong style="display:block;font-size:26px;font-weight:700;letter-spacing:-1.1px;margin-top:3px;color:#2a568e">34</strong></div>
+      <div class="g" style="padding:16px"><span style="display:block;font-size:11.5px;color:#4d646d">Waiting</span><strong style="display:block;font-size:26px;font-weight:700;letter-spacing:-1.1px;margin-top:3px;color:#7d5210">7</strong></div>
+      <div class="g" style="padding:16px"><span style="display:block;font-size:11.5px;color:#4d646d">Failed</span><strong style="display:block;font-size:26px;font-weight:700;letter-spacing:-1.1px;margin-top:3px;color:#8e2c1f">3</strong></div>
+      <div class="g" style="padding:16px"><span style="display:block;font-size:11.5px;color:#4d646d">p95 duration</span><strong style="display:block;font-size:26px;font-weight:700;letter-spacing:-1.1px;margin-top:3px">4.8s</strong></div>
+    </div>
+
+    <div class="g" style="flex:1;min-height:0;display:flex;flex-direction:column">
+      <div style="padding:13px 18px;border-bottom:1px solid rgba(23,43,53,.07);display:flex;align-items:center;gap:11px;flex-wrap:wrap">
+        <div style="display:flex;border:1px solid rgba(23,43,53,.1);border-radius:13px;overflow:hidden;background:rgba(255,255,255,.6)">
+          <button class="btn" style="border:0;border-radius:0;background:rgba(0,117,97,.14);color:#00594b;font-size:12px">All</button>
+          <button class="btn" style="border:0;border-radius:0;background:transparent;font-size:12px">Failed</button>
+          <button class="btn" style="border:0;border-radius:0;background:transparent;font-size:12px">Waiting</button>
+          <button class="btn" style="border:0;border-radius:0;background:transparent;font-size:12px">Running</button>
+        </div>
+        <button class="btn" style="font-size:12px">Workflow: any</button>
+        <button class="btn" style="font-size:12px">Last 24 hours</button>
+        <div style="display:flex;gap:8px;align-items:center;border:1px solid rgba(23,43,53,.12);border-radius:13px;padding:0 12px;background:rgba(255,255,255,.8);margin-left:auto;width:230px">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5f7681" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input style="border:0;outline:0;padding:9px 0;font-size:12.5px;font-family:inherit;width:100%;background:transparent;color:#10242e" placeholder="Run id or payload" aria-label="Search runs">
+        </div>
+      </div>
+
+      <table class="t">
+        <thead>
+          <tr>
+            <th scope="col" style="width:22%">Run</th>
+            <th scope="col" style="width:18%">Workflow</th>
+            <th scope="col" style="width:13%">Status</th>
+            <th scope="col" style="width:15%">Step</th>
+            <th scope="col" style="width:12%">Duration</th>
+            <th scope="col" style="width:20%">Started</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="rh"><span class="mono">run_8f2c41ab</span><span style="display:block;font-size:11px;color:#5f7681;margin-top:2px">priya@northwind.example</span></th>
+            <td style="color:#4d646d;font-size:12.5px">Lead triage · v7</td>
+            <td><span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24)">Succeeded</span></td>
+            <td style="color:#5f7681;font-size:12.5px">8 of 8</td>
+            <td style="color:#4d646d;font-size:12.5px">1.2s</td>
+            <td style="color:#5f7681;font-size:12.5px">18:04:11 · 2 min ago</td>
+          </tr>
+          <tr style="background:rgba(180,56,42,.05)">
+            <th scope="row" class="rh"><span class="mono">run_71de09c4</span><span style="display:block;font-size:11px;color:#9d3022;margin-top:2px;font-weight:500">Sheets wrote 0 rows</span></th>
+            <td style="color:#4d646d;font-size:12.5px">Invoice extract · v12</td>
+            <td><span class="pill" style="background:rgba(180,56,42,.13);color:#9d3022;border:1px solid rgba(180,56,42,.24);box-shadow:0 3px 12px rgba(180,56,42,.16)">Failed</span></td>
+            <td style="color:#9d3022;font-size:12.5px;font-weight:600">4 of 12</td>
+            <td style="color:#4d646d;font-size:12.5px">18.4s</td>
+            <td style="color:#5f7681;font-size:12.5px">17:53:02 · 11 min ago</td>
+          </tr>
+          <tr>
+            <th scope="row" class="rh"><span class="mono">run_55a1bb70</span><span style="display:block;font-size:11px;color:#5f7681;margin-top:2px">refund &#8377;12,400</span></th>
+            <td style="color:#4d646d;font-size:12.5px">Refund approval · v3</td>
+            <td><span class="pill" style="background:rgba(154,100,22,.15);color:#86560f;border:1px solid rgba(154,100,22,.26);box-shadow:0 3px 12px rgba(154,100,22,.16)">Waiting</span></td>
+            <td style="color:#5f7681;font-size:12.5px">4 of 6 · approval</td>
+            <td style="color:#4d646d;font-size:12.5px">4h 02m</td>
+            <td style="color:#5f7681;font-size:12.5px">14:01:40 · 4 hours ago</td>
+          </tr>
+          <tr>
+            <th scope="row" class="rh"><span class="mono">run_9c04f2e1</span><span style="display:block;font-size:11px;color:#5f7681;margin-top:2px">demo request · Typeform</span></th>
+            <td style="color:#4d646d;font-size:12.5px">Welcome sequence · v2</td>
+            <td><span class="pill" style="background:rgba(49,98,159,.13);color:#2a568e;border:1px solid rgba(49,98,159,.24);box-shadow:0 3px 12px rgba(49,98,159,.16)">Running</span></td>
+            <td style="color:#5f7681;font-size:12.5px">3 of 5</td>
+            <td style="color:#4d646d;font-size:12.5px">0.8s</td>
+            <td style="color:#5f7681;font-size:12.5px">18:06:22 · now</td>
+          </tr>
+          <tr>
+            <th scope="row" class="rh"><span class="mono">run_2b77e508</span><span style="display:block;font-size:11px;color:#5f7681;margin-top:2px">arun@vertex.example</span></th>
+            <td style="color:#4d646d;font-size:12.5px">Lead triage · v7</td>
+            <td><span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24)">Succeeded</span></td>
+            <td style="color:#5f7681;font-size:12.5px">8 of 8</td>
+            <td style="color:#4d646d;font-size:12.5px">1.0s</td>
+            <td style="color:#5f7681;font-size:12.5px">18:02:55 · 4 min ago</td>
+          </tr>
+          <tr>
+            <th scope="row" class="rh"><span class="mono">run_c3901da6</span><span style="display:block;font-size:11px;color:#5f7681;margin-top:2px">cancelled by Rahil Vahora</span></th>
+            <td style="color:#4d646d;font-size:12.5px">Churn digest · v1</td>
+            <td><span class="pill" style="background:rgba(60,80,90,.11);color:#4d646d;border:1px solid rgba(60,80,90,.2)">Canceled</span></td>
+            <td style="color:#5f7681;font-size:12.5px">2 of 9</td>
+            <td style="color:#4d646d;font-size:12.5px">3.1s</td>
+            <td style="color:#5f7681;font-size:12.5px">16:40:08 · 1 hour ago</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="padding:12px 18px;border-top:1px solid rgba(23,43,53,.07);display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:#5f7681;margin-top:auto">
+        <span>Showing 6 of 1,328 · run history is kept for 90 days</span>
+        <div style="display:flex;gap:8px"><button class="btn" style="padding:7px 12px;font-size:12px">Previous</button><button class="btn" style="padding:7px 12px;font-size:12px">Next</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

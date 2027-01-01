@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M06 · Workflow library</title>
+<style>
+
+body{margin:0;font-family:ui-sans-serif,system-ui,Arial,sans-serif}
+a{color:#00705e}a:hover{color:#004f42}
+.lbl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#5f7681;margin:0 0 9px}
+.g{background:rgba(255,255,255,.62);backdrop-filter:blur(22px) saturate(168%);-webkit-backdrop-filter:blur(22px) saturate(168%);border:1px solid rgba(255,255,255,.84);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 10px 26px rgba(22,56,70,.08);overflow:hidden}
+.btn{font-size:14px;font-weight:650;min-height:44px;padding:0 16px;border-radius:13px;border:1px solid rgba(23,43,53,.11);background:rgba(255,255,255,.8);color:#415862;font-family:inherit;white-space:nowrap}
+.pri{background:linear-gradient(180deg,#00917a,#00705e);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:0 7px 20px rgba(0,117,97,.34),inset 0 1px 0 rgba(255,255,255,.36)}
+.pill{font-size:11px;font-weight:650;padding:5px 10px;border-radius:20px;display:inline-block;white-space:nowrap}
+.fld{border:1px solid rgba(23,43,53,.12);border-radius:13px;padding:0 13px;min-height:46px;font-size:14px;font-family:inherit;color:#10242e;background:rgba(255,255,255,.86);width:100%;box-sizing:border-box}
+.bar{display:flex;border-top:1px solid rgba(23,43,53,.08);background:rgba(255,255,255,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.tab{flex:1;padding:9px 0 11px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:650;color:#5f7681;border:0;background:transparent;font-family:inherit;min-height:44px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px 12px}
+.ic{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;border:1px solid rgba(23,43,53,.1);background:rgba(255,255,255,.76);color:#415862;flex:0 0 44px}
+.card{padding:13px 14px;border-bottom:1px solid rgba(23,43,53,.06)}
+.card:last-child{border-bottom:0}
+.sh{background:rgba(255,255,255,.76);backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);border:1px solid rgba(255,255,255,.88);border-radius:22px 22px 0 0;box-shadow:0 -10px 34px rgba(22,56,70,.14),inset 0 1px 0 rgba(255,255,255,.96)}
+.mesh{background:radial-gradient(420px 320px at 6% -6%, #b6efdd 0%, rgba(182,239,221,0) 60%),radial-gradient(380px 300px at 100% 10%, #c4dbff 0%, rgba(196,219,255,0) 62%),radial-gradient(420px 380px at 80% 102%, #ded4ff 0%, rgba(222,212,255,0) 58%),linear-gradient(170deg,#f3f8f9,#ecf2f5)}
+
+</style>
+</head>
+<body>
+<div class="mesh" style="width:390px;height:844px;box-sizing:border-box;color:#10242e;display:flex;flex-direction:column;overflow:hidden">
+  <div class="top">
+    <button class="ic" aria-label="Open menu"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div style="flex:1;min-width:0"><strong style="font-size:15px;font-weight:650;display:block">Workflows</strong><span style="font-size:11px;color:#5f7681">14 in Growth</span></div>
+    <button class="ic" aria-label="Search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+  </div>
+
+  <div style="padding:0 16px 11px;display:flex;gap:7px;overflow:auto">
+    <span class="pill" style="background:rgba(0,117,97,.14);color:#00594b;border:1px solid rgba(0,117,97,.24)">All 14</span>
+    <span class="pill" style="background:rgba(255,255,255,.72);color:#4d646d;border:1px solid rgba(23,43,53,.1)">Live 9</span>
+    <span class="pill" style="background:rgba(255,255,255,.72);color:#4d646d;border:1px solid rgba(23,43,53,.1)">Draft 4</span>
+    <span class="pill" style="background:rgba(255,255,255,.72);color:#4d646d;border:1px solid rgba(23,43,53,.1)">Paused 1</span>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:0 16px 16px;display:flex;flex-direction:column;gap:10px">
+
+    <a href="Workflow.html" class="g" style="padding:14px;display:block;text-decoration:none;color:inherit">
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:8px">
+        <strong style="font-size:14.5px;font-weight:650;flex:1;min-width:0">Lead triage</strong>
+        <span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24)">Healthy</span>
+      </div>
+      <span style="font-size:11.5px;color:#5f7681;display:block;margin-bottom:10px">Webhook &#183; v7 live &#183; 8 steps &#183; ran 2 min ago</span>
+      <div style="display:flex;align-items:flex-end;gap:2.5px;height:26px">
+        <span style="flex:1;height:52%;background:rgba(8,122,98,.28);border-radius:2px"></span><span style="flex:1;height:70%;background:rgba(8,122,98,.28);border-radius:2px"></span><span style="flex:1;height:44%;background:rgba(8,122,98,.28);border-radius:2px"></span><span style="flex:1;height:88%;background:rgba(8,122,98,.28);border-radius:2px"></span><span style="flex:1;height:64%;background:rgba(8,122,98,.28);border-radius:2px"></span><span style="flex:1;height:78%;background:rgba(8,122,98,.28);border-radius:2px"></span><span style="flex:1;height:96%;background:linear-gradient(180deg,#00a689,#00705e);border-radius:2px"></span>
+      </div>
+    </a>
+
+    <a href="Workflow.html" class="g" style="padding:14px;display:block;text-decoration:none;color:inherit;border-color:rgba(180,56,42,.26)">
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:8px">
+        <strong style="font-size:14.5px;font-weight:650;flex:1;min-width:0">Invoice extract</strong>
+        <span class="pill" style="background:rgba(180,56,42,.13);color:#9d3022;border:1px solid rgba(180,56,42,.24)">3 failures</span>
+      </div>
+      <span style="font-size:11.5px;color:#5f7681;display:block;margin-bottom:10px">Schedule 09:00 &#183; v12 live &#183; 12 steps &#183; ran 11 min ago</span>
+      <div style="display:flex;align-items:flex-end;gap:2.5px;height:26px">
+        <span style="flex:1;height:66%;background:rgba(8,122,98,.28);border-radius:2px"></span><span style="flex:1;height:74%;background:rgba(8,122,98,.28);border-radius:2px"></span><span style="flex:1;height:40%;background:rgba(180,56,42,.5);border-radius:2px"></span><span style="flex:1;height:58%;background:rgba(8,122,98,.28);border-radius:2px"></span><span style="flex:1;height:30%;background:rgba(180,56,42,.5);border-radius:2px"></span><span style="flex:1;height:70%;background:rgba(8,122,98,.28);border-radius:2px"></span><span style="flex:1;height:36%;background:rgba(180,56,42,.5);border-radius:2px"></span>
+      </div>
+    </a>
+
+    <a href="Workflow.html" class="g" style="padding:14px;display:block;text-decoration:none;color:inherit">
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:8px">
+        <strong style="font-size:14.5px;font-weight:650;flex:1;min-width:0">Refund approval</strong>
+        <span class="pill" style="background:rgba(154,100,22,.15);color:#86560f;border:1px solid rgba(154,100,22,.26)">1 waiting</span>
+      </div>
+      <span style="font-size:11.5px;color:#5f7681;display:block">Manual &#183; v3 live &#183; 6 steps &#183; live money</span>
+    </a>
+
+    <a href="Workflow.html" class="g" style="padding:14px;display:block;text-decoration:none;color:inherit">
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:8px">
+        <strong style="font-size:14.5px;font-weight:650;flex:1;min-width:0">Weekly churn digest</strong>
+        <span class="pill" style="background:rgba(60,80,90,.11);color:#4d646d;border:1px solid rgba(60,80,90,.2)">Draft</span>
+      </div>
+      <span style="font-size:11.5px;color:#5f7681;display:block">Schedule Mon 08:00 &#183; never published &#183; 9 steps</span>
+    </a>
+
+    <p style="margin:2px 0 0;font-size:11.5px;color:#5f7681;text-align:center">Showing 4 of 14</p>
+  </div>
+  <nav class="bar" aria-label="Main">
+    <a class="tab" href="Home.html" style="color:#00705e;text-decoration:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>Home</a>
+    <a class="tab" href="Runs.html" style="color:#5f7681;text-decoration:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Runs</a>
+    <a class="tab" href="Approvals.html" style="color:#5f7681;text-decoration:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l2.5 2.5L20 5"/><path d="M20 12v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1h10"/></svg>Tasks</a>
+    <a class="tab" href="Settings.html" style="color:#5f7681;text-decoration:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0114 0"/></svg>You</a>
+  </nav>
+</div>
+</body>
+</html>

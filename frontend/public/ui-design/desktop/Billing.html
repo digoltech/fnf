@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18 · Usage, quotas & billing</title>
+<style>
+
+body{margin:0;font-family:ui-sans-serif,system-ui,Arial,sans-serif}
+a{color:#00705e}a:hover{color:#004f42}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5f7681}
+.btn{font-size:13px;font-weight:650;padding:9px 14px;border-radius:12px;border:1px solid rgba(23,43,53,.11);background:rgba(255,255,255,.78);color:#415862;font-family:inherit;white-space:nowrap}
+.pri{background:linear-gradient(180deg,#00917a,#00705e);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:0 7px 20px rgba(0,117,97,.34),inset 0 1px 0 rgba(255,255,255,.36)}
+.pill{font-size:11.5px;font-weight:650;padding:5px 11px;border-radius:20px;display:inline-block;white-space:nowrap}
+.g{background:rgba(255,255,255,.60);backdrop-filter:blur(24px) saturate(168%);-webkit-backdrop-filter:blur(24px) saturate(168%);border:1px solid rgba(255,255,255,.82);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 14px 36px rgba(22,56,70,.09);overflow:hidden}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
+.t th{font-size:11.5px;font-weight:650;color:#4d646d;background:rgba(23,43,53,.035);text-align:left;padding:11px 18px;border-bottom:1px solid rgba(23,43,53,.08)}
+.t td{padding:11px 18px;border-bottom:1px solid rgba(23,43,53,.06);vertical-align:middle}
+.t tfoot td{border-bottom:0;border-top:1px solid rgba(23,43,53,.1);font-weight:700;background:rgba(23,43,53,.03)}
+.rh{padding:11px 18px;border-bottom:1px solid rgba(23,43,53,.06);text-align:left;font-weight:400}
+.q{margin-bottom:15px}
+.qb{height:9px;border-radius:5px;background:rgba(23,43,53,.07);overflow:hidden}
+.qf{height:100%;border-radius:5px}
+
+</style>
+</head>
+<body>
+<div style="width:1280px;height:920px;box-sizing:border-box;padding:26px 28px;color:#10242e;display:flex;flex-direction:column;gap:18px;background:radial-gradient(860px 600px at 3% -8%, #b6efdd 0%, rgba(182,239,221,0) 58%), radial-gradient(740px 540px at 99% 6%, #c4dbff 0%, rgba(196,219,255,0) 60%), radial-gradient(820px 680px at 76% 106%, #ded4ff 0%, rgba(222,212,255,0) 56%), linear-gradient(170deg,#f3f8f9,#ecf2f5)">
+
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <div>
+      <h1 style="margin:0 0 6px;font-size:28px;letter-spacing:-1px;font-weight:700">Usage &amp; billing</h1>
+      <p style="margin:0;font-size:13.5px;color:#4d646d">Acme Ops · Growth plan · billing period 1&#8211;31 December 2026</p>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn">Invoices</button>
+      <button class="btn pri">Change plan</button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;flex:1;min-height:0">
+
+    <div style="display:flex;flex-direction:column;gap:18px;min-height:0">
+
+      <div class="g" style="padding:22px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+          <h2 style="margin:0;font-size:15px;font-weight:650">Quotas this period</h2>
+          <span style="font-size:11.5px;color:#5f7681">6 days remaining</span>
+        </div>
+
+        <div class="q">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:7px"><span style="color:#4d646d">Workflow runs</span><strong style="font-weight:650">38,412 of 50,000</strong></div>
+          <div class="qb"><div class="qf" style="width:77%;background:linear-gradient(90deg,#19a98a,#00705e);box-shadow:0 0 10px rgba(0,145,122,.45)"></div></div>
+        </div>
+        <div class="q">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:7px"><span style="color:#4d646d">AI tokens</span><strong style="font-weight:650;color:#7d5210">8.6M of 10M</strong></div>
+          <div class="qb"><div class="qf" style="width:86%;background:linear-gradient(90deg,#d8a24a,#9a6416);box-shadow:0 0 10px rgba(154,100,22,.45)"></div></div>
+          <p style="margin:6px 0 0;font-size:11px;color:#7d5210">At the current rate this is exhausted on 29 December. Overage is billed at &#8377;72 per million.</p>
+        </div>
+        <div class="q">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:7px"><span style="color:#4d646d">Concurrent runs</span><strong style="font-weight:650">34 peak of 100</strong></div>
+          <div class="qb"><div class="qf" style="width:34%;background:linear-gradient(90deg,#19a98a,#00705e)"></div></div>
+        </div>
+        <div class="q">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:7px"><span style="color:#4d646d">Stored payloads</span><strong style="font-weight:650">41 GB of 100 GB</strong></div>
+          <div class="qb"><div class="qf" style="width:41%;background:linear-gradient(90deg,#19a98a,#00705e)"></div></div>
+        </div>
+        <div class="q" style="margin-bottom:0">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:7px"><span style="color:#4d646d">Seats</span><strong style="font-weight:650">5 of 10</strong></div>
+          <div class="qb"><div class="qf" style="width:50%;background:linear-gradient(90deg,#19a98a,#00705e)"></div></div>
+        </div>
+      </div>
+
+      <div class="g" style="flex:1;min-height:0;display:flex;flex-direction:column">
+        <div style="padding:15px 18px;border-bottom:1px solid rgba(23,43,53,.07)"><h2 style="margin:0;font-size:15px;font-weight:650">This period's charges</h2></div>
+        <table class="t">
+          <thead>
+            <tr>
+              <th scope="col" style="width:40%">Line</th>
+              <th scope="col" style="width:22%">Quantity</th>
+              <th scope="col" style="width:18%">Rate</th>
+              <th scope="col" style="width:20%">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" class="rh" style="font-weight:650;font-size:12.5px">Growth plan</th><td style="color:#4d646d">1 month</td><td style="color:#4d646d">&#8377;24,000</td><td style="color:#10242e;font-weight:650">&#8377;24,000</td></tr>
+            <tr><th scope="row" class="rh" style="font-weight:650;font-size:12.5px">Seats above 5</th><td style="color:#4d646d">0</td><td style="color:#4d646d">&#8377;1,200 each</td><td style="color:#10242e;font-weight:650">&#8377;0</td></tr>
+            <tr><th scope="row" class="rh" style="font-weight:650;font-size:12.5px">Run overage</th><td style="color:#4d646d">0</td><td style="color:#4d646d">&#8377;0.40 each</td><td style="color:#10242e;font-weight:650">&#8377;0</td></tr>
+            <tr><th scope="row" class="rh" style="font-weight:650;font-size:12.5px">AI token overage</th><td style="color:#4d646d">Projected 1.1M</td><td style="color:#4d646d">&#8377;72 per M</td><td style="color:#7d5210;font-weight:650">&#8377;79 projected</td></tr>
+            <tr><th scope="row" class="rh" style="font-weight:650;font-size:12.5px">Storage above 100 GB</th><td style="color:#4d646d">0 GB</td><td style="color:#4d646d">&#8377;18 per GB</td><td style="color:#10242e;font-weight:650">&#8377;0</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td style="font-size:12.5px">Due 1 January 2027</td><td><br></td><td><br></td><td style="font-size:14px">&#8377;24,079</td></tr>
+          </tfoot>
+        </table>
+      </div>
+
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:18px;min-height:0">
+
+      <div class="g" style="padding:20px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <h2 style="margin:0;font-size:15px;font-weight:650">Growth</h2>
+          <span class="pill" style="background:rgba(8,122,98,.13);color:#055f4b;border:1px solid rgba(8,122,98,.24)">Current</span>
+        </div>
+        <strong style="display:block;font-size:30px;font-weight:700;letter-spacing:-1.2px">&#8377;24,000<span style="font-size:13px;font-weight:500;color:#5f7681;letter-spacing:0"> / month</span></strong>
+        <div style="display:flex;flex-direction:column;gap:9px;margin-top:16px;font-size:12.5px;color:#4d646d">
+          <div style="display:flex;gap:9px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06695a" stroke-width="2.5" style="flex:0 0 14px" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>50,000 runs, 10 seats</div>
+          <div style="display:flex;gap:9px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06695a" stroke-width="2.5" style="flex:0 0 14px" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>100 concurrent runs</div>
+          <div style="display:flex;gap:9px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06695a" stroke-width="2.5" style="flex:0 0 14px" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>90-day run history</div>
+          <div style="display:flex;gap:9px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06695a" stroke-width="2.5" style="flex:0 0 14px" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Simulation lab and approvals</div>
+          <div style="display:flex;gap:9px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9d3022" stroke-width="2.5" style="flex:0 0 14px" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span style="color:#8e2c1f">No SSO, no audit export</span></div>
+        </div>
+      </div>
+
+      <div class="g" style="padding:20px;background:linear-gradient(140deg,rgba(0,145,122,.14),rgba(99,120,230,.11));border-color:rgba(0,117,97,.22);box-shadow:0 14px 36px rgba(0,117,97,.14)">
+        <h2 style="margin:0 0 4px;font-size:15px;font-weight:650">Scale</h2>
+        <strong style="display:block;font-size:30px;font-weight:700;letter-spacing:-1.2px">&#8377;68,000<span style="font-size:13px;font-weight:500;color:#4a6168;letter-spacing:0"> / month</span></strong>
+        <div style="display:flex;flex-direction:column;gap:9px;margin:16px 0;font-size:12.5px;color:#3d545d">
+          <div style="display:flex;gap:9px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06695a" stroke-width="2.5" style="flex:0 0 14px" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>250,000 runs, 40 seats</div>
+          <div style="display:flex;gap:9px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06695a" stroke-width="2.5" style="flex:0 0 14px" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>500 concurrent runs</div>
+          <div style="display:flex;gap:9px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06695a" stroke-width="2.5" style="flex:0 0 14px" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>SSO, audit export, 1-year history</div>
+        </div>
+        <button class="btn pri" style="width:100%">Compare the plans</button>
+      </div>
+
+      <div style="padding:15px 17px;border-radius:18px;background:rgba(154,100,22,.11);border:1px solid rgba(154,100,22,.22);display:flex;gap:11px;align-items:flex-start">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#86560f" stroke-width="2.1" style="margin-top:1px;flex:0 0 17px" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 4.9L2.4 19a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 4.9a2 2 0 00-3.4 0z"/></svg>
+        <div><strong style="font-size:12.5px;font-weight:650;color:#7d5210">A quota never kills a run</strong>
+        <p style="margin:4px 0 0;font-size:11.5px;line-height:1.55;color:#7d5210">Past the limit, new events queue and you are told. A run already in flight always finishes.</p></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>
